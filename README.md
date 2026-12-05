@@ -263,6 +263,55 @@ client onboarding)
     roles, dates, content plan, feedback rules, decision-maker), with the
     exact first questions; copyable.
 
+## Advanced features, round 6 (added 5 Dec 2026 — sixth research round:
+portfolio case studies, testimonial collection, maintenance retainers,
+referral systems)
+
+57. Case-study generator — from the finished brief + logged hours + results,
+    generate a STAR-M case study (Situation, Task, Action, Result,
+    Maintenance): headline leads with the result, 400–800 words,
+    before/after, the lesson, and a call to action ("Have a similar
+    challenge? Book a free 20-minute call"). Permission checkbox: "I have
+    the client's permission to share this" — without it the case study is
+    marked "private draft". Honest: if no result numbers exist, the case
+    study is labelled "not ready yet — collect the result first" and no
+    numbers are invented.
+58. Testimonial request — the 3-question ask (situation before / what changed
+    / would you recommend) as a ready message, sent at the right moment
+    (delivery day, after a win, on renewal — the tool suggests the moment
+    from the brief's status); plus the draft route — BriefReady writes a
+    draft testimonial in the client's voice from the brief's real results
+    for them to approve/edit. Honest label: never fabricate, never pay for
+    positive reviews, never publish without permission.
+59. Maintenance / care-plan retainer — 3 tiers for Indian SMBs (Essential
+    ₹1,500/mo, Growth ₹3,500/mo, Priority ₹6,500/mo) with what each covers
+    (hosting, backups, updates, uptime monitoring, minor edits, response
+    SLA), annual billing 2 months free, unused-hours rule (lapse, or capped
+    rollover of 5 hours), monthly summary line, overflow billed at the
+    normal rate after approval, +18% GST note. Offerable from an accepted
+    proposal ("offer a care plan" button).
+60. Referral ask — ready scripts for the 4 peak moments (after delivery,
+    after a win, during offboarding, after a testimonial) + a forwardable
+    2-line blurb built from the brief ("[Name] helps [client type] [achieve
+    outcome]"); a simple referral log (who referred, who was referred,
+    outcome); thank-the-referrer reminder. Honest: no payment for positive
+    reviews.
+61. Handover pack — the final delivery checklist (files delivered, logins
+    shared — with the "never send passwords by email" warning, how-to
+    notes, warranty period, maintenance offer) and a "project closed"
+    message ready to send.
+62. Rate card / services page generator — from the brief's rate band and
+    project types, a one-page rate card (services, starting prices, what's
+    included, turnaround) with the honest label "starting prices — final
+    quote after the brief".
+63. Win/loss note — after a proposal is accepted or declined, a short note
+    stored with the brief (why it was won/lost, what the client said, what
+    to change next time).
+64. Quarterly client check-in — for past clients in the dashboard, a
+    4-question check-in message (anything new? anything broken? anything
+    planned? anything I can help with?) with a simple "last contacted" date
+    per client.
+
 ## Technology / implementation details
 
 - Single self-contained `index.html` — vanilla HTML, CSS and JavaScript.
@@ -317,6 +366,12 @@ client onboarding)
    contract draft, the onboarding pack, the India-ready website checklist,
    quiet-client nudges, the time log, reference-job comparison and the
    kickoff agenda, all built into Round 2.
+9. **Sixth advanced round (items 57–64)** after research on portfolio case
+   studies, testimonial collection, maintenance retainers and referral
+   systems — the STAR-M case-study generator, the testimonial request, the
+   care-plan retainer, the referral ask, the handover pack, the rate card,
+   the win/loss note and the quarterly client check-in, all built into
+   Round 2.
 
 ## Three major improvements planned for Round 3
 
@@ -392,6 +447,24 @@ client onboarding)
   and fee persisted across reloads. Zero console errors; clean at 1440px
   and 390px, PERT table fits without sideways scrolling. No defect found,
   no source change needed.
+- Sixth upgrade verified 5 Dec in the live render: STAR-M case study shows
+  "Not ready yet — collect the result first" with no invented numbers, then
+  generates a headline-led 425-word case study once a measured result is
+  entered, marked PRIVATE DRAFT until the permission checkbox is ticked
+  (then "Permission recorded"); testimonial card with the 3-question ask,
+  draft-for-approval route and never-fabricate label; care plan with all 3
+  tiers + GST, annual ₹15,000/₹35,000/₹65,000 (2 months free), rollover
+  capped at 5 hours, Offer button; referral scripts for all 4 peak moments,
+  forwardable 2-line blurb, log entry saved ("Gupta Sweets · Referred by
+  Sharma Bakery · Outcome: Introduced"); handover checklist with the
+  "Never send passwords by email" warning and "project closed" message;
+  rate card with the "Starting prices" label; win/loss note saved and
+  redisplayed ("✓ Proposal won"); quarterly check-in with all 4 questions,
+  "Mark contacted today" set "Last contacted: 2026-12-05" and cleared the
+  due flag. Zero console errors; clean at desktop and 390px. One fix: the
+  testimonial draft, referral blurb and referral scripts now refresh live
+  as the result or your name is typed (they previously kept the "add the
+  measured result" placeholder).
 - Live GitHub Pages link verified after deploy (see repo).
 - Honest limits: mandi-style live data is not involved; this tool analyses
   text the user pastes. No login, no saved data.
