@@ -1554,6 +1554,299 @@ free tools)
     elsewhere and link them into Notion; the solo freelancer can stay free
     indefinitely on Toggl).
 
+## Advanced features, round 21 (added 5 Dec 2026 — twenty-first research
+round: niching, referral programs, scope creep, content marketing,
+business registration India, insurance, networking, client feedback)
+
+177. Niche finder — the 3 lenses (service niche — the specific type of
+    work you do; market niche — the specific type of client you serve;
+    most powerful positioning combines both — "I write email onboarding
+    sequences for B2B SaaS companies"), the 3-circle framework (Skill —
+    what you're genuinely good at, Demand — what clients are actively
+    paying for, Interest — what you can talk about for years; all three
+    must overlap — skilled + demand but soul-crushing = burnout in 12
+    months; loved but nobody pays = starve), the audit (3 lists — Skills,
+    Industries you've worked in, Results you've produced; intersection =
+    starting shortlist of 3–5 angles), the 4P filter (Profitability — do
+    these clients have money?; Pain — specific urgent problem; the
+    narrowing exercise — "I do content marketing" → "I do content
+    marketing for B2B companies" → "I build content programs for B2B SaaS
+    companies that generate inbound demo requests from organic search";
+    stop when uncomfortably specific — that's the level that converts),
+    the scoring (6 dimensions 1–5, weighted — Pain intensity 25%;
+    weighted score = Σ(score × weight); top 3 advance), the validation
+    (5 checks — search volume/Google Trends 12-month trajectory;
+    community check — subreddits 5K+ members, active Slack/Discord,
+    Facebook groups daily posts; competitor gap — 3–5 tools, read
+    negative reviews, the gap multiple customers complain about is your
+    opening; pricing reality check; talk to 3 real people — 5 minutes:
+    what tools do you use? what's broken? what would you pay to fix it?;
+    kill check — fails 2+ checks = not ready), the positioning statement
+    (Who + What + Why formula — [Specific customer segment] struggling
+    with [specific problem] who need [specific outcome], current
+    solutions fall short because [specific gap I fill]; 4 yes-tests — can
+    I name a specific type of person? one specific problem? one sentence
+    why my solution beats what they're doing now? would this person
+    immediately recognise they need this?; India demand — 15M+
+    freelancers; high-demand niches 2026 — Shopify for D2C, ONDC
+    integration, healthcare app compliance ABDM, fintech backend; search
+    volume — 500–2,000/month viable, 50,000+ too broad, <100 too small).
+178. Referral program — the system (give people a reason, an easy way,
+    and a thank-you; from 3 sources — happy customers, partner
+    businesses, local associations; referrals are the cheapest, warmest
+    customers — they arrive trusting you), the offer (give and get —
+    service businesses $25–$50 credit for referrer, $25 off first job for
+    friend; keep it simple enough to explain in one sentence — "Send us
+    a friend, you both get $25"), the ask (ask at the happy moment —
+    right after a job well done or a thank-you message, not weeks later;
+    ask in the same message as your review request, or the day after;
+    referral cards — two business cards stapled together or QR code,
+    leave two with every customer; a referral link — yourdomain.com/refer;
+    a ready-to-forward text), the tracking (ask "How did you hear about
+    us?" on every form/call; log in CRM/sheet — date, new customer, who
+    referred, job value, reward sent; once a quarter look at who sends
+    most and thank them bigger), the partner network (best partners serve
+    the same customers at a different moment — they don't compete, they
+    get asked for recommendations daily; meet them, refer them first,
+    keep each other's cards; a partner network grows from a few real
+    relationships, not a big list), the tools (partner portal — unique
+    links, marketing collateral, reward tracking; attribution
+    first-touch/last-touch, referral windows; commissions percentage or
+    flat, recurring rewards, tier thresholds; hold periods, refund
+    adjustments, manual approval, payout exports; bot filtering, velocity
+    signals, self-referral checks).
+179. Scope creep prevention — the definition (gradual expansion beyond
+    the original agreement, usually without additional budget/timeline;
+    52% of projects experience scope creep — PMI; 68% of freelance
+    designers and 72% of digital agencies report losing ≥20% of projected
+    income to "just one more thing"), the 7-step playbook (1. Define
+    deliverables in bullet-proof detail — every feature, file format,
+    revision round, deadline; replace vague terms — "3-page responsive
+    site, two design revisions, delivery in Figma within 14 days"; 2.
+    Insert a change-order clause + price anchor — "Work outside the above
+    list is billed at $X per hour", publish hourly rate up front, higher
+    than blended project rate to discourage casual add-ons, written
+    approval before any deviation, no Slack "yes"; 3. Hold a scope-lock
+    meeting before work starts — 15 min video call walking the proposal
+    line-by-line, "Is anything missing that would make this project
+    fail?", record the call, email a "scope-lock" memo the client replies
+    "approved" to; 4. Track requests in a shared scope log — Google Sheet
+    columns Date/Request/Effort (hrs)/Cost/Status, add rows in front of
+    the client; 5. Use the "Yes-and" script with instant pricing — "Great
+    thought — I can add that. It will take 4 hrs at $120/hr = $480 and
+    push delivery to March 25. Should I send a change order now?"; 6.
+    Batch small requests into a mini-phase — bundle 30-min tweaks into
+    paid "Phase 1.5" with own deadline + fee; 7. Review scope weekly and
+    get sign-off), the discovery red flags (phrases — "We will figure it
+    out as we go", "It should be simple, right?", "Can you just add a
+    little extra?", "We need it to be flexible for future needs", "Our
+    team will send feedback, but not all at once", "We have not picked the
+    final direction yet"; questions that expose hidden scope — who
+    approves final deliverable + how many approvers? what exactly is
+    included/excluded? how many revision rounds? what assets/copy/data/
+    access will the client provide? what happens if feedback arrives after
+    the deadline? what does success look like in measurable terms?; if
+    answers are fuzzy, don't price as if clear — narrow scope, add
+    assumptions, or quote a paid discovery phase first), the 6 elements
+    every scope needs (deliverables, formats/quantities, timeline,
+    revision limits, what's NOT included, change process), the scripts
+    (boundary — "That is outside the current scope, but I can add it as a
+    change order. I will send a short estimate today"; option — "We can
+    add the blog section for $X with a 2-week timeline extension, or we
+    can swap it for one of the existing pages to stay on budget";
+    project-based vs hourly — "Adding that feature is $800. I can have it
+    done by Friday if you want to include it" vs vague "6-8 more hours,
+    so maybe $600-800 extra?").
+180. Content marketing system — the problem (Sarah — 18 years
+    experience, started writing, 6 months of effort producing good
+    content, zero new clients — missing lead magnet, distribution plan,
+    repurposing, publication calendar), the system (lead magnet first — a
+    PDF guide/checklist, every piece of content has a clear next step;
+    publication calendar — one in-depth article per month, same date
+    every month, e.g. third Wednesday; repurpose each article into 3–4
+    LinkedIn posts + 1 email + 1 short-form version for industry
+    newsletters = 7 touch points; email capture — simple form on website,
+    every article ends with CTA to join the list, dedicated landing page +
+    automated welcome sequence; distribute strategically — Day 1 article
+    live + LinkedIn with a specific observation, Day 3 data
+    point/counterintuitive insight as standalone post, Day 7 email to list
+    with personal note, Day 10 carousel), the 90-day pillar strategy
+    (identify 3 core problems ideal clients face — the pillars; for 90
+    days talk about nothing else; Month 1/2/3 themes; 4 core ideas per
+    month power an entire month; depth creates authority, breadth creates
+    noise), the batch model (1-into-10 — 2 hours Friday morning,
+    protected like a client meeting; 0–60 min pillar — one long-form
+    tactical asset ~1,000 words; 60–90 min extraction — copy/paste
+    sections into micro-content: opening hook + bulleted list (LinkedIn
+    post 1), contrarian paragraph (post 2), step-by-step into carousel
+    (post 3), core thesis into short text post (X thread); 90–120 min
+    scheduling — load into scheduling tool; rest of week only reply to
+    comments), the 4 themes (how-to education; decision support —
+    retainer vs project, when a shared doc is enough;
+    process/behind-the-scenes — show how you organise work without
+    exposing client info; answers to common questions — turn real
+    questions into posts, generalise, don't reveal private messages or
+    identify a client without permission), the calendar (spreadsheet
+    columns — publish date, working title, audience problem, theme,
+    format/platform, CTA, draft status, source/link, repurpose idea; plan
+    4 primary posts/month not 30; one substantial post/week is a
+    reasonable start), the capture (don't wait for inspiration — capture
+    context; FAQs from consultations/strategy calls are a stream of
+    content ideas; look at your services for topics that should interest
+    ideal clients).
+181. Business registration India — the structure (sole proprietorship —
+    owned and run by one person; you and your business are the same;
+    profit is your income, business debts are your personal debts; NO
+    single "sole proprietorship certificate" — identity is built through
+    GST, Udyam, Shop & Establishment, bank account), the 5 steps (1.
+    Decide business name + activity — check trademark records, trade name
+    alone gives no statutory protection, can't reserve a name; 2. Gather
+    documents — PAN, Aadhaar (linked to PAN — unlinked PAN becomes
+    inoperative), photograph, proof of business address, bank account
+    details; 3. Open a current account in the trade name — keeps receipts
+    separate, needed by marketplaces/payment gateways; bank needs any two
+    proof-of-business documents in the firm's name + proprietor KYC —
+    Udyam certificate, Shops & Establishments certificate, GST
+    certificate, professional tax registration, IEC, tax returns showing
+    firm income, utility bills in firm's name; 4. GST registration —
+    mandatory above ₹40 lakh turnover for goods or ₹20 lakh for services,
+    or interstate trade; voluntary below threshold; bank account details
+    within 30 days of grant; 5. Udyam (free) + Shops & Establishments +
+    sector licences — steps 3–5 can run in parallel once PAN+Aadhaar
+    linked; Udyam gives MSME recognition + government scheme benefits;
+    Shops & Establishments required for fixed physical premises;
+    professional tax mandatory in Maharashtra, Karnataka, West Bengal,
+    Tamil Nadu), the costs/taxes (no incorporation certificate;
+    presumptive taxation, advance tax, bookkeeping; income-tax in
+    proprietor's individual capacity; unlimited personal liability;
+    restricted fundraising; dependence on one owner), not legal advice.
+182. Insurance deep-dive India — the pyramid (Essential — health
+    insurance base + top-up ₹13,000–25,000/yr; Essential if dependants —
+    term life ₹10,000–20,000/yr; Important — professional indemnity
+    ₹5,000–30,000/yr; Important — personal accident ₹3,000–8,000/yr;
+    Valuable — critical illness ₹5,000–15,000/yr), health (base ₹5–10
+    lakh — individual or family floater, family of 3–4 floater ₹7–10 lakh
+    adequate as base; look for — cashless network hospitals in your city,
+    no room rent sub-limits, no co-payment clause, pre-existing disease
+    coverage after 1–4 yr waiting period, maternity if relevant; top
+    insurers — Niva Bupa, Star Health, Care Health, HDFC Ergo Optima
+    Restore, Aditya Birla Activ Health; 30-yr-old non-smoker ₹10 lakh
+    plan ₹10,000–18,000/yr; super top-up ₹25–50 lakh additional —
+    activates when bill exceeds base sum insured, ₹50 lakh super top-up
+    with ₹5 lakh deductible costs just ₹3,000–6,000/yr, combination gives
+    ₹55 lakh total cover at fraction of cost; one hospitalisation without
+    insurance — average ₹1.8–4.5L in metros; medical inflation 12–13%/yr;
+    first-time freelancer purchaser average sum insured ₹8.4 lakh,
+    advisors recommend min ₹10L in metros), term (how much — min 10–15×
+    annual gross income; ₹10 lakh income → ₹1–1.5 crore; add outstanding
+    loans on top; modern benchmark 15–20× annual income (income
+    replacement — ₹12 lakh × 25 working years = ₹3 crore potential
+    earnings, adjusted for ~6% inflation); pure term plan — no return of
+    premium, no investment component; ₹1 crore, 30-yr-old, 30-yr policy
+    ₹10,000–15,000/yr; best plans — LIC eTerm, HDFC Click 2 Protect,
+    ICICI iProtect Smart, Max Life Smart Secure Plus; buy as early as
+    possible — 25-yr-old no PEDs pays ₹6,000/yr for ₹10L health cover,
+    35-yr-old with diabetes pays ₹16,000–20,000/yr with 4-yr waiting
+    period; income proof without salary slip — ITR last 2–3 years, Form
+    26AS, bank statements, CA-certified income statement; insurers
+    average last 2–3 years declared income, sum assured capped as multiple
+    of that average), the stack (priority order — health individual
+    ₹10–15L ₹8,000–18,000; term ₹1–2 Cr ₹6,000–14,000; critical illness
+    ₹15–25L lump sum ₹8,000–15,000; personal accident + disability
+    ₹25–50L ₹2,000–5,000; professional indemnity ₹10–50L ₹5,000–20,000),
+    the safety net (Code on Social Security 2020 in force 21 Nov 2025;
+    gig workers registered after 90 days with an aggregator in a FY (120
+    days across platforms) get PM-JAY health cover up to ₹5 lakh/yr +
+    e-Shram accident insurance ₹2 lakh, funded partly by aggregator
+    contributions — but it falls short of a real safety net), the buying
+    rules (compare ≥3 plans — health buyers who compare pay ≥20% less,
+    term buyers cut first-year premiums ~30%; goal is not cheapest —
+    adequate protection without straining budget; check claim settlement
+    ratio; no room rent sub-limit — room rent limits proportionally
+    reduce ALL claim components; restoration benefit — sum insured
+    restored after claim same year; no claim bonus — sum insured increases
+    each claim-free year; floater cheaper per person than individual
+    policies but depletes faster if more than one member claims same
+    year), not financial advice.
+183. Networking system — the 5 layers (1. Core clients — repeat revenue
+    + strongest referral source, high-touch low frequency; 2. Peers —
+    other freelancers in niche + adjacent niches, client swaps,
+    collaboration, overflow referrals, medium ongoing; 3. Communities —
+    groups/forums where ideal clients hang out, visibility + credibility +
+    inbound, consistent small daily dose; 4. Industry — events,
+    conferences, podcasts, public spaces, authority + top of funnel,
+    bursts few times/year; 5. Audience — followers/readers who know your
+    name + point of view, compounding inbound demand, slow long-term), the
+    channels (referrals convert 30–50%, high quality, medium time;
+    platforms like Upwork 5–15%, mixed quality, high time; best leads
+    come through personal connections + community referrals rather than
+    job boards), the system (don't do it all at once — join 10
+    communities + 3 events/month + post daily = burnout in a quarter;
+    invest in layers that matter most; community participation → pipeline
+    — be helpful not promotional, answer questions thoroughly, share
+    insights, comment, contribute meaningfully to open source), the
+    events (before — research speakers/attendees, prepare 30-sec intro,
+    set a goal e.g. 3 meaningful conversations; during — arrive early,
+    listen more than you talk, ask about their challenges; after —
+    LinkedIn request within 24h, reference something specific, suggest a
+    follow-up call, follow up within 48h, schedule 1:1 coffee, nurture),
+    the maintenance (monthly — share useful article/tool by email/DM;
+    quarterly — check in, quick call; yearly — meet for coffee/virtual
+    catch-up; ongoing — engage with their content on LinkedIn; 80-20 —
+    focus 80% of networking energy on the 20% of connections most likely
+    to matter), the community types (online forums — searchable
+    knowledge, long-form answers; Slack/Discord — real-time feedback;
+    social groups Facebook/Reddit — large membership, job leads, peer
+    support; niche platforms Dribbble/GitHub — portfolio-focused; local
+    meetups/coworking — face-to-face trust, partnerships, local leads;
+    paid mastermind — curated, high-quality, accelerated growth +
+    accountability; examples — Indie Hackers, GitHub, Dribbble, Dev.to,
+    Stack Overflow).
+184. Client feedback system — the timing (send within 24–48h of project
+    sign-off — value fresh, relief at peak; wait >1 week — emotional
+    connection fades, request feels like a chore; for retainers don't wait
+    until end — monthly 2-question pulse survey; automated message 1–2h
+    after appointment — optimal response rate; next day — response rates
+    drop 20–30%; >48h — too late), the form (7 questions — focus on
+    outcomes not vague compliments; keep it brief — ≤5 min to complete;
+    include explicit checkboxes for testimonial use + case study rights;
+    automate into PM/invoicing workflow; the 7 questions — why did you
+    choose us? what held you back before buying? who/what did you compare
+    us with? what did you like most? what should we improve? where did
+    you hear about us? how would you describe us to a friend?), the
+    metrics (CSAT — single-question rating after support
+    interaction/milestone; CSAT% = (4 or 5 ratings ÷ total responses) ×
+    100; target ≥90%; NPS — "On a scale of 0 to 10, how likely are you to
+    recommend me to a friend or colleague?" 0–6 detractors, 7–8 passives,
+    9–10 promoters; NPS = %Promoters − %Detractors; example — 100
+    responses, 50 promoters, 30 passives, 20 detractors → NPS 30; target
+    +40 or higher with small client counts; First Response Time — median
+    weekly, under 15 min when online, under 4 business hours in deep
+    work/off-hours; Time to Resolution — within 24h most support
+    questions, 48h multi-step fixes; Response Quality Score — self/peer
+    1–5 on clarity, accuracy, empathy, resolution, average ≥4.3), the
+    response rates (single-question rating 30–45%; rating + open-ended;
+    NPS 25–35%; SMS highest — 98% open rates, 30–45%; email 10–20% but
+    allows longer surveys; WhatsApp/Messenger — conversational, more
+    detailed responses), the funnel (satisfaction check 1–2h after
+    appointment → if 4–5 stars, immediately ask for public review with
+    direct link (Google Business Profile first — most impactful for local
+    search, then Facebook); if 1–3 stars, route to private complaint
+    resolution — never ask unhappy clients for public reviews), the
+    negative feedback (most valuable kind — tells you exactly where to
+    improve; respond within 2h; reply to detractors within 24h — thank
+    them, clarify, propose one concrete fix or credit if appropriate;
+    never cherry-pick only happy clients — you need the negative feedback
+    most of all), the loop (tag feedback by theme — scope, timeline,
+    communication, quality, billing; one weekly improvement task based on
+    top theme — new kickoff template, clearer change-request policy,
+    preflight QA checklist; monthly review — gather answers in one
+    spreadsheet, tag by topic, count, pick 3 most frequent, assign owner
+    + deadline, tell customers what you changed; call a customer who
+    stopped buying — not to sell, to understand: why did you stop, what
+    are you using now, what would need to change for you to come back,
+    what did you like about us?).
+
 ## Technology / implementation details
 
 - Single self-contained `index.html` — vanilla HTML, CSS and JavaScript.
@@ -1710,6 +2003,339 @@ free tools)
     contract essentials deep-dive, the proposal win-rate system, the
     money system (Profit First), the burnout recovery plan, firing a
     client and the free tools stack 2026, all built into Round 2.
+24. **Twenty-first advanced round (items 177–184)** after research on
+    niching, referral programs, scope creep, content marketing, business
+    registration India, insurance, networking and client feedback — the
+    niche finder, the referral program, scope creep prevention, the
+    content marketing system, business registration India, the insurance
+    deep-dive India, the networking system and the client feedback
+    system, all built into Round 2.
+25. **Twenty-second advanced round (items 185–192)** after research on
+    rate increases, onboarding email sequences, portfolio SEO, LinkedIn
+    profile optimization, work-life balance, income tax India, client
+    communication templates and annual planning — the rate increase
+    system, the onboarding email sequence, portfolio SEO, the LinkedIn
+    profile optimizer, the work-life balance system, income tax India,
+    the client communication templates and annual planning, all built
+    into Round 2.
+
+## Advanced features, round 22 (added 5 Dec 2026 — twenty-second
+research round: rate increases, onboarding email sequences, portfolio
+SEO, LinkedIn profile optimization, work-life balance, income tax
+India, client communication templates, annual planning)
+
+185. Rate increase system — the 7 signals (consistently fully booked —
+    raise 20–30% and observe; clients accept quotes without negotiating
+    — universal immediate acceptance = underpriced; rates unchanged >1
+    year — a rate right 18 months ago is probably 10–20% below today;
+    resentment toward certain clients/projects — solution is almost
+    always a rate increase; skills/results significantly developed;
+    responsibilities grown — started as writer now handle research/SEO/
+    content planning/editing/publishing; faster without reducing quality
+    — beginner 8 hrs, you 3 hrs; client increasingly depends on your
+    judgment; work produced identifiable results — traffic, leads,
+    engagement, conversion, faster delivery), the sizes (annual inflation
+    adjustment 5–10% — minimum every year; skill-based 10–20%; market
+    correction 20–50% — phase over 2–3 increases; premium positioning
+    50–100%+ — repositioning entire offering; for existing clients keep
+    individual increases to 15–25% at a time, larger phased over 2
+    quarters; new clients always get current highest rate from day one),
+    the 5 scenarios (routine annual increase healthy client 5–10%,
+    30–60 days notice; underpriced legacy client 20–50% phased if over
+    30%, 60–90 days; retainer outgrew scope — reprice to actual scope
+    often 15–30%, next billing cycle 30+ days out; returning client
+    after a gap — current standard rate, no bridge, new quote is the
+    notice; client pushes back — hold the rate, flex the scope), the
+    maths (New rate = Current rate × 1.30; 25% increase + losing 20% of
+    clients = same income with 20% less work; actual client loss from
+    well-communicated increase typically 5–10%, not 20%; expected value
+    almost always positive; 65% of service businesses raised prices in
+    past year — Jobber 2026 survey of 1,000+ owners, 91% among most
+    established fully booked businesses; CPI rose 3.8% over 12 months
+    ending April 2026), the framework (1. Set new rate — market research
+    + experience + utilisation; 2. Segment clients into 3 groups; 3.
+    Give 30 days notice minimum; 4. Communicate value not price; pick an
+    annual date — January and September common, budget season — and put
+    it on calendar; raise on your schedule not in panic — worst time is
+    the month a project falls through; a rate email needs exactly 3 facts
+    — new rate, date it starts, what happens to work in progress — under
+    150 words), the templates (standard annual 5–15%; significant
+    increase with value framing 15–25%).
+186. Onboarding email sequence — the 10 emails (1. Welcome and
+    confirmation — within 1 hour of signed agreement; 2. Deposit invoice
+    — Day 1 immediately after welcome; 3. Intake, assets, access request
+    — Day 1 alongside welcome; 4. Kickoff invitation + agenda — Day 1–2,
+    ≥24h before call; 5. Document and access chase first nudge; 6.
+    Document chase second nudge with consequence; 7. Kickoff follow-up —
+    within 24h of kickoff call; 8. First deliverable week one; 9.
+    No-response follow-up; 10. Onboarding complete, handoff to delivery),
+    the rules (one ask per email — an email with 3 requests gets 1
+    response addressing whichever was easiest; emails 1–4 all go out on
+    day one deliberately — everything you need should be requested at the
+    same time, not discovered in sequence over a fortnight; one clear next
+    step + easiest possible way to reply; send kickoff welcome right after
+    signature/payment/booking; first check-in 3–7 days after start to
+    surface blockers early), the 5 templates (kickoff welcome; what
+    happens next; information request; first check-in; quiet-client nudge
+    after silence), the 6-stage framework (1. Pre-Boarding — contract
+    signed, deposit invoiced, welcome email, intake form; 2. Contract &
+    Payment — scope/terms/payment logistics confirmed in writing; 3.
+    Kickoff Call — 30-min agenda 0–5 introductions, 5–15 goals/success
+    metrics/priorities, 15–22 timeline/milestones/check-in cadence, 22–27
+    tools/access/channels, 27–30 recap next steps + owners; 4. Project
+    Setup — tools/file access/channels handed over + tested; 5.
+    Communication Norms; 6. Handoff to delivery), the welcome email
+    (deposit received, project booked, first milestone + date; what I need
+    from you by [date]; how feedback works; what happens next in one
+    sentence), the shorter variant (one-deliverable project under a week —
+    compressed version).
+187. Portfolio SEO — the 10 priorities (1. Be clear about clients +
+    projects you want; 2. Create useful pages for main services; 3. Use
+    language prospective clients actually use; 4. Show real work,
+    testimonials, expertise; 5. Publish content that answers questions
+    before hiring; 6. Connect articles/services/portfolio/contact with
+    internal links; 7. Use local SEO only when genuinely local; 8. Keep
+    site crawlable, mobile-friendly, secure, reasonably fast; 9. Measure
+    search visibility + actual inquiries; 10. Improve promising pages
+    before creating more content), the keyword research (what would a
+    client type the moment they're ready to pay? Not what you call your
+    service — what they call their problem; sort by intent; niche 500–
+    2,000 monthly searches across related variations; combine skill +
+    industry + outcome + geography; specialist content wins searches
+    platforms can't justify producing; tools — Ahrefs, SEMrush, Google
+    Keyword Planner, Ubersuggest; look at Search Console queries already
+    generating impressions), the case-study SEO (each case study targets
+    one service + industry combination; 5 parts — challenge, approach,
+    implementation details, results with specific metrics, client
+    testimonial; H2 headings for questions prospects ask; descriptive alt
+    text + captions — portfolio images can rank in image search; link each
+    case study to related blog posts; update case studies yearly with new
+    results), the local SEO (Google Business Profile even for home-based
+    business — hide home address or use coworking space; accurate
+    categories; complete services/description/hours/service area; a page
+    for each city/region served with local elements — testimonials from
+    clients in that area, local case studies, references to local
+    communities; location phrases naturally — "freelance web developer
+    serving Chicago businesses"), the 2027 shifts (search happens in more
+    places — ChatGPT, Gemini, Perplexity, Google AI Mode favour clear
+    well-structured sites mentioned elsewhere; E-E-A-T — experience,
+    expertise, authoritativeness, trust — real client work + real numbers
+    + real face beats faceless content farm; thin pages don't survive —
+    focused 8-page site with honest case studies can outrank 200-page
+    generic site), the 30-day plan (track the numbers that matter;
+    regularly-updated website — even changing a few sentences shows it's
+    not neglected; Yoast free SEO plugin for WordPress).
+188. LinkedIn profile optimizer — the principle (profile is NOT a resume
+    — it is a landing page for your professional brand; every section
+    must answer the visitor's question), the headline (most important for
+    search + first impressions; up to 220 characters, old limit 120
+    usually plenty; clearly say what you do, who you help, include
+    keywords "freelance" + role e.g. "freelance writer"; formulas — I help
+    [audience] [achieve result] | [Credential]; [What you do] for [who] |
+    [Proof point]; [Title] | [Outcome] | [Keyword]; [What You Do] |
+    [Specialization] | [Value Proposition] | [Social Proof]; dull vs
+    compelling — "President at LDM Company" vs "Freelance medical writer
+    of targeted content, on time, every time"; "Editor" vs "Freelance
+    editor, delivering clear, accurate content"; lead with value not title;
+    ≥1 primary keyword; pipe | to separate; no emojis unless industry
+    norm), the About (2,600 chars max, recommended 1,500–2,000, 3–5
+    paragraphs; first 220–270 chars show before "See more" — even less on
+    mobile — highlight value in plain language there; structure — Hook
+    (problem, "you" language), Solution, Proof (achievements with
+    specific numbers), Background (brief career context, not a resume),
+    CTA (DM/email/book a call/download); optional keywords line —
+    Specialties: keyword 1, 2, 3, 4), the completeness (rank higher with
+    industry, location, photo, current role, 2 past roles, education, ≥5
+    skills, ≥50 connections; profile completeness + relevant keywords in
+    headline are top search algorithm criteria; 100% of freelancers who
+    use social networks for business use LinkedIn — 2025 survey, up from
+    91% in 2023), the sections (Featured — 3–5 items, strong samples +
+    proof, measurable results; Experience — 3–5 bullets per role, scope +
+    impact; Skills — list up to 50, order by relevance + endorsements,
+    technical + soft + industry terms; Recommendations — collect client
+    feedback; Contact — email + website in both Contact info and About),
+    the keyword strategy (primary 3–5 — headline + about; secondary 5–8
+    — experience + skills; industry terms 3–5; sources — job postings for
+    roles your audience holds, competitor profiles, LinkedIn search
+    suggestions; place keywords in headline (highest weight), About,
+    Experience, Skills, Recommendations (ask recommenders to use them)).
+189. Work-life balance system — the protocol (Freelancer Integration
+    Protocol — 4 practices: anchor rituals, transition rituals, client
+    boundary protocols, weekly integration audits; anchor rituals —
+    consistent daily practices marking work start/stop, consistent actions
+    not consistent times; psychological detachment during leisure
+    consistently predicts well-being + reduced strain), the hours (start
+    from real energy not ideal day — hardest work in best hours,
+    calls/admin in afternoon; choose start + finish time each day; block
+    most important task in best hours; keep one half day or full day each
+    week free of client work; WHO/ILO — people working 55+ hrs/week face
+    higher risk of stroke + heart disease than 35–40 hrs; if regularly
+    working very long weeks — raise rates, narrow services or cut
+    clients), the shutdown (end of day: write tomorrow's top three tasks,
+    then close email + work apps; shutdown matters most — gives brain a
+    clear signal work is over; end-of-day ritual — write tomorrow's top 3,
+    close tabs, change clothes/go for walk; guilt is not laziness —
+    absence of explicit permission to stop, solved through structured
+    shutdown not willpower), the boundaries (put in writing at project
+    start — reply window e.g. "I answer messages within one working day";
+    working days for calls; revisions + scope — how many rounds, what
+    counts as extra; urgent requests — agree in advance what counts as
+    urgent + what it costs; state hours in email signature/chat status;
+    agree response times — same working day email, within an hour urgent
+    chat; mute notifications after stop time; use a clear urgent channel;
+    if must decline offer later date or smaller scope instead of flat no;
+    clients respect clear terms more than vague ones), the workspace
+    (dedicated work zone — even a corner works if used only for work;
+    when you leave it, you're off; keep tidy, screen at eye level, chair
+    that supports you; coworking space for physical boundary; pack tools
+    away at end of day; separate login/profile for work on shared devices;
+    laptop in a drawer at 5), the rhythm (daily framework — Morning focus
+    work (creative/high-value), Midday admin (emails/meetings/check-ins/
+    revisions), Afternoon wrap-up (planning next day, light tasks,
+    learning), Evening personal time (disconnect intentionally); design day
+    around energy not hours — night owl shouldn't force 9-to-5; breaks in
+    calendar before day fills up — few minutes away from screen, proper
+    lunch away from desk; treat personal plans like client meetings — put
+    them in calendar first; recurring commitments (class/sports) harder to
+    cancel than casual plans; use gaps between projects for rest not only
+    finding next client; if working while away keep fixed work block +
+    protect rest of day), the weekly review (10 min every Friday — how many
+    hours did I actually work? which tasks took longer than planned? did I
+    protect my free time? if not what got in the way? what is one change
+    for next week?), the feast-or-famine protocol (cap on max work hours
+    during busy periods + defined minimum effort during slow periods;
+    guilt — structured shutdown practices).
+190. Income tax India — the classification (freelance earnings = Profits
+    and Gains from Business or Profession (PGBP), not salary; no employer,
+    no Form 16, on many invoices no TDS; ₹75,000 standard deduction for
+    salaried employees does NOT apply to PGBP income), the 44ADA (eligible
+    professionals declare 50% of gross receipts as taxable income,
+    ceiling ₹50 lakh standard (₹75 lakh if cash receipts ≤5% of total
+    receipts); no detailed books needed; declaring less than deemed 50%
+    triggers compulsory tax audit; ITR-4 (Sugam) if 44ADA — resident
+    individual, total income up to ₹50 lakh; ITR-3 if above ₹50 lakh,
+    want to claim expenses >50%, maintain proper books, multiple income
+    sources; ITR-4/ITR-1 barred where company director, short-term
+    capital gains or 112A gains >₹1.25 lakh, unlisted equity shares, any
+    asset/signing authority outside India, foreign-source income, deferred
+    ESOP tax, carried-forward loss, total income >₹50 lakh — then file
+    ITR-3; NRIs cannot use 44ADA or ITR-4; eligible professions —
+    engineering, consultancy etc.), the new regime (FY 2026–27 default —
+    basic exemption ₹4 lakh; net taxable income up to ₹12 lakh gets full
+    rebate → effectively zero tax for 44ADA freelancers earning up to ₹24
+    lakh gross receipts; Income-tax Act 2025 replaced 1961 Act from tax
+    year 2026-27 (1 April 2026); AY 2026-27 return (FY 2025-26 income)
+    still governed by 1961 Act; return due 31 Aug 2026 for non-audit
+    professionals), the advance tax (liability ≥₹10,000 → advance tax;
+    44ADA — 100% in single instalment on/before 15 March; regular
+    (ITR-3) — 4 quarterly instalments; advance tax follows year of income
+    not date paid — 15 March 2026 instalment was 1961 Act payment, 15
+    June 2026 instalment a 2025 Act payment), the deductions (business
+    expenses — rent for business property; repairs to building/equipment
+    (computers, laptops, printers); depreciation on assets; utilities
+    (electricity, telephone, conveyance, office supplies, internet);
+    software licence fee annually; business travel; meal/hospitality/
+    entertainment during business travel; insurance costs on
+    assets/premises; domain registration, apps purchase + maintenance;
+    life insurance premium; expenses must be incurred during the FY, not
+    capital/personal, not for prohibited purpose; maintain books of
+    accounts under 44AA if prescribed profession income >₹1,20,000;
+    disclose debtors, creditors, bank balance, capital invested; bank
+    account as proof of payment), the TDS (clients deduct 10% under 194J;
+    TDS withheld is not extra tax — it's a credit offset against final
+    liability, verify via Form 26AS + AIS), not financial/tax advice (talk
+    to a CA).
+191. Client communication templates — the 12/14 messages (kickoff;
+    weekly status update; delay notice; feedback request; revision round
+    summary; invoice reminders; handover; testimonial request; project
+    close; + welcome/what happens next; what I need from you; kickoff
+    recap; quiet client; your own delay; revisions used up; time-off
+    notice; delivery + handoff; check-in weeks after launch; rate
+    increase; saying no; ending the work; scope change + late invoice
+    follow-up covered separately), the 4 rules (one message, one job — an
+    update that also chases an invoice gets half read; subject line + email
+    body with [placeholders] + short chat version for Slack/Teams + when
+    to send + tone; everyday templates — disputes/overdue invoices/ending
+    a project need firmer tone, separate guide), the cadence (kickoff
+    within 1 business day of signed agreement; weekly status same day/time
+    every week; delay notice the day you know; feedback request with every
+    deliverable needing approval; revision summary after each round;
+    invoice reminders with invoice, 3 days before, on due date; handover
+    at end of project; testimonial request 2–4 weeks after launch; project
+    close within a week of handover), the weekly update (same 4 headings
+    every week — Done this week (1–3 bullets), Next week (1–3 bullets),
+    Waiting on you (specific item + date needed), Blockers; takes a few
+    minutes, client almost never has to ask; include hours logged +
+    project completion %; send weekly even when not much to report), the
+    delay (a delay told early is a scheduling change; told on deadline is
+    a trust problem; message = new date + one plain reason + what changes;
+    when you're the one who's late tell them early — day before deadline
+    is already late; one honest sentence on why e.g. data migration took
+    longer than estimated), the quiet client ("If I have it by [date],
+    we're still on track for [delivery date]. If not, I'll [pause work
+    and move delivery to [new date] / go ahead with [default choice],
+    which we can change later]"), the communication policy (set rules
+    once — Updates: short written update every [Friday]; Delays: if
+    feedback/materials arrive late, delivery date moves by same amount;
+    email responses within 24h on business days; weekly progress updates
+    every Friday; email for regular updates/documentation/invoices; poor
+    communication causes more project failures than technical issues), the
+    channel comparison (email — formal updates, contracts, long-form;
+    searchable paper trail; can be slow, easy to lose in inbox; chat —
+    quick; phone — difficult conversations).
+192. Annual planning — the principle (an annual plan is NOT a wish list
+    — it is a resource allocation document that forces you to say no to
+    good ideas so you can say yes to the best ones), the 1-hour plan (1.
+    Look back at what worked in 2026 — 10 min; 2. Set base income +
+    target income — 10 min; 3. Choose 3 goals — 10 min; 4. Give each
+    quarter one focus — 15 min; 5. Plan first 30 days — 10 min; 6. Put it
+    in calendar — 5 min), the income (base = what you need to live
+    comfortably + keep work running; target = exciting + still possible;
+    divide each by 12 for monthly figure; revenue target ≈ (Living costs
+    + business costs) ÷ (1 − tax rate); example — 2 monthly clients by
+    April; raise rates for new clients in January; publish 3 portfolio
+    pieces by June; take Friday afternoons off by September), the goals
+    (3–5 annual goals max — Freelancers Union: pick few things with
+    biggest impact; one goal from each area — Income (revenue, rates, avg
+    project size), Clients (number, quality, concentration), Marketing +
+    pipeline (outreach, referrals, portfolio); make each specific +
+    measurable; split outcome goals from action goals — Outcome: Earn
+    $85,000 this year; Action: Raise rates for new clients by 15%
+    starting Jan 1; Action: Send 8 pitches/week until calendar 80%
+    booked; goal quality check — Specific (explain in one sentence?),
+    measurable, why it matters, resources needed; annual theme — single
+    word/phrase guiding every decision), the quarters (Q1 Jan–Mar set up
+    — refresh portfolio/rates/services, look for first monthly client; Q2
+    Apr–Jun build — deliver great work, collect testimonial, offer
+    retainer; Q3 Jul–Sep grow — try one new service or one new place to
+    find clients; Q4 Oct–Dec rest + review — look back, thank clients,
+    plan next year; annual $85,000 → Q1 $18,000, Q2 $21,000, Q3 $21,000,
+    Q4 $25,000; productized service — Q1 define package + price, Q2 sell
+    to 3 existing clients, Q3 add sales page, Q4 sell 10 total; resource
+    allocation — always 10–20% buffer for unexpected opportunities/
+    emergencies; gate — complete year-in-review before setting new goals;
+    confirm annual goals before cascading into quarters), the review
+    rhythm (Weekly 15 min — review week's actions vs monthly targets;
+    Monthly 30 min — review monthly progress vs quarterly milestones,
+    write down one lesson; Quarterly 2 hours — full review, adjust goals,
+    reallocate resources, score each goal on track/behind/done; Annually
+    half day — full annual review + next year planning; add review at
+    start of each quarter + 20-min slot every Monday to glance at 3 goals;
+    keep goals on one page you can see — note pinned in project tool, doc
+    on desktop, printed sheet by desk; one row per goal, columns
+    target/current/status; template — Direction (1–2 sentences about
+    life/work building over 3–5 years), Life areas 3–5 years (Work/Health/
+    Money/People), This year (≤3) with Why + Finish line (measurable
+    result by date) + Obstacle plan (If [likely obstacle], then [what you
+    will do]), This quarter, This month, This week, Not this year).
+25. **Twenty-second advanced round (items 185–192)** after research on
+    rate increases, onboarding email sequences, portfolio SEO, LinkedIn
+    profile optimization, work-life balance, income tax India, client
+    communication templates and annual planning — the rate increase
+    system, the onboarding email sequence, portfolio SEO, the LinkedIn
+    profile optimizer, the work-life balance system, income tax India,
+    the client communication templates and annual planning, all built
+    into Round 2.
 
 ## Three major improvements planned for Round 3
 
@@ -2331,6 +2957,259 @@ free tools)
   vs 160; v20: 133 vs 168).** Zero page errors on desktop and 390px; one
   failed request only — Google Fonts failing in the sandbox (environmental,
   system-font fallback renders).
+- Twenty-third upgrade verified 5 Dec live in headless Chromium
+  (Playwright, exported v23 build): rate increase system — signals
+  checklist with live scoring, size bands, 5 scenarios with notice
+  periods, live rate calculator (₹1,000 +30% → ₹1,300), break-even maths
+  (25% increase + losing 20% of clients = same income with 20% less
+  work), 2 copyable templates; onboarding email sequence — the 10 emails,
+  one-ask-per-email rules, 6-stage framework, 30-minute kickoff agenda
+  (0–5 introductions, 5–15 goals, 15–22 timeline, 22–27 tools, 27–30
+  recap), 5 copyable templates; portfolio SEO — the 10 priorities as a
+  scored checklist, live keyword-phrase builder (skill + industry +
+  outcome + geography), case-study and local SEO, the 2027 shifts
+  (ChatGPT/Gemini/Perplexity/AI Mode, E-E-A-T, thin pages don't survive);
+  LinkedIn profile optimizer — live headline builder with the 220-character
+  counter, About structure with a live character counter, completeness
+  checklist; work-life balance system — Integration Protocol, energy-based
+  hours, shutdown ritual, written boundaries, workspace, daily rhythm,
+  Friday review, feast-or-famine protocol; income tax India — PGBP
+  classification, live Section 44ADA planner with new-regime estimate
+  (₹24L gross → ₹0 tax; ₹40L gross → ₹2,08,000; ceiling drops to ₹50L
+  when cash receipts exceed 5%), ITR-4 vs ITR-3 rules, advance tax,
+  deductions, 194J TDS, labelled not tax advice; client communication
+  templates — full message library, 4 rules, sending cadence, copyable
+  weekly-update, delay and quiet-client templates; annual planning — the
+  1-hour plan, live revenue-target calculator ((₹6,00,000+₹1,00,000)÷
+  (1−0.10) → ₹7,77,778/yr), goal and quarter frameworks, review rhythm,
+  one-page plan builder. Hub: "192 tools" (3 occurrences), what's-new
+  lists 185–192, lede names all 8 v23 features, submission summary "23
+  build rounds" (via `r2SummaryText()`), readiness checklist checks all 8
+  v23 card functions. **Two real defects found, fixed and re-verified
+  live: (1) 187 Portfolio SEO keyword builder — after analysing, the card
+  showed placeholder phrases ("freelance [skill] for [industry]") and
+  typing real values changed nothing; the listener wrote into `x23kwOut`,
+  which is the Outcome text input itself (duplicate id), so nothing
+  rendered. Fix: phrases output moved to dedicated `<div id="x23kwPhrases">`;
+  listener retargeted; `seo23KwHTML` untouched. Fix retest 24/24 PASS —
+  keyword builder builds all 5 phrases live ("freelance web design for
+  bakeries", "hire a web design in Lucknow", …), re-renders on a second
+  change (industry "clinics"); headline over-limit at 232/220 chars;
+  44ADA ₹24L → ₹0 tax; 192 review rhythm + Q1–Q4; R2 demo e-commerce 76%;
+  console errors only the sandbox-blocked Google Fonts request; zero page
+  errors; desktop overflow 0px; 390px overflow 0, zero unclipped wide
+  elements; all 8 v23 cards render. (2) r13 Retainer designer (feature
+  116) — with 10h × ₹1,500/hr + 15% premium, the card showed "Monthly
+  retainer: ₹17,300 — 10 h × ₹1,500/hr = ₹15,000, plus 15% priority
+  premium (₹2,250)" while components sum to ₹17,250 — a silent ₹50 gap.
+  Source: headline is `Math.round(base*(1+prem/100)/100)*100` (rounded to
+  nearest ₹100; 17,250 → 17,300), components unrounded. Fix: kept formula
+  + rounding, added "rounded to the nearest ₹100" to the sentence. Fix
+  verified by `artifact.inspect` (inspection 08002a64-39aa-44a0-9088-
+  a475f50e10d2): rendered sentence exactly "Monthly retainer: ₹17,300 —
+  10 h × ₹1,500/hr = ₹15,000, plus 15% priority premium (₹2,250), rounded
+  to the nearest ₹100. Overage beyond the banked hours bills at 100–125%
+  of your standard rate: ₹1,500–₹1,875/hr. Estimate from your own floor
+  rate — the final figure is confirmed in the retainer agreement." All
+  three checks pass (₹17,300 ✓, parts ₹15,000 + ₹2,250 ✓, "rounded to
+  the nearest ₹100" ✓); maths confirmed (₹15,000 + ₹2,250 = ₹17,250 →
+  ₹17,300; JS `Math.round` rounds the exact halfway case up). Inspection
+  recommendation: no modification required. One recorded caveat: no
+  captured screenshot shows the card with those exact inputs set — the
+  verdict rests on the deterministic source template, the `inr()`
+  formatter, and the input/change wiring, not a screenshot of that
+  interaction. Export refreshed after the fix.** Full cross-verification
+  of v1–v23 (Scripts A+B+C): Script A 66/74 PASS (other 7 failures were
+  probe artifacts — bakery readiness is 50%, not 76% (76% is the R2
+  demo's e-commerce sample); 188 probe input too short; 190 regex vs
+  actual "owe no tax up to ₹24 lakh"; 192 tab-separated cells + case;
+  console filter by failed-request URL; 390px flagged elements were inside
+  `overflow-x:auto` wrappers); Script B (v22–v15 regressions) 80/85 PASS
+  (all 5 failures diagnosed as probe artifacts, none page defects: 179
+  "52% of projects" — page says "Projects that experience scope creep |
+  52% (PMI)"; 184 wording "Within 24–48h", SMS 98% phrasing; v19
+  testimonial toast timing flake (retry caught it); v19 upsell probe
+  duplicated template words (default preview is the exact researched
+  script); v15 walk-away ₹45,000–₹78,800 (2250×35h=78,750 rounds to
+  ₹78,800)); Script C (v1–v14) all executed checks pass — latest run: all
+  title groups r10–r14 PASS; core sample-2 vague-term flag PASS; core
+  Confirmed-item click highlights evidence (`<mark>`, marks=1) PASS; r1
+  change-request checker (Blog — New addition, +4–7 hours) PASS; r2
+  WhatsApp import PASS (sender picker "Who is the client in this chat?
+  Priya (1 messages)" → "Use this sender's messages" fills the request
+  box with the client text); r2 proposal 3 tiers + SOW PASS; r3 guided
+  interview PASS (Q1 "What do you need built?", advances to Q2 "What is
+  the main goal" on option click — there is no `#ivNext` button; the flow
+  advances by clicking an option); r4 scope-creep script (₹5,000, 3 days)
+  + copy toast PASS; r5 contract (Copyright Act 1957 + kill fee) +
+  markdown copy/download PASS; r6 referral blurb built from brief PASS;
+  r8 lead pipeline PASS; r9 tax planner v1 44ADA PASS; r10 portfolio
+  builder + download PASS; r12 time-off planner "Working weeks: 47 of
+  52" PASS. Diagnosed, not defects (script corrected at
+  `/tmp/brverify/v23early.js`): r3 voice note — text is "it needs Chrome
+  or Edge and microphone permission" (regex missed it; headless Chrome
+  lacks Web Speech, so the honest note correctly shows); r6 blurb toast —
+  text is "Forwardable blurb copied" (lowercase; check was case-sensitive);
+  r7 GST invoice — worked-example table IS present (₹60,000 / ₹10,800 /
+  ₹70,800) and the generated invoice is internally consistent (taxable
+  ₹33,300 + IGST ₹5,994 = ₹39,294, TDS ₹3,330, net ₹35,964 — test targeted
+  the wrong element); r11 emergency fund — computes on Save click
+  (`efSaveBtn`), not on input: after Save, "Target: ₹4,05,000 – ₹5,40,000
+  … You hold ₹50,000, which is 12% of the 9-month floor", layers
+  ₹45,000/₹45,000, ₹5,000/₹90,000, ₹0/₹4,05,000 — all correct; r13
+  retainer premium is a `<select>` (use `selectOption`), not an input.
+  Also established by diagnostics: read-aloud button is "🔊 Listen in
+  Hindi" (visible, speechSynthesis present); estimate accuracy shows the
+  honest empty state ("No finished jobs logged yet — so no correction
+  factor is shown") + PERT table (Pages × 5: 20h/27.5h/35h → 27.5h);
+  budget-vs-estimate needs a budgeted request — verified live: ₹15,000
+  budget → "Budget vs estimate: WITHIN the estimate … sits inside the
+  estimated market range (₹14,000 – ₹52,500)"; "Most popular" tier
+  ordering verified (Premium listed before Standard ★ Most popular);
+  "accept the proposal" present; version history text "Versions are saved
+  only in this browser (localStorage)" present. **Final clean end-to-end
+  Script C re-run (corrected `/tmp/brverify/v23early.js`): 41/42 PASS.**
+  The single failure is a probe artifact, not a page defect — proved live:
+  the check reads `document.body.innerText` for "needs Chrome or Edge",
+  but the `#voiceNote` element is `hidden` by default, and `innerText`
+  excludes hidden elements. Source confirms the wiring is correct:
+  `initVoice()` unhides the note and disables the Voice button only when
+  `SpeechRecognition` is absent. Proved live in a browser with
+  SpeechRecognition removed (`addInitScript`): note unhides (`hidden:
+  false`), button disabled, exact text "Voice input is not supported in
+  this browser — it needs Chrome or Edge and microphone permission.
+  Firefox does not support the Web Speech API, so please type the request
+  there." In headless Chromium (which *does* expose SpeechRecognition),
+  clicking Voice input honestly reports "Microphone permission was blocked
+  — allow mic access in the browser, then try again." No edit needed.
+  **Retainer-fix screenshot caveat — closed and visually confirmed.**
+  Screenshot: `/tmp/brverify/v23-retainer-17300.png` (also read visually).
+  With inputs 10h / ₹1,500/hr / 15% premium set, the card renders exactly
+  the sentence above. Models table, formula, and standard-terms boxes all
+  intact, no overflow. Hub / overflow / console re-confirmed in the same
+  run (`/tmp/brverify/v23final.js`, 9/10, plus follow-up check): "192
+  tools" appears 3× in rendered body text (hub demo copy, demo script,
+  readiness checklist "All 192 tools render in the results stack
+  (v1–v23)"); "23 build rounds" lives in `r2SummaryText()` (clipboard
+  content, same mechanism as v22's "22 build rounds"): verified live —
+  the function returns the exact line "192 numbered tools across 23 build
+  rounds", and clicking the real `#r2CopySummary` button toasts
+  "Submission summary copied". The probe's `bodyText` check for it was
+  the wrong element, not a page defect. Desktop overflow 0px (scrollWidth
+  1280 = innerWidth 1280); 390px scrollWidth 390 = innerWidth; zero page
+  errors on both viewports; the only failed request is the sandbox-blocked
+  Google Fonts stylesheet (environmental, system-font fallback). **No
+  artifact edits were made in the final run — no real defect was found.
+  Prior rounds' fixes (187 keyword-builder duplicate-id fix; r13
+  retainer rounding note) both hold live.** Evidence: scripts
+  `/tmp/brverify/v23early.js`, `/tmp/brverify/v23final.js`,
+  `/tmp/brverify/v23summary-check.js`, `/tmp/brverify/v23voice-diag.js`;
+  screenshots `/tmp/brverify/v23-retainer-17300.png`,
+  `/tmp/brverify/v23-desktop-final.png`, `/tmp/brverify/v23-390-final.png`.
+  Export tested is `~/workspace/your_files/briefready/briefready.html`
+  (refreshed 13:40 IST, after the retainer fix). **v23 is deploy-ready.
+  Nothing was deployed to GitHub Pages in that run — deployment is a
+  separate step.**
+- Twenty-second upgrade verified 5 Dec live in headless Chromium
+  (Playwright, exported v22 build): niche finder — 6 scorer inputs, all
+  5s → "Weighted score: 5 of 5"; positioning builder from real inputs
+  ("I help bakery owners struggling with no online orders, who need a
+  steady stream of online orders…"); exactly 5 validation checks, ticking
+  3 → "3 of 5" + kill rule (2 failures), all 5 → "5 of 5"; 3 lenses,
+  3-circle framework, 500–2,000 searches/month band, "uncomfortably
+  specific" narrowing; referral program — 500/500 → one-sentence offer
+  ("₹500 credit… ₹500 off their first project"); ready-to-forward text
+  built from the amounts; copy toasts; "Send us a friend", "How did you
+  hear about us?" tracking, partner network ("refer them first");
+  scope-creep prevention — 4 hrs × ₹1,200 → Yes-and script "4 hrs at
+  ₹1,200/hr = ₹4,800… push delivery to 25 Dec 2026"; option script
+  contains ₹4,800 + "swap it for one of the existing pages"; Yes-and and
+  boundary copy buttons toast; 7-step playbook, red-flag phrase "We will
+  figure it out as we go", 52% of projects (PMI); content marketing
+  system — pillar planner with 3 real themes → "Month 1 — Client
+  retention / Month 2 — Pricing / Month 3 — Proposals", "7 touch
+  points"; Sarah's tale ("zero new clients"), Day 1/3/7/10 distribution,
+  1-into-10 batch model, "How-to education" theme; business registration
+  (India) — GST checker: services ₹25,00,000 → "MANDATORY" (above ₹20
+  lakh); services ₹10,00,000 → "not mandatory"; goods ₹25,00,000 → "not
+  mandatory" (₹40 lakh threshold); 5 steps, Udyam, "no single
+  certificate", PAN/Aadhaar, current account; insurance deep-dive
+  (India) — term calculator on ₹10,00,000 income → minimum band
+  ₹1,00,00,000–₹1,50,00,000, modern benchmark up to ₹2,00,00,000;
+  pyramid, super top-up ₹55 lakh, "not financial advice"; networking
+  system — 30-second intro built live ("Hi, I am Abhi Yadav. I build
+  conversion websites for clinics and D2C brands."); copy intro toasts; 5
+  layers, referrals 30–50%, Upwork 5–15%, 48-hour follow-up; client
+  feedback system — NPS calculator 50 promoters / 30 passives / 20
+  detractors → "NPS = 30", 50% − 20%, 100 responses; copy 7-question
+  form toasts; 7 questions, CSAT ≥90%, +40 target present. Hub: "184
+  tools" (3 occurrences), what's-new lists 177–184, lede names all 8 v22
+  features, submission summary "22 build rounds" (via `r2SummaryText()`),
+  no stale "176 tools" / "21 build rounds". **Two real defects found,
+  fixed and re-verified live: (1) 390px overflow from tool 183 — the
+  Networking "5 layers" table (405px, unwrapped) pushed the page to
+  440px scrollWidth at a 390px viewport. Fix: both Networking tables
+  ("5 layers" + "The channels") wrapped in `overflow-x:auto`, matching
+  the v20 AI-toolkit fix. Source-verified: 2 wrappers, all rows/cell text
+  byte-identical. (2) Residual 390px overflow found by a fresh-browser
+  inspection after fix 1 — with the 183 tables wrapped, the page still
+  measured 391 vs 390; sole unclipped offender was the Retainer designer
+  card's unwrapped 4-column models table (356px in a 320px card), and the
+  tax-saving presumptive table also poked past its card. Fix: `overflow-x:
+  auto` wrappers around both tables plus a small-screen CSS guard
+  (`@media(max-width:760px){table{display:block;overflow-x:auto;
+  max-width:100%}}`). Re-verified live: 390px scrollWidth 390 = innerWidth,
+  zero unclipped wide elements; all three tool-183 tables report parent
+  overflow-x auto with full row sets (6/3/5 rows incl. headers); retainer
+  table intact (4 rows × 4 cols, internal scroll). Desktop at 1440
+  unchanged (scrollWidth 1440, tables still display:table).** Main run
+  95/102; the other 6 failures were all resolved as probe/harness
+  artifacts, none a page defect (184 combined content check — probe regex
+  too strict: the card says "24–48h of project sign-off" not "24–48
+  hours", SMS line carries "98%" as "(98%) — 30–45% respond"; v19
+  testimonial toast timing flake; v19 upsell probe inputs duplicated the
+  template's own words; v15 walk-away ₹45,000–₹78,800 — 2250 × 35h =
+  78,750 rounds to nearest 100 → ₹78,800, page correct; console errors —
+  only the sandbox-blocked Google Fonts request; 390px overflow — the
+  real defect above). v21/v20/v19/v18/v17/v16/v15 regressions all PASS
+  (retention ticking 3 → "3 of 5"; value calculator ₹5,400 fee + ₹3,750
+  floor + ROI 5.7×; contract ticking 3 → "3 of 10"; proposal ticking 4 →
+  "4 of 6"; Profit First ₹1,50,000 → ₹15,000/₹60,000/₹37,500/₹37,500 +
+  runway 6 months; burnout severe → "3–6 months or more"; firing ticking
+  5 → "Four or more signs is a verdict, not a mood"; free tools invoicing
+  → Wave; retirement ₹80,000 × 18% → ₹14,400 split (PPF ₹4,320 / NPS
+  ₹4,320 / SIP ₹5,760); time picker deep → "Time blocking + Pomodoro";
+  onboarding ticking 4 → "4 of 14"; invoicing ₹60,000 → 50% = ₹30,000;
+  portfolio ticking 3 → "3 of 6"; LinkedIn message built from Priya;
+  desk health ticking 4 → "4 of 7"; AI toolkit 8 hrs/week → 34.6 hrs/mo ≈
+  ₹34,640; emergency fund ₹45,000 → ₹2,70,000/₹4,05,000/₹5,40,000;
+  change-order fixed ₹6,000 / "20 Dec 2026" and hourly ₹1,200/hr capped
+  ₹8,000; scope-log `coHrs` stays empty while `co19Hrs`=6; 8 boundary
+  scripts; upsell default preview exact researched script; silent
+  check-in copy toasts; solo connection 3 of 9; year-end 3 messages from
+  "Priya" + bakery detail; referral one-liner, charm ₹3,000 → ₹2,997,
+  niche sentence, tax 3 of 7, insurance 4 of 8, OKR plan, LinkedIn
+  headline; invoice ₹60,000 → ₹30,000; NPS 60, CSAT 95%; case-study live
+  preview; clause checker 3 of 9; bookkeeping 44ADA + weekly review;
+  kickoff ticking (3 done), proposal self-check 2 of 8, burnout 3 →
+  "chronic zone" / 6 → "Crash risk", retirement ₹60,000/mo → ₹2,16,00,000;
+  rate-rise Priya ₹1,100 → ₹1,265; advance tax ₹1,00,000 → ₹15,000/₹45,000/
+  ₹75,000/₹1,00,000; GST Services → ₹20 lakh; maintenance preview; audit
+  4/10; walk-away maths verified correct (₹45,000–₹78,800 at the ₹2,250
+  floor over the bakery 20–35h band); post-mortem present). Core:
+  Confirmed items carry verbatim quote chips; no invented results. R2
+  demo analyses the e-commerce sample live (76% Brief Readiness); R2
+  checklist 9 items all ticked (25 checkmarks on page). Desktop overflow
+  0px (1280/1280); 1440 check after the CSS guard: 1440/1440, tables still
+  display:table. 390px: scrollWidth 390 = innerWidth after both fixes;
+  zero unclipped wide elements; all 8 v22 cards render; validation score
+  shows true total ("0 of 5 validation checks") at first render.
+  **Count note (checked, not a defect): section.card count above 130 vs
+  the "184 tools" claim — sub-items grouped inside cards, consistent with
+  prior rounds (v17: 105 vs 144; v18: 113 vs 152; v19: 125 vs 160; v20:
+  133 vs 168; v21: 141 vs 176).** Zero page errors on desktop and 390px;
+  one failed request only — Google Fonts failing in the sandbox
+  (environmental, system-font fallback renders).
 - Live GitHub Pages link verified after deploy (see repo).
 - Honest limits: mandi-style live data is not involved; this tool analyses
   text the user pastes. No login, no saved data.
