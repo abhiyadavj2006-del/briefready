@@ -1,0 +1,987 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>BriefReady</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+
+      :root {
+        --bg: #f4f4f1;
+        --surface: #ffffff;
+        --surface-2: #eceee9;
+        --ink: #1c1d1a;
+        --muted: #5d5f58;
+        --line: #dddcd4;
+        --brand: #175e36;
+        --brand-soft: #e3efe6;
+        --ok: #175e36;
+        --ok-soft: #e3efe6;
+        --warn: #92580a;
+        --warn-soft: #f7ecd7;
+        --bad: #a92c22;
+        --bad-soft: #f9e6e2;
+        --sugg: #33549e;
+        --sugg-soft: #e4eaf6;
+        --mark: #ffe58a;
+        --mark-ink: #1c1d1a;
+        --shadow: 0 1px 2px rgba(20, 22, 18, .06), 0 8px 24px rgba(20, 22, 18, .05);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #161714;
+          --surface: #20211d;
+          --surface-2: #26271f;
+          --ink: #eceee6;
+          --muted: #a3a69b;
+          --line: #3a3b33;
+          --brand: #7fc79b;
+          --brand-soft: #22392b;
+          --ok: #7fc79b;
+          --ok-soft: #22392b;
+          --warn: #e0aa54;
+          --warn-soft: #3d2f16;
+          --bad: #ef9a8f;
+          --bad-soft: #40231f;
+          --sugg: #9db8ec;
+          --sugg-soft: #26334f;
+          --mark: #8a6d1f;
+          --mark-ink: #fff6d8;
+          --shadow: 0 1px 2px rgba(0,0,0,.35), 0 8px 24px rgba(0,0,0,.25);
+        }
+      }
+
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 16px;
+        line-height: 1.55;
+      }
+      .wrap { max-width: 1180px; margin: 0 auto; padding: 20px 16px 64px; }
+
+      h1, h2, h3 { font-family: "Spectral", Georgia, serif; line-height: 1.2; margin: 0; }
+      h1 { font-size: clamp(26px, 4.5vw, 38px); font-weight: 700; letter-spacing: -0.01em; }
+      h2 { font-size: 21px; font-weight: 600; }
+      h3 { font-size: 17px; font-weight: 600; }
+      p { margin: 0; }
+      .lede { color: var(--muted); max-width: 62ch; margin-top: 8px; font-size: 16.5px; }
+      .privacy {
+        margin-top: 12px; display: inline-flex; gap: 8px; align-items: flex-start;
+        background: var(--brand-soft); color: var(--ink);
+        border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; font-size: 13.5px; max-width: 100%;
+      }
+      .privacy svg { flex: 0 0 auto; margin-top: 2px; }
+
+      .card {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+        box-shadow: var(--shadow); padding: 18px;
+      }
+      .input-card { margin-top: 20px; }
+      label.field-label { display: block; font-weight: 600; font-size: 14px; margin-bottom: 8px; }
+      textarea {
+        width: 100%; font: inherit; color: var(--ink); background: var(--surface);
+        border: 1px solid var(--line); border-radius: 8px; padding: 12px;
+      }
+      textarea:focus { outline: 2px solid var(--brand); outline-offset: 1px; border-color: transparent; }
+      #requestInput { min-height: 132px; resize: vertical; }
+      .samples { margin-top: 14px; }
+      .samples p { font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 8px; }
+      .sample-list { display: flex; flex-direction: column; gap: 8px; }
+      .sample-btn {
+        text-align: left; font: inherit; font-size: 14px; cursor: pointer;
+        background: var(--surface-2); color: var(--ink);
+        border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; min-height: 44px;
+      }
+      .sample-btn:hover { border-color: var(--brand); }
+      .sample-btn .q { font-family: "IBM Plex Mono", monospace; font-size: 13px; }
+      .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; align-items: center; }
+      .btn {
+        font: inherit; font-weight: 600; font-size: 15px; cursor: pointer;
+        border-radius: 8px; padding: 10px 18px; min-height: 44px;
+        border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+      }
+      .btn:hover { border-color: var(--brand); }
+      .btn-primary { background: var(--brand); border-color: var(--brand); color: #fff; }
+      @media (prefers-color-scheme: dark) { .btn-primary { color: #101408; } }
+      .btn-primary:hover { filter: brightness(1.08); }
+      .btn-small { padding: 6px 12px; font-size: 13.5px; min-height: 38px; }
+      .hint { font-size: 13px; color: var(--muted); }
+
+      /* Results layout */
+      #results { margin-top: 22px; }
+      .results-grid { display: grid; grid-template-columns: minmax(280px, 5fr) minmax(0, 7fr); gap: 18px; align-items: start; }
+      @media (max-width: 860px) { .results-grid { grid-template-columns: 1fr; } }
+      .original-panel { position: sticky; top: 14px; }
+      @media (max-width: 860px) { .original-panel { position: static; } }
+      .original-text {
+        white-space: pre-wrap; word-break: break-word; font-size: 15.5px; line-height: 1.7;
+        background: var(--surface-2); border-radius: 8px; padding: 14px; margin-top: 10px;
+      }
+      .original-text mark { background: var(--mark); color: var(--mark-ink); border-radius: 3px; padding: 0 2px; }
+      .panel-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+      .meta-chip {
+        font-family: "IBM Plex Mono", monospace; font-size: 12px; color: var(--muted);
+        border: 1px solid var(--line); border-radius: 999px; padding: 2px 9px; white-space: nowrap;
+      }
+
+      .stack { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+
+      /* Readiness */
+      .readiness { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+      .score-num { font-family: "Spectral", serif; font-size: 54px; font-weight: 700; line-height: 1; }
+      .score-num small { font-size: 24px; color: var(--muted); }
+      .score-bar { height: 10px; border-radius: 999px; background: var(--surface-2); overflow: hidden; margin-top: 10px; min-width: 200px; }
+      .score-fill { height: 100%; background: var(--brand); border-radius: 999px; transition: width .4s ease; }
+      .score-detail { color: var(--muted); font-size: 14px; margin-top: 6px; }
+      .complete-note { margin-top: 10px; font-weight: 600; color: var(--ok); }
+
+      /* Copy format toggle */
+      .copybar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+      .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+      .seg button {
+        font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer; border: 0;
+        background: var(--surface); color: var(--muted); padding: 8px 14px; min-height: 38px;
+      }
+      .seg button[aria-pressed="true"] { background: var(--brand); color: #fff; }
+      @media (prefers-color-scheme: dark) { .seg button[aria-pressed="true"] { color: #101408; } }
+
+      /* Item groups */
+      .group { margin-top: 4px; }
+      .group-head { display: flex; align-items: center; gap: 9px; margin-bottom: 10px; }
+      .dot { width: 11px; height: 11px; border-radius: 50%; flex: 0 0 auto; }
+      .dot-ok { background: var(--ok); } .dot-warn { background: var(--warn); }
+      .dot-bad { background: var(--bad); } .dot-sugg { background: var(--sugg); }
+      .group-head h3 { font-size: 18px; }
+      .group-count { font-family: "IBM Plex Mono", monospace; font-size: 12.5px; color: var(--muted); }
+      .group-sub { font-size: 13.5px; color: var(--muted); margin: -4px 0 10px; }
+      .item {
+        display: block; width: 100%; text-align: left; font: inherit; cursor: pointer;
+        background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+        padding: 12px 14px; margin-bottom: 8px; color: var(--ink); min-height: 44px;
+      }
+      .item.static { cursor: default; }
+      .item:hover { border-color: var(--brand); }
+      .item.active { border-color: var(--brand); box-shadow: 0 0 0 2px var(--brand-soft); }
+      .item-title { font-weight: 600; font-size: 15px; }
+      .item-detail { font-size: 14px; color: var(--muted); margin-top: 3px; }
+      .quote {
+        display: inline-block; margin-top: 8px; font-family: "IBM Plex Mono", monospace; font-size: 12.5px;
+        background: var(--surface-2); border: 1px solid var(--line); border-radius: 6px; padding: 3px 8px;
+      }
+      .quote::before { content: "“"; } .quote::after { content: "”"; }
+      .tap-hint { font-size: 12px; color: var(--muted); margin-top: 6px; }
+
+      /* Brief */
+      .brief-field { margin-bottom: 14px; }
+      .brief-field label { display: block; font-weight: 600; font-size: 13.5px; margin-bottom: 5px; }
+      .brief-field textarea { min-height: 44px; resize: vertical; font-size: 15px; }
+      .brief-field textarea.tbc { color: var(--warn); font-weight: 600; }
+
+      /* Checklist */
+      .check-item {
+        display: flex; gap: 11px; align-items: flex-start; padding: 10px 12px; min-height: 44px;
+        border: 1px solid var(--line); border-radius: 10px; margin-bottom: 8px; cursor: pointer; font-size: 15px;
+      }
+      .check-item input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--brand); flex: 0 0 auto; }
+      .check-item.done span { text-decoration: line-through; color: var(--muted); }
+      .check-note { font-size: 13px; color: var(--muted); margin-top: 4px; }
+
+      /* Questions */
+      .q-item { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin-bottom: 8px; }
+      .q-level {
+        display: inline-block; font-size: 11.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+        border-radius: 999px; padding: 2px 9px; margin-bottom: 6px;
+      }
+      .lvl-blocking { background: var(--bad-soft); color: var(--bad); }
+      .lvl-important { background: var(--warn-soft); color: var(--warn); }
+      .lvl-nice { background: var(--sugg-soft); color: var(--sugg); }
+      .q-text { font-weight: 500; font-size: 15px; }
+      .q-default { font-size: 13.5px; color: var(--muted); margin-top: 5px; }
+      .q-default b { color: var(--ink); font-weight: 600; }
+
+      .notice { border: 1px solid var(--warn); background: var(--warn-soft); border-radius: 12px; padding: 18px; }
+      .notice h2 { margin-bottom: 8px; }
+      .empty-note { color: var(--muted); font-size: 14.5px; padding: 26px 4px; text-align: center; }
+
+      .toast {
+        position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%) translateY(20px);
+        background: var(--ink); color: var(--bg); font-size: 14px; font-weight: 600;
+        padding: 10px 18px; border-radius: 999px; opacity: 0; pointer-events: none; transition: all .25s ease; z-index: 50;
+      }
+      .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+      .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+      footer { margin-top: 34px; color: var(--muted); font-size: 13px; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <h1>Paste a client request. Get an honest brief.</h1>
+        <p class="lede">BriefReady reads the message exactly as the client sent it and separates what is <strong>confirmed</strong>, what is <strong>unclear</strong>, and what is <strong>missing</strong> — every confirmed point carries the exact words it came from. Nothing is guessed: unknown fields stay “To be confirmed” until the client answers.</p>
+        <p class="privacy">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+          <span><strong>Private by design:</strong> the analysis runs entirely in your browser. Nothing is uploaded, stored, or sent anywhere — no account, no server, no tracking.</span>
+        </p>
+      </header>
+
+      <section class="card input-card" aria-labelledby="inputLabel">
+        <label class="field-label" id="inputLabel" for="requestInput">The client’s message, exactly as received</label>
+        <textarea id="requestInput" placeholder="Paste the WhatsApp message, email, or note from your client here…" aria-describedby="inputHint"></textarea>
+        <p class="hint" id="inputHint">Paste it word for word — the exact wording is the evidence every confirmed item is checked against.</p>
+
+        <div class="samples">
+          <p>Or try a sample request:</p>
+          <div class="sample-list">
+            <button type="button" class="sample-btn" data-sample="0"><span class="q">“Build a modern website quickly.”</span></button>
+            <button type="button" class="sample-btn" data-sample="1"><span class="q">“I need a modern website for my bakery, 5 pages, ready ASAP. I have a logo.”</span></button>
+            <button type="button" class="sample-btn" data-sample="2"><span class="q">“Need a website for my bakery. Modern look, online orders, ready soon. Budget is flexible.”</span></button>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn btn-primary" id="analyseBtn">Analyse the request</button>
+          <button type="button" class="btn" id="clearBtn">Clear</button>
+          <span class="hint">Tip: Ctrl + Enter also runs the analysis.</span>
+        </div>
+      </section>
+
+      <div id="results" hidden>
+        <div class="results-grid">
+          <aside class="card original-panel" aria-labelledby="origLabel">
+            <div class="panel-head">
+              <h2 id="origLabel" style="font-size:18px;">Original request</h2>
+              <span class="meta-chip" id="origMeta"></span>
+            </div>
+            <div class="original-text" id="originalText"></div>
+            <p class="tap-hint">Tap any Confirmed or Unclear item and its exact words light up here.</p>
+          </aside>
+
+          <div class="stack" id="analysisStack"></div>
+        </div>
+      </div>
+
+      <div id="placeholder" class="empty-note">Your draft brief will appear here — confirmed points, unclear wording, missing decisions, an editable brief, a deliverables checklist, and the questions to send the client.</div>
+
+      <footer>
+        <p>How it works: a fixed set of plain rules extracts deliverables, dates, quantities, money, responsibilities and vague words. A verifier then checks every “Confirmed” item against the pasted text word for word — no matching quote, no Confirmed label — and any quote containing a vague word is downgraded to Unclear. No AI model is involved.</p>
+      </footer>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script>
+      "use strict";
+      /* ============================================================
+         BriefReady — deterministic, rules-only brief analysis.
+         Stage 1: extraction rules. Stage 2: verifier (verbatim quote
+         check, vague-term downgrade, hallucination block, coverage
+         guard). No network calls, no model, no storage.
+         ============================================================ */
+
+      var TBC = "To be confirmed";
+
+      /* ---------- Vague-term dictionary: word -> decision it hides ---------- */
+      var VAGUE = [
+        { term: "as soon as possible", cat: "deadline", why: "“As soon as possible” hides a date — which exact day must this be live?" },
+        { term: "asap", cat: "deadline", why: "ASAP hides a date — which exact day must this be live? Everything is urgent until a date is named." },
+        { term: "quickly", cat: "deadline", why: "“Quickly” hides a date and a scope trade-off — fast usually means fewer pages or features." },
+        { term: "urgently", cat: "deadline", why: "“Urgently” hides a date — urgent by when, exactly?" },
+        { term: "urgent", cat: "deadline", why: "“Urgent” hides a date — urgent by when, exactly?" },
+        { term: "soon", cat: "deadline", why: "“Soon” hides a date — this week, this month, or this quarter?" },
+        { term: "no rush", cat: "deadline", why: "“No rush” hides whether there is any deadline at all — a rough month still needs naming." },
+        { term: "no hurry", cat: "deadline", why: "“No hurry” hides whether there is any deadline at all — a rough month still needs naming." },
+        { term: "whenever", cat: "deadline", why: "“Whenever” hides the schedule completely — nothing can be planned against it." },
+        { term: "modern", cat: "design", why: "“Modern” hides a style decision — minimal, bold, playful? A reference site or two would pin it down." },
+        { term: "clean", cat: "design", why: "“Clean” hides a layout decision — lots of white space, few colours, no clutter? It needs an example." },
+        { term: "simple", cat: "design", why: "“Simple” hides a scope decision — simple to look at, or simple in features? The two cost differently." },
+        { term: "minimal", cat: "design", why: "“Minimal” hides how much content gets cut — which pages and sections survive?" },
+        { term: "professional", cat: "design", why: "“Professional” hides a tone decision — corporate, friendly, premium? Needs a reference." },
+        { term: "attractive", cat: "design", why: "“Attractive” is a taste word — attractive to whom? An example site settles it." },
+        { term: "beautiful", cat: "design", why: "“Beautiful” is a taste word — it needs an example, not an adjective." },
+        { term: "stunning", cat: "design", why: "“Stunning” hides a design ambition (and budget) decision — show an example of the level expected." },
+        { term: "eye-catching", cat: "design", why: "“Eye-catching” hides a design decision — bold colours, big photos, animation? Needs an example." },
+        { term: "nice", cat: "design", why: "“Nice” hides every design decision at once — it needs examples, colours, or a reference." },
+        { term: "good-looking", cat: "design", why: "“Good-looking” hides a style decision — it needs an example site to mean anything buildable." },
+        { term: "user-friendly", cat: "features", why: "“User-friendly” hides who the users are and what they must be able to do easily — order, book, call?" },
+        { term: "easy to use", cat: "features", why: "“Easy to use” hides who the users are and which task must be easy." },
+        { term: "cheap", cat: "budget", why: "“Cheap” hides a number — what is the maximum the client can spend?" },
+        { term: "affordable", cat: "budget", why: "“Affordable” hides a number — affordable up to what amount?" },
+        { term: "low budget", cat: "budget", why: "“Low budget” hides a number — low compared to what? A range is needed to scope the work." },
+        { term: "flexible", cat: "budget", why: "“Flexible” hides the limit — flexible up to what point? A range turns it into a decision." },
+        { term: "basic", cat: "features", why: "“Basic” hides a feature list — which features are in, and which are out?" },
+        { term: "standard", cat: "features", why: "“Standard” hides a feature list — there is no standard package until one is written down." },
+        { term: "premium", cat: "design", why: "“Premium” hides a quality-and-price decision — premium design usually means premium budget." },
+        { term: "high quality", cat: "design", why: "“High quality” hides a measurable standard — quality of photos, copy, design, or code?" },
+        { term: "seamless", cat: "features", why: "“Seamless” hides an integration decision — seamless between what and what?" },
+        { term: "fast", cat: "deadline", why: "“Fast” hides a date (or a page-speed target) — which one is meant?" },
+        { term: "etc", cat: "features", why: "“Etc.” hides a list — everything after it is unscoped work until it is named." }
+      ];
+
+      function escRe(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
+      function vagueRegex(term) { return new RegExp("\\b" + escRe(term).replace(/\\ /g, "\\s+") + "\\b", "i"); }
+      function containsVague(str) {
+        for (var i = 0; i < VAGUE.length; i++) { if (vagueRegex(VAGUE[i].term).test(str)) return VAGUE[i]; }
+        return null;
+      }
+
+      /* ---------- Feature dictionary ---------- */
+      var FEATURES = [
+        { label: "Online ordering", re: /\bonline orders?\b|\bonline ordering\b|\border online\b/i },
+        { label: "Online payments", re: /\bonline payments?\b|\bpay online\b|\bpayment gateway\b|\bupi payments?\b|\bcard payments?\b/i },
+        { label: "E-commerce / online store", re: /\be-?commerce\b|\bonline store\b|\bsell online\b|\bshopping cart\b/i },
+        { label: "Contact form", re: /\bcontact form\b|\benquiry form\b|\binquiry form\b/i },
+        { label: "Booking / appointments", re: /\bbooking system\b|\bonline booking\b|\bbook (a |an )?(table|appointment|slot)\b|\bappointments?\b|\breservations?\b/i },
+        { label: "Blog", re: /\bblog\b/i },
+        { label: "Photo gallery", re: /\bgallery\b|\bphoto album\b/i },
+        { label: "Newsletter signup", re: /\bnewsletter\b|\bmailing list\b|\bemail signup\b/i },
+        { label: "Site search", re: /\bsearch bar\b|\bsite search\b|\bsearch feature\b|\bsearch function\b/i },
+        { label: "User accounts / login", re: /\blogin\b|\blog in\b|\bsign ?up\b|\buser accounts?\b|\bmember area\b|\bcustomer accounts?\b/i },
+        { label: "Live chat", re: /\blive chat\b|\bchat support\b|\bwhatsapp chat\b|\bchat widget\b/i },
+        { label: "Map / directions", re: /\bgoogle maps?\b|\blocation map\b|\bget directions\b/i },
+        { label: "Testimonials / reviews", re: /\btestimonials?\b|\bcustomer reviews?\b|\bgoogle reviews?\b/i },
+        { label: "Social media links", re: /\bsocial media links?\b|\blink (my|our) instagram\b|\blink (my|our) facebook\b/i },
+        { label: "Multi-language", re: /\bmulti-?language\b|\btwo languages\b|\bhindi (and|&) english\b|\benglish (and|&) hindi\b/i }
+      ];
+
+      var PAGE_NAMES = ["home", "about", "services", "service", "menu", "gallery", "contact", "blog", "shop", "store", "pricing", "prices", "faq", "testimonials", "portfolio", "team", "booking", "products", "courses", "events"];
+      var BUSINESS = ["bakery", "restaurant", "cafe", "café", "salon", "gym", "clinic", "dental clinic", "law firm", "real estate", "photography studio", "coaching centre", "coaching center", "boutique", "hotel", "school", "travel agency", "jewellery shop", "jewelry store", "grocery store", "kirana store", "sweet shop", "tiffin service", "catering", "interior design", "tuition", "pharmacy", "pet shop"];
+
+      var CATEGORIES = [
+        { key: "deliverable", weight: 3, missing: "Main deliverable — the request never says exactly what is to be built (a website? an app? a single page?)." },
+        { key: "pages", weight: 3, missing: "Pages / screens — which pages the site needs, and how many, is never stated." },
+        { key: "features", weight: 2, missing: "Features — no specific features are named (no orders, forms, booking, gallery…). Everything functional is still undecided." },
+        { key: "content", weight: 3, missing: "Content & assets — who provides the text and images is never mentioned, and no logo or photos are accounted for." },
+        { key: "design", weight: 1, missing: "Design direction — no style, colours, or reference sites are mentioned at all." },
+        { key: "deadline", weight: 3, missing: "Deadline — no date or timeframe is mentioned anywhere." },
+        { key: "budget", weight: 2, missing: "Budget — no amount, range, or budget signal is mentioned." },
+        { key: "responsibilities", weight: 2, missing: "Responsibilities — who provides what, and who handles hosting, domain and updates, is not stated." },
+        { key: "done", weight: 2, missing: "Definition of done — revisions, who approves the final version, and what “finished” means are never mentioned." }
+      ];
+
+      var NUMWORDS = { a: 1, an: 1, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, twelve: 12 };
+      function toDays(n, unit) { n = parseInt(n, 10); if (isNaN(n)) return null; if (/week/i.test(unit)) return n * 7; if (/month/i.test(unit)) return n * 30; return n; }
+      function numVal(w) { if (/^\d+$/.test(w)) return parseInt(w, 10); return NUMWORDS[w.toLowerCase()] || null; }
+
+      function findAll(re, text) { var out = [], m; re.lastIndex = 0; while ((m = re.exec(text)) !== null) { out.push(m); if (m.index === re.lastIndex) re.lastIndex++; } return out; }
+
+      /* ================= STAGE 1 — extraction ================= */
+      function extract(text) {
+        var items = [];
+        function add(status, cat, title, detail, quote, quote2) {
+          items.push({ status: status, cat: cat, title: title, detail: detail || "", quote: quote || null, quote2: quote2 || null });
+        }
+
+        /* --- Deliverable --- */
+        var delivMatch = text.match(/\b(landing page|e-?commerce website|e-?commerce store|online store|web app|mobile app|website|web site|portfolio site|blog|app)\b/i);
+        var deliverableLabel = null;
+        if (delivMatch) {
+          var raw = delivMatch[0].toLowerCase();
+          deliverableLabel = raw === "web site" ? "Website" : raw.charAt(0).toUpperCase() + raw.slice(1);
+          add("confirmed", "deliverable", "Deliverable: " + deliverableLabel, "The request explicitly asks for this to be built.", delivMatch[0]);
+        }
+        var business = null;
+        for (var bi = 0; bi < BUSINESS.length; bi++) {
+          var bm = text.match(new RegExp("\\b" + escRe(BUSINESS[bi]) + "\\b", "i"));
+          if (bm) { business = bm[0].toLowerCase(); break; }
+        }
+        if (business && delivMatch) {
+          items[items.length - 1].detail = "The request explicitly asks for a " + deliverableLabel.toLowerCase() + " for a " + business + ".";
+        }
+
+        /* --- Pages --- */
+        var pageCount = null;
+        var pcMatch = text.match(/\b(\d+|one|two|three|four|five|six|seven|eight|nine|ten|twelve)\s*[- ]?\s*pages?\b/i);
+        if (pcMatch) {
+          pageCount = numVal(pcMatch[1]);
+          add("confirmed", "pages", "Page count: " + pcMatch[0].trim(), "The number of pages is stated outright.", pcMatch[0]);
+        }
+        if (/\b(single|one)[- ]page\b/i.test(text)) {
+          pageCount = 1;
+          var sp = text.match(/\b(single|one)[- ]page\b/i);
+          add("confirmed", "pages", "Single-page site", "The request asks for a one-page site.", sp[0]);
+        }
+        var namedPages = [];
+        PAGE_NAMES.forEach(function (p) {
+          var m = text.match(new RegExp("\\b" + p + "\\b", "i"));
+          if (m) {
+            var nice = p === "faq" ? "FAQ" : p.charAt(0).toUpperCase() + p.slice(1);
+            if (namedPages.indexOf(nice) === -1) { namedPages.push(nice); add("confirmed", "pages", "Page named: " + nice, "This page is named in the request.", m[0]); }
+          }
+        });
+
+        /* --- Features --- */
+        var foundFeatures = [];
+        FEATURES.forEach(function (f) {
+          var m = text.match(f.re);
+          if (m) { foundFeatures.push(f.label); add("confirmed", "features", "Feature: " + f.label, "Named explicitly in the request.", m[0]); }
+        });
+
+        /* --- Constraints --- */
+        var constraints = [];
+        var consPatterns = [
+          { re: /\bno (online )?payments?( needed| required)?\b|\bcash only\b/i, label: "No online payment" },
+          { re: /\bmobile only\b|\bmust work on mobile\b|\bmobile-friendly\b|\bresponsive\b/i, label: "Must work well on mobile" },
+          { re: /\bhindi only\b|\bonly in hindi\b/i, label: "Hindi only" },
+          { re: /\bno (images|photos|videos)\b/i, label: "No photos/images" }
+        ];
+        consPatterns.forEach(function (c) {
+          var m = text.match(c.re);
+          if (m) { constraints.push({ label: c.label, quote: m[0] }); add("confirmed", "features", "Constraint: " + c.label, "Stated as a condition in the request.", m[0]); }
+        });
+
+        /* --- Content & assets provided --- */
+        var assetMatch = text.match(/\b(i|we) (have|already have|will provide|will send|will give|can provide)\b[^.,;]{0,40}?\b(logo|photos?|images?|content|text|write-?ups?|domain|hosting|menu|price list|product list)\b/i);
+        if (assetMatch) {
+          add("confirmed", "content", "Client has / will provide: " + assetMatch[3].toLowerCase(), "The request says this asset is already with the client or will be supplied by them.", assetMatch[0]);
+        }
+        var contentReady = text.match(/\b(content|text|copy|photos?|images?) (is |are )?(ready|done|written|available)\b/i);
+        if (contentReady && !assetMatch) {
+          add("confirmed", "content", "Content stated as ready: " + contentReady[1].toLowerCase(), "The request says this material already exists.", contentReady[0]);
+        }
+
+        /* --- Responsibilities --- */
+        var respMatch = text.match(/\b(you|developer|freelancer|designer) (will|should|must|need to|have to)\b[^.,;]{0,45}/i);
+        if (respMatch) add("confirmed", "responsibilities", "Builder’s responsibility stated", "The request assigns this work to the builder.", respMatch[0].trim());
+        var respMatch2 = text.match(/\b(i|we|client) (will|shall) (provide|send|handle|manage|write|arrange)\b[^.,;]{0,45}/i);
+        if (respMatch2 && (!assetMatch || respMatch2[0] !== assetMatch[0])) {
+          add("confirmed", "responsibilities", "Client’s responsibility stated", "The request assigns this to the client.", respMatch2[0].trim());
+        }
+        var hostMatch = text.match(/\b(hosting|domain name|domain|maintenance|updates?|support)\b/i);
+        if (hostMatch && !assetMatch) {
+          add("confirmed", "done", "Mentioned: " + hostMatch[0].toLowerCase(), "The request raises this, so it is in scope to settle — who arranges it is still to be pinned down in the brief.", hostMatch[0]);
+        }
+
+        /* --- Definition of done --- */
+        var doneMatch = text.match(/\b(revisions?|sign ?off|approval|approve|go live|go-live|launch)\b/i);
+        if (doneMatch) {
+          add("confirmed", "done", "Mentioned: " + doneMatch[0].toLowerCase(), "The request touches on how the work gets finished or approved — the exact rule still needs agreeing.", doneMatch[0]);
+        }
+
+        /* --- Deadline: concrete --- */
+        var deadlineQuotes = [];
+        var datePatterns = [
+          /\bby\s+(monday|tuesday|wednesday|thursday|friday|saturday|sunday|tomorrow|next week|next month|end of (the )?(week|month|year))\b/i,
+          /\bby\s+\d{1,2}(st|nd|rd|th)?\s+(january|february|march|april|may|june|july|august|september|october|november|december|jan|feb|mar|apr|jun|jul|aug|sep|sept|oct|nov|dec)\b/i,
+          /\bby\s+(january|february|march|april|may|june|july|august|september|october|november|december|jan|feb|mar|apr|jun|jul|aug|sep|sept|oct|nov|dec)\s+\d{1,2}(st|nd|rd|th)?\b/i,
+          /\b\d{1,2}(st|nd|rd|th)?\s+(january|february|march|april|may|june|july|august|september|october|november|december)\b/i,
+          /\bwithin\s+(\d+|a|an|one|two|three|four|five|six|seven|eight)\s+(days?|weeks?|months?)\b/i,
+          /\bin\s+(\d+|a|an|one|two|three|four|five|six|seven|eight)\s+(days?|weeks?|months?)\b/i,
+          /\b(\d+|one|two|three|four|five|six|seven|eight)\s+(days?|weeks?|months?)\s+(from now|time)\b/i
+        ];
+        datePatterns.forEach(function (re) {
+          var m = text.match(re);
+          if (m && deadlineQuotes.indexOf(m[0]) === -1) {
+            deadlineQuotes.push(m[0]);
+            add("confirmed", "deadline", "Deadline stated: “" + m[0] + "”", "A concrete timeframe is given in the request.", m[0]);
+          }
+        });
+
+        /* Durations, for the contradiction check */
+        var durations = [];
+        findAll(/\b(?:in|within|take|takes|ready in|over)\s+(\d+|a|an|one|two|three|four|five|six|seven|eight|nine|ten)\s+(days?|weeks?|months?)\b/gi, text).forEach(function (m) {
+          var d = toDays(numVal(m[1]), m[2]); if (d) durations.push({ days: d, quote: m[0] });
+        });
+        findAll(/\b(\d+)\s+(days?|weeks?|months?)\b/gi, text).forEach(function (m) {
+          var d = toDays(m[1], m[2]); if (d && !durations.some(function (x) { return x.quote === m[0]; })) durations.push({ days: d, quote: m[0] });
+        });
+
+        /* --- Budget: concrete --- */
+        var moneyMatch = text.match(/(₹|rs\.?|inr|\$|usd)\s?[\d][\d,]*(\.\d+)?\s?(k|lakh|crore|thousand)?\b/i) ||
+                         text.match(/\b[\d][\d,]*\s?(rupees|rs\b|inr|dollars)\b/i) ||
+                         text.match(/\bbudget\s*(is|of|:)?\s*(₹|rs\.?|\$)?\s?[\d][\d,]*\b/i);
+        var budgetAmount = null;
+        if (moneyMatch) {
+          budgetAmount = moneyMatch[0];
+          add("confirmed", "budget", "Budget stated: " + moneyMatch[0].trim(), "A money figure appears in the request.", moneyMatch[0]);
+        }
+
+        /* --- Design: concrete --- */
+        var colourMatch = text.match(/\b([a-z]+(?:\s*(?:and|&|,)\s*[a-z]+){0,3})\s+colou?rs?\b/i) || text.match(/\bcolou?rs?\s*(of|:|like|should be|are|is)\s*([a-z ,&and]+)/i);
+        if (colourMatch) add("confirmed", "design", "Colours mentioned", "Specific colours are named in the request.", colourMatch[0].trim());
+        var refMatch = text.match(/\b(?:like|similar to|same as)\s+([A-Z][a-zA-Z0-9]+(?:\.[a-z]{2,})?|[a-z0-9-]+\.(com|in|io|co|net|org))\b/) || text.match(/\b(https?:\/\/)?(www\.)?[a-z0-9-]+\.(com|in|io|co|net|org)\b/i);
+        if (refMatch) add("confirmed", "design", "Reference site mentioned: " + refMatch[0].replace(/^like\s+/i, ""), "The client pointed at an example — design direction has an anchor.", refMatch[0]);
+
+        /* --- Vague-term scan -> Unclear --- */
+        var vagueFound = [];
+        VAGUE.forEach(function (v) {
+          var m = text.match(vagueRegex(v.term));
+          if (m) {
+            vagueFound.push(v.term);
+            add("unclear", v.cat, "Vague wording: “" + m[0] + "”", v.why, m[0]);
+          }
+        });
+
+        /* ================= Conflicts ================= */
+        var conflicts = [];
+        var sortedDur = durations.slice().sort(function (a, b) { return a.days - b.days; });
+        if (sortedDur.length >= 2 && sortedDur[sortedDur.length - 1].days >= sortedDur[0].days * 3 && sortedDur[sortedDur.length - 1].days - sortedDur[0].days >= 7) {
+          conflicts.push({ cat: "deadline", title: "Conflicting deadlines", detail: "The request gives two very different timeframes — “" + sortedDur[0].quote + "” and “" + sortedDur[sortedDur.length - 1].quote + "”. Only the client can say which one is real.", quote: sortedDur[0].quote, quote2: sortedDur[sortedDur.length - 1].quote });
+        }
+        var fastSignal = /\basap\b|\burgent(ly)?\b|\bimmediately\b/i.test(text) || durations.some(function (d) { return d.days <= 7; });
+        var slowMatch = text.match(/\bno rush\b|\bno hurry\b|\btake your time\b|\bwhenever\b|\btake a month\b/i);
+        if (fastSignal && slowMatch && !conflicts.some(function (c) { return c.cat === "deadline"; })) {
+          var fastQuote = (text.match(/\basap\b|\burgent(ly)?\b|\bimmediately\b/i) || [null])[0] || (durations.filter(function (d) { return d.days <= 7; })[0] || {}).quote;
+          conflicts.push({ cat: "deadline", title: "Conflicting urgency", detail: "The request sounds urgent in one place (“" + fastQuote + "”) and relaxed in another (“" + slowMatch[0] + "”). Ask the client which one is true before planning anything.", quote: fastQuote, quote2: slowMatch[0] });
+        }
+        var orderMatch = text.match(/\bonline orders?\b|\bonline ordering\b|\border online\b|\be-?commerce\b|\bonline store\b/i);
+        var noPayMatch = text.match(/\bno (online )?payments?( needed| required)?\b|\bno payment needed\b|\bcash only\b|\bpay at (the )?(shop|store|counter)\b/i);
+        if (orderMatch && noPayMatch) {
+          conflicts.push({ cat: "features", title: "Orders vs. payment conflict", detail: "The request asks for “" + orderMatch[0] + "” but also says “" + noPayMatch[0] + "”. Online orders normally need a payment decision — flag it, don’t silently pick one.", quote: orderMatch[0], quote2: noPayMatch[0] });
+        }
+        conflicts.forEach(function (c) { add("conflict", c.cat, c.title, c.detail, c.quote, c.quote2); });
+
+        return {
+          items: items, deliverableLabel: deliverableLabel, business: business,
+          pageCount: pageCount, namedPages: namedPages, features: foundFeatures,
+          constraints: constraints, budgetAmount: budgetAmount, deadlineQuotes: deadlineQuotes,
+          vagueFound: vagueFound, assetQuote: assetMatch ? assetMatch[0] : null
+        };
+      }
+
+      /* ================= STAGE 2 — verifier ================= */
+      function verify(text, data) {
+        var kept = [];
+        data.items.forEach(function (it) {
+          /* (3) hallucination block + (1) verbatim quote check:
+             Confirmed/Unclear/Conflict items must quote the text word-for-word. */
+          if (it.status !== "missing" && it.status !== "suggested") {
+            if (!it.quote || text.indexOf(it.quote) === -1) return; /* no quote, no display */
+          }
+          /* (2) vague-term downgrade */
+          if (it.status === "confirmed" && it.quote) {
+            var v = containsVague(it.quote);
+            if (v) {
+              it.status = "unclear";
+              it.detail = (it.detail ? it.detail + " " : "") + "Downgraded from Confirmed: the supporting quote contains the vague word “" + v.term + "”. " + v.why;
+            }
+          }
+          kept.push(it);
+        });
+        data.items = kept;
+
+        /* (4) coverage guard -> Missing items */
+        var catStatus = {};
+        CATEGORIES.forEach(function (c) { catStatus[c.key] = "missing"; });
+        data.items.forEach(function (it) {
+          if (!catStatus.hasOwnProperty(it.cat)) return;
+          if (it.status === "confirmed") catStatus[it.cat] = "confirmed";
+          else if ((it.status === "unclear" || it.status === "conflict") && catStatus[it.cat] === "missing") catStatus[it.cat] = "unclear";
+        });
+        CATEGORIES.forEach(function (c) {
+          if (catStatus[c.key] === "missing") {
+            data.items.push({ status: "missing", cat: c.key, title: "Not mentioned: " + labelFor(c.key), detail: c.missing, quote: null, quote2: null });
+          }
+        });
+        data.catStatus = catStatus;
+        return data;
+      }
+
+      function labelFor(key) {
+        var map = { deliverable: "Main deliverable", pages: "Pages / screens", features: "Features", content: "Content & assets", design: "Design direction", deadline: "Deadline", budget: "Budget", responsibilities: "Responsibilities", done: "Definition of done" };
+        return map[key] || key;
+      }
+
+      /* ---------- Suggestions (never enter the checklist) ---------- */
+      function suggestions(data) {
+        var out = [];
+        var foodContext = /bakery|restaurant|cafe|café|sweet shop|tiffin|catering|hotel/i.test(data.business || "");
+        var defaultPages = foodContext ? "Home, Menu, About, Gallery, Contact" : "Home, About, Services, Gallery, Contact";
+        if (data.namedPages.length === 0 && data.catStatus.deliverable === "confirmed") {
+          out.push({ status: "suggested", cat: "pages", title: "Suggested default pages", detail: "The pages are not named in the request. A sensible starting set to propose: " + defaultPages + ". This is a suggestion only — it does not enter the deliverables checklist until the client confirms it.", quote: null, quote2: null, defaultPages: defaultPages });
+        }
+        if (data.features.indexOf("Online ordering") !== -1 && data.features.indexOf("Online payments") === -1 && !data.items.some(function (i) { return i.status === "conflict" && i.cat === "features"; })) {
+          out.push({ status: "suggested", cat: "features", title: "Suggested default: how orders get paid", detail: "Ordering is confirmed but payment is never mentioned. Propose one default — pay online (UPI / cards), or order now and pay at pickup — and let the client pick. Suggestion only, not confirmed.", quote: null, quote2: null });
+        }
+        if (data.catStatus.done === "missing") {
+          out.push({ status: "suggested", cat: "done", title: "Suggested default: revisions", detail: "Revisions are never mentioned. A common default to propose: 2 rounds of revisions included, final sign-off by the client. Suggestion only — it binds nobody until the client agrees.", quote: null, quote2: null });
+        }
+        return out;
+      }
+
+      /* ---------- Readiness score ---------- */
+      function readiness(data) {
+        var total = 0, earned = 0, counts = { confirmed: 0, unclear: 0, missing: 0 };
+        CATEGORIES.forEach(function (c) {
+          total += c.weight;
+          var s = data.catStatus[c.key];
+          counts[s === "confirmed" ? "confirmed" : s === "unclear" ? "unclear" : "missing"]++;
+          if (s === "confirmed") earned += c.weight;
+          else if (s === "unclear") earned += c.weight * 0.4;
+        });
+        return { pct: Math.round((earned / total) * 100), counts: counts };
+      }
+
+      /* ---------- Brief (confirmed only) ---------- */
+      function buildBrief(data) {
+        var byCat = function (cat, status) { return data.items.filter(function (i) { return i.cat === cat && i.status === status; }); };
+        var goal = TBC;
+        if (data.deliverableLabel) {
+          goal = "Build a " + data.deliverableLabel.toLowerCase() + (data.business ? " for a " + data.business : "") + ".";
+        }
+        var delivLines = [];
+        if (data.deliverableLabel) delivLines.push(data.deliverableLabel + (data.business ? " for a " + data.business : ""));
+        if (data.pageCount) delivLines.push("Pages: " + data.pageCount + (data.namedPages.length ? " (" + data.namedPages.join(", ") + ")" : " — names " + TBC.toLowerCase()));
+        else if (data.namedPages.length) delivLines.push("Pages: " + data.namedPages.join(", "));
+        var features = data.features.length ? data.features.slice() : [];
+        var consLines = [];
+        data.constraints.forEach(function (c) { consLines.push(c.label); });
+        if (data.budgetAmount) consLines.push("Budget: " + data.budgetAmount.trim());
+        var respLines = [];
+        byCat("responsibilities", "confirmed").forEach(function (i) { respLines.push(i.title.replace(/ stated$/, "") + " — “" + i.quote + "”"); });
+        if (data.assetQuote) respLines.push("Client provides: " + data.assetQuote);
+        var deadline = data.deadlineQuotes.length ? data.deadlineQuotes.join("; ") : TBC;
+        var doneLines = [];
+        byCat("done", "confirmed").forEach(function (i) { doneLines.push(i.title); });
+        return {
+          goal: goal,
+          deliverables: delivLines.length ? delivLines.join("\n") : TBC,
+          features: features.length ? features.join("\n") : TBC,
+          constraints: consLines.length ? consLines.join("\n") : TBC,
+          responsibilities: respLines.length ? respLines.join("\n") : TBC,
+          deadline: deadline,
+          done: doneLines.length ? doneLines.join("\n") : TBC
+        };
+      }
+
+      /* ---------- Deliverables checklist (confirmed only) ---------- */
+      function buildChecklist(data) {
+        var list = [];
+        if (data.deliverableLabel) list.push(data.deliverableLabel + (data.business ? " for a " + data.business : "") + (data.pageCount ? " — " + data.pageCount + " pages" : ""));
+        data.namedPages.forEach(function (p) { list.push("Page: " + p); });
+        data.features.forEach(function (f) { list.push("Feature: " + f); });
+        data.constraints.forEach(function (c) { list.push("Constraint: " + c.label); });
+        return list;
+      }
+
+      /* ---------- Client questions ---------- */
+      function buildQuestions(data) {
+        var qs = [];
+        function q(level, text, def) { qs.push({ level: level, text: text, def: def }); }
+        data.items.filter(function (i) { return i.status === "conflict"; }).forEach(function (c) {
+          q("Blocking", "Your message mentions both “" + c.quote + "” and “" + (c.quote2 || "") + "” — which one should we go with?", "Tell us which one is right and we will plan around that only.");
+        });
+        var st = data.catStatus;
+        var foodContext = /bakery|restaurant|cafe|café|sweet shop|tiffin|catering|hotel/i.test(data.business || "");
+        var defaultPages = foodContext ? "Home, Menu, About, Gallery, Contact" : "Home, About, Services, Gallery, Contact";
+        if (st.deliverable === "missing") q("Blocking", "What exactly do you need built — a website, a mobile app, or something else?", "A website is the most common starting point.");
+        if (st.deadline !== "confirmed") q("Blocking", st.deadline === "unclear" ? "By what exact date do you need this ready? (A specific day helps us plan properly.)" : "When do you need this ready by? Even a rough date or month helps us plan.", "4 weeks from the day we receive your text and photos.");
+        if (st.pages === "missing") q("Blocking", "Which pages do you need on the site?", defaultPages + ".");
+        else if (data.pageCount && data.namedPages.length === 0) q("Important", "You mentioned " + data.pageCount + " pages — which " + data.pageCount + " pages are they?", defaultPages + ".");
+        if (st.content === "missing") q("Blocking", "Who will provide the text and photos for the site — you, or should we arrange them?", "You provide the text and photos; we can polish the wording.");
+        if (st.budget === "missing") q("Important", "What budget range have you kept aside for this? A range is enough — it helps us suggest the right scope.", "Share any range you are comfortable with; we will fit the scope to it.");
+        else if (st.budget === "unclear") q("Important", "Could you share a rough budget range? Even a wide range helps us decide what to include.", "Share any range you are comfortable with; we will fit the scope to it.");
+        if (st.design === "unclear") q("Important", "Could you share 1–2 websites whose look you like? That pins down the style far better than words like “modern”.", "A clean layout using the colours from your logo.");
+        else if (st.design === "missing") q("Important", "Do you have any colours or a style in mind, or a website whose look you like?", "A clean layout using the colours from your logo.");
+        if (st.features === "missing") q("Important", "Which features do you need — for example a contact form, online orders, booking, or a photo gallery?", "A contact form and a photo gallery are a good starting set.");
+        if (st.done === "missing") q("Important", "How many rounds of changes should be included, and who will give the final approval?", "2 rounds of revisions, with final sign-off by you.");
+        if (st.responsibilities === "missing") q("Nice-to-have", "Who will handle the domain, hosting, and updates after the site goes live?", "We set up hosting and the domain in your name, and show you how to request updates.");
+        return qs;
+      }
+
+      var STARTER_QUESTIONS = [
+        { level: "Blocking", text: "What exactly do you need built — a website, an app, or something else?", def: "A website is the most common starting point." },
+        { level: "Blocking", text: "What is it for — your business or project — and what should visitors be able to do on it?", def: "For example: see your menu and place an order." },
+        { level: "Blocking", text: "Which pages or screens do you need?", def: "Home, About, Services, Gallery, Contact." },
+        { level: "Blocking", text: "Who will provide the text and photos?", def: "You provide them; we can polish the wording." },
+        { level: "Important", text: "When do you need it ready, and is there a budget range you have in mind?", def: "Even a rough month and a wide range are enough to start." }
+      ];
+
+      function looksLikeRequest(text) {
+        return /website|web site|site|app|pages?|design|logo|build|develop|shop|store|blog|portfolio|menu|online|project|landing|e-?commerce/i.test(text);
+      }
+
+      /* ================= Rendering ================= */
+      var $ = function (id) { return document.getElementById(id); };
+      var state = { text: "", data: null, brief: null, checklist: [], questions: [], mode: "whatsapp", activeItem: null, guardrail: false };
+
+      function esc(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+
+      function renderOriginal() {
+        var text = state.text;
+        var quotes = [];
+        if (state.activeItem && state.activeItem.quote) quotes.push(state.activeItem.quote);
+        if (state.activeItem && state.activeItem.quote2) quotes.push(state.activeItem.quote2);
+        var spans = [];
+        quotes.forEach(function (qt) {
+          var idx = text.indexOf(qt);
+          if (idx !== -1) spans.push([idx, idx + qt.length]);
+        });
+        spans.sort(function (a, b) { return a[0] - b[0]; });
+        var html = "", pos = 0;
+        spans.forEach(function (sp) {
+          if (sp[0] < pos) return;
+          html += esc(text.slice(pos, sp[0])) + "<mark>" + esc(text.slice(sp[0], sp[1])) + "</mark>";
+          pos = sp[1];
+        });
+        html += esc(text.slice(pos));
+        $("originalText").innerHTML = html;
+        $("origMeta").textContent = text.length + " characters";
+      }
+
+      var STATUS_META = {
+        conflict: { name: "Conflicting", dot: "dot-bad", sub: "The request contradicts itself. These are flagged for the client to resolve — never silently picked over." },
+        confirmed: { name: "Confirmed", dot: "dot-ok", sub: "Stated explicitly in the request. Every item carries its exact supporting words — tap one to see them highlighted." },
+        unclear: { name: "Unclear", dot: "dot-warn", sub: "Mentioned, but too vague to build from. Each item names the decision the wording is hiding." },
+        missing: { name: "Missing", dot: "dot-bad", sub: "Important decisions the request never mentions at all. In the brief these stay “To be confirmed” — never guessed." },
+        suggested: { name: "Assumed / Suggested", dot: "dot-sugg", sub: "Sensible defaults you may propose to the client. Labelled as suggestions only — they never enter the deliverables checklist until the client confirms them." }
+      };
+
+      function itemHTML(it, idx) {
+        var clickable = !!it.quote;
+        var tag = clickable ? "button" : "div";
+        var cls = "item" + (clickable ? "" : " static") + (state.activeItem === it ? " active" : "");
+        var h = "<" + tag + (clickable ? ' type="button"' : "") + ' class="' + cls + '" data-item="' + idx + '">';
+        h += '<div class="item-title">' + esc(it.title) + "</div>";
+        if (it.detail) h += '<div class="item-detail">' + esc(it.detail) + "</div>";
+        if (it.quote) h += '<span class="quote">' + esc(it.quote) + "</span>";
+        if (it.quote2) h += ' <span class="quote">' + esc(it.quote2) + "</span>";
+        h += "</" + tag + ">";
+        return h;
+      }
+
+      function groupHTML(status, items, allItems) {
+        if (!items.length) return "";
+        var meta = STATUS_META[status];
+        var h = '<section class="group" aria-label="' + meta.name + '">';
+        h += '<div class="group-head"><span class="dot ' + meta.dot + '"></span><h3>' + meta.name + '</h3><span class="group-count">' + items.length + (items.length === 1 ? " item" : " items") + "</span></div>";
+        h += '<p class="group-sub">' + meta.sub + "</p>";
+        items.forEach(function (it) { h += itemHTML(it, allItems.indexOf(it)); });
+        h += "</section>";
+        return h;
+      }
+
+      function questionsHTML(qs) {
+        if (!qs.length) return '<p class="item-detail">No questions needed — the request covers the essentials.</p>';
+        return qs.map(function (q) {
+          var lvl = q.level === "Blocking" ? "lvl-blocking" : q.level === "Important" ? "lvl-important" : "lvl-nice";
+          return '<div class="q-item"><span class="q-level ' + lvl + '">' + q.level + '</span><div class="q-text">' + esc(q.text) + '</div><div class="q-default"><b>Suggested default:</b> ' + esc(q.def) + "</div></div>";
+        }).join("");
+      }
+
+      function renderResults() {
+        var stack = $("analysisStack");
+        var data = state.data;
+
+        if (state.guardrail) {
+          var gh = '<div class="notice"><h2>Not enough information to analyse</h2>' +
+            "<p>That message is too short, or doesn’t read as a project request, to honestly separate what is <strong>Confirmed</strong> from what is <strong>Missing</strong> — guessing would just invent a brief. Send the client these starter questions first:</p></div>";
+          gh += '<section class="card"><div class="panel-head"><h2 style="font-size:18px;">Starter questions for the client</h2>' +
+            '<button type="button" class="btn btn-small" data-copy="questions">Copy questions</button></div>' +
+            '<div style="margin-top:12px;">' + questionsHTML(state.questions) + "</div></section>";
+          stack.innerHTML = gh;
+          wireCopyButtons(stack);
+          return;
+        }
+
+        var r = readiness(data);
+        var all = data.items.concat(data.suggestedItems);
+        var byStatus = function (s) { return all.filter(function (i) { return i.status === s; }); };
+
+        var h = "";
+        /* Readiness + copy format */
+        h += '<section class="card"><div class="readiness"><div><div class="score-num">' + r.pct + '<small>%</small></div></div>' +
+          '<div style="flex:1;min-width:200px;"><h2 style="font-size:18px;">Brief Readiness</h2>' +
+          '<div class="score-bar"><div class="score-fill" style="width:' + r.pct + '%"></div></div>' +
+          '<p class="score-detail">' + r.counts.confirmed + " of " + CATEGORIES.length + " essentials confirmed · " + r.counts.unclear + " unclear · " + r.counts.missing + " missing. Weighted by how blocking each unknown is." + "</p>" +
+          (r.counts.missing === 0 && r.counts.unclear === 0 ? '<p class="complete-note">This request looks complete — it covers the essentials, so no gaps have been invented.</p>' : "") +
+          "</div></div>" +
+          '<div class="copybar" style="margin-top:14px;"><span class="hint">Detected project type: <strong>' + esc(data.deliverableLabel || "Not stated") + '</strong>. Copy format applies to all copy buttons below.</span>' +
+          '<span class="seg" role="group" aria-label="Copy format"><button type="button" data-mode="whatsapp" aria-pressed="' + (state.mode === "whatsapp") + '">WhatsApp</button><button type="button" data-mode="email" aria-pressed="' + (state.mode === "email") + '">Email</button></span></div></section>';
+
+        /* Groups */
+        h += '<section class="card">';
+        h += groupHTML("conflict", byStatus("conflict"), all);
+        h += groupHTML("confirmed", byStatus("confirmed"), all);
+        h += groupHTML("unclear", byStatus("unclear"), all);
+        h += groupHTML("missing", byStatus("missing"), all);
+        h += groupHTML("suggested", byStatus("suggested"), all);
+        h += "</section>";
+
+        /* Editable brief */
+        var b = state.brief;
+        function field(id, label, val) {
+          return '<div class="brief-field"><label for="' + id + '">' + label + '</label><textarea id="' + id + '" rows="' + Math.max(1, val.split("\n").length) + '" class="' + (val === TBC ? "tbc" : "") + '">' + esc(val) + "</textarea></div>";
+        }
+        h += '<section class="card"><div class="panel-head"><h2 style="font-size:18px;">Draft brief — editable</h2>' +
+          '<button type="button" class="btn btn-small" data-copy="brief">Copy brief</button></div>' +
+          '<p class="group-sub" style="margin-top:8px;">Built only from confirmed details. Anything unresolved stays “To be confirmed”. Edit any field before copying — your edits are what gets copied.</p>' +
+          field("f-goal", "Goal", b.goal) +
+          field("f-deliverables", "Deliverables", b.deliverables) +
+          field("f-features", "Features", b.features) +
+          field("f-constraints", "Constraints", b.constraints) +
+          field("f-responsibilities", "Responsibilities", b.responsibilities) +
+          field("f-deadline", "Deadline", b.deadline) +
+          field("f-done", "Definition of done", b.done) +
+          "</section>";
+
+        /* Checklist */
+        h += '<section class="card"><div class="panel-head"><h2 style="font-size:18px;">Deliverables checklist</h2>' +
+          '<button type="button" class="btn btn-small" data-copy="checklist">Copy checklist</button></div>' +
+          '<p class="check-note">Confirmed items only — every line below is backed by an exact quote from the request. Suggestions never appear here. Tick items off as you deliver them.</p><div style="margin-top:10px;">';
+        if (state.checklist.length) {
+          state.checklist.forEach(function (item, i) {
+            h += '<label class="check-item" data-check="' + i + '"><input type="checkbox" data-check-input="' + i + '" /><span>' + esc(item) + "</span></label>";
+          });
+        } else {
+          h += '<p class="item-detail">No deliverables are confirmed yet — the request does not explicitly name anything to build. Ask the starter questions first.</p>';
+        }
+        h += "</div></section>";
+
+        /* Questions */
+        h += '<section class="card"><div class="panel-head"><h2 style="font-size:18px;">Questions for the client</h2>' +
+          '<button type="button" class="btn btn-small" data-copy="questions">Copy questions</button></div>' +
+          '<p class="group-sub" style="margin-top:8px;">Most blocking first, in plain language — copy and send as-is. Each carries a suggested default the client can accept in one reply.</p>' +
+          '<div style="margin-top:6px;">' + questionsHTML(state.questions) + "</div></section>";
+
+        stack.innerHTML = h;
+
+        /* Wire item clicks (evidence highlighting) */
+        stack.querySelectorAll("[data-item]").forEach(function (el) {
+          el.addEventListener("click", function () {
+            var it = all[parseInt(el.getAttribute("data-item"), 10)];
+            state.activeItem = (state.activeItem === it) ? null : it;
+            stack.querySelectorAll("[data-item]").forEach(function (e2) { e2.classList.toggle("active", all[parseInt(e2.getAttribute("data-item"), 10)] === state.activeItem); });
+            renderOriginal();
+            if (window.innerWidth <= 860 && state.activeItem) {
+              $("originalText").scrollIntoView({ behavior: "smooth", block: "center" });
+            }
+          });
+        });
+        /* Wire checklist ticks */
+        stack.querySelectorAll("[data-check-input]").forEach(function (input) {
+          input.addEventListener("change", function () {
+            input.closest(".check-item").classList.toggle("done", input.checked);
+          });
+        });
+        /* Wire mode toggle */
+        stack.querySelectorAll("[data-mode]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            state.mode = btn.getAttribute("data-mode");
+            stack.querySelectorAll("[data-mode]").forEach(function (b2) { b2.setAttribute("aria-pressed", b2.getAttribute("data-mode") === state.mode ? "true" : "false"); });
+          });
+        });
+        /* Brief edits: refresh TBC styling */
+        stack.querySelectorAll(".brief-field textarea").forEach(function (ta) {
+          ta.addEventListener("input", function () { ta.classList.toggle("tbc", ta.value.trim() === TBC); });
+        });
+        wireCopyButtons(stack);
+      }
+
+      function wireCopyButtons(root) {
+        root.querySelectorAll("[data-copy]").forEach(function (btn) {
+          btn.addEventListener("click", function () { copySection(btn.getAttribute("data-copy")); });
+        });
+      }
+
+      /* ================= Copy formatting ================= */
+      function briefText() {
+        var g = function (id) { var el = $(id); return el ? el.value.trim() : ""; };
+        var fields = [["Goal", g("f-goal")], ["Deliverables", g("f-deliverables")], ["Features", g("f-features")], ["Constraints", g("f-constraints")], ["Responsibilities", g("f-responsibilities")], ["Deadline", g("f-deadline")], ["Definition of done", g("f-done")]];
+        if (state.mode === "whatsapp") {
+          var out = "*PROJECT BRIEF — DRAFT*\n";
+          fields.forEach(function (f) { out += "\n*" + f[0] + ":*\n" + f[1].split("\n").map(function (l) { return "• " + l; }).join("\n") + "\n"; });
+          return out.trim();
+        }
+        var outE = "Subject: Project brief — draft for confirmation\n\nPROJECT BRIEF — DRAFT\n";
+        fields.forEach(function (f) { outE += "\n" + f[0] + ":\n" + f[1].split("\n").map(function (l) { return "- " + l; }).join("\n") + "\n"; });
+        return outE.trim();
+      }
+      function checklistText() {
+        var boxes = document.querySelectorAll("[data-check-input]");
+        var lines = state.checklist.map(function (item, i) {
+          var done = boxes[i] && boxes[i].checked;
+          return (state.mode === "whatsapp" ? (done ? "☑ " : "☐ ") : (done ? "- [x] " : "- [ ] ")) + item;
+        });
+        var head = state.mode === "whatsapp" ? "*DELIVERABLES CHECKLIST*\n\n" : "Subject: Deliverables checklist\n\nDELIVERABLES CHECKLIST\n\n";
+        return head + lines.join("\n");
+      }
+      function questionsText() {
+        var body = state.questions.map(function (q, i) {
+          return (i + 1) + ". [" + q.level + "] " + q.text + "\n   Suggested default: " + q.def;
+        }).join("\n\n");
+        if (state.mode === "whatsapp") return "*A FEW QUESTIONS BEFORE WE START*\n\n" + body + "\n\nReply to each with “ok” if the suggested default works for you.";
+        return "Subject: A few questions before we start\n\nHi,\n\nBefore we start, a few quick questions so we build exactly what you need:\n\n" + body + "\n\nReply to each with “ok” if the suggested default works for you.\n\nThanks!";
+      }
+
+      function toast(msg) {
+        var t = $("toast"); t.textContent = msg; t.classList.add("show");
+        setTimeout(function () { t.classList.remove("show"); }, 2200);
+      }
+      function copySection(kind) {
+        var text = kind === "brief" ? briefText() : kind === "checklist" ? checklistText() : questionsText();
+        function done() { toast("Copied — " + (state.mode === "whatsapp" ? "WhatsApp" : "Email") + " format"); }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text); done(); });
+        } else { fallbackCopy(text); done(); }
+      }
+      function fallbackCopy(text) {
+        var ta = document.createElement("textarea");
+        ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand("copy"); } catch (e) { /* clipboard unavailable */ }
+        document.body.removeChild(ta);
+      }
+
+      /* ================= Main flow ================= */
+      var SAMPLES = [
+        "Build a modern website quickly.",
+        "I need a modern website for my bakery, 5 pages, ready ASAP. I have a logo.",
+        "Need a website for my bakery. Modern look, online orders, ready soon. Budget is flexible."
+      ];
+
+      function analyse() {
+        var text = $("requestInput").value;
+        state.text = text;
+        state.activeItem = null;
+        var trimmed = text.trim();
+        $("placeholder").hidden = true;
+        $("results").hidden = false;
+
+        if (trimmed.length < 20 || !looksLikeRequest(trimmed)) {
+          state.guardrail = true;
+          state.data = null;
+          state.questions = STARTER_QUESTIONS.slice();
+          renderOriginal();
+          renderResults();
+          $("results").scrollIntoView({ behavior: "smooth", block: "start" });
+          return;
+        }
+        state.guardrail = false;
+        var data = verify(text, extract(text));
+        data.suggestedItems = suggestions(data);
+        state.data = data;
+        state.brief = buildBrief(data);
+        state.checklist = buildChecklist(data);
+        state.questions = buildQuestions(data);
+        renderOriginal();
+        renderResults();
+        $("results").scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      $("analyseBtn").addEventListener("click", analyse);
+      $("requestInput").addEventListener("keydown", function (e) { if ((e.ctrlKey || e.metaKey) && e.key === "Enter") analyse(); });
+      $("clearBtn").addEventListener("click", function () {
+        $("requestInput").value = "";
+        $("results").hidden = true;
+        $("placeholder").hidden = false;
+        state.activeItem = null;
+      });
+      document.querySelectorAll(".sample-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          $("requestInput").value = SAMPLES[parseInt(btn.getAttribute("data-sample"), 10)];
+          analyse();
+        });
+      });
+    </script>
+  </body>
+</html>
