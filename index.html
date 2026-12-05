@@ -330,6 +330,7 @@ var HUB_CATS=[
  {key:"systems",name:"Systems & Planning"},
  {key:"india",name:"India-specific — GST, tax, registration & insurance"}];
 function hubCategoryFor(t){t=(t||"").toLowerCase();
+ if(/money tracker/.test(t))return"india";
  if(/india|gst|tds|44ada/.test(t))return"india";
  if(/proposal|contract|scope|change.order|negotiation|win \/ loss|win-rate|win rate/.test(t))return"proposals";
  if(/communication|whatsapp|testimonial|appreciation|conversation|boundary|discovery|intake|exit survey|satisfaction|feedback|onboarding|kickoff|handover|newsletter|triage|screener|notes file|asset collection|maintenance report|follow-up|offboarding|repeat-client|retention|touchpoint/.test(t))return"clients";
