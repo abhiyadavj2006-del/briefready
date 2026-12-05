@@ -165,6 +165,56 @@ API, keyword-matrix detection)
     "Accept all answers" and per-answer accept buttons that move answers
     into Confirmed and re-score the brief.
 
+## Advanced features, round 4 (added 5 Dec 2026 — fourth research round:
+discovery calls / client triage, pricing psychology, scope-creep scripts,
+Indian SMB clients)
+
+41. Client triage / red-flag score — from the analysed brief, score the
+    client/project on the three core checks (clear need, decision
+    authority, budget) and detect red flags in the text (vague goal, "just
+    gathering quotes", rush timeline, no content ready, unlimited revisions,
+    "check with the boss"); show a verdict — Green (take it), Amber
+    (clarify first), Red (walk away or charge a discovery fee) — with the
+    reasons listed. Honest label: a heuristic based on the words present,
+    not a judgement of the person.
+42. Discovery-call script generator — a 10-step call agenda (30–45 min)
+    built from the brief's gaps: frame, business goal, audience, current
+    site, content, references, who decides, budget + timeline, feedback
+    process, next steps + decision date — with the exact questions to ask,
+    and the "say the range out loud" prompt. Copyable.
+43. Price presentation order — the Proposal now follows scope → timeline →
+    investment (price last, never first), presents the highest tier first,
+    marks the middle tier "Most popular", and shows a per-day breakdown of
+    the price ("₹X over Y days ≈ ₹Z/day"). Plus ready objection replies:
+    "too expensive" (ask "compared to what?"), "can you do it cheaper"
+    (swap scope, not price), "we'll think about it" (ask for a decision
+    date).
+44. Scope-creep scripts — ready-to-send messages for the 4 common
+    situations, filled with the brief's real numbers (rate, timeline):
+    first out-of-scope request ("Happy to add that! It's outside scope —
+    change order ₹X, +Y days"), mid-project additions (add / swap / phase 2
+    choices), revision limit reached, post-delivery tweaks (name the project
+    closed, small standalone job).
+45. WhatsApp-first sharing — a "Send on WhatsApp" flow: the brief/proposal
+    exports as a short WhatsApp-ready message (summary + link + payment
+    line), with a pre-filled message the freelancer can paste into
+    WhatsApp; plus a quick-reply template ("Thank you for writing! My
+    sessions, prices and times are here: <link>").
+46. Payment terms for Indian clients — a UPI payment line in the proposal
+    (UPI ID placeholder the user fills), 50% advance before work starts,
+    "work pauses if a milestone is 15+ days overdue" and "final files only
+    after final payment" (SMBs routinely pay 30–90 days late), GST invoice
+    note. Honest: the UPI ID is a placeholder the user fills with their
+    own.
+47. Revision-round tracker — define what a round is (one consolidated list,
+    one message) in the proposal; track rounds used vs included per
+    deliverable; when the limit is reached, show the "extra round at your
+    rate" message.
+48. Mid-project check-in generator — the 4-question check-in message
+    (progress as expected? anything to adjust now? waiting on anything from
+    me? anything unclear?) with the brief's details filled in, ready to
+    send halfway through.
+
 ## Technology / implementation details
 
 - Single self-contained `index.html` — vanilla HTML, CSS and JavaScript.
@@ -207,6 +257,12 @@ API, keyword-matrix detection)
    interview, the proposal acceptance flow and auto domain + industry
    detection into Round 2 itself, since Round 3 is only reachable by
    winning Round 2.
+7. **Fourth advanced round (items 41–48)** after research on discovery
+   calls / client triage, pricing psychology, scope-creep scripts and
+   Indian SMB clients — the triage verdict, the discovery-call script, the
+   scope → timeline → investment price order, ready scope-creep replies,
+   WhatsApp-first sharing, UPI payment terms, the revision-round tracker
+   and the mid-project check-in, all built into Round 2.
 
 ## Three major improvements planned for Round 3
 
@@ -255,6 +311,19 @@ API, keyword-matrix detection)
   re-scored the logo brief 70% → 85%. Zero console errors; clean at 1440px
   and 390px. One fix: the dashboard scope-change summary now renders on
   page load from the persisted log.
+- Fourth upgrade verified 5 Dec in the live render: triage card (Clear
+  need Pass, Decision authority Missing, Budget Missing, 1 red flag — no
+  budget, verdict Amber 51/100); 10-step discovery script, gap-aware, with
+  a working Copy button; proposal order scope → timeline → investment,
+  Premium ₹17,500–₹66,000 first, Standard "★ Most popular"
+  ₹14,000–₹52,500, per-day view ₹2,333–₹8,750 over 6 working days; all 4
+  scope-creep scripts with real figures (change order ₹2,800–₹12,000,
+  extra round ₹1,400–₹4,500, close date 10 Dec 2026); WhatsApp card with
+  copyable summary and wa.me link; payment table 50% advance
+  ₹7,000–₹26,250, UPI line, GST note, 15+ days overdue pause clause;
+  revision tracker 0 → 2 of 2 rounds with the priced extra-round message
+  at the limit; mid-project check-in generated. Zero console errors; clean
+  at desktop and phone width. No defect found, no source change needed.
 - Live GitHub Pages link verified after deploy (see repo).
 - Honest limits: mandi-style live data is not involved; this tool analyses
   text the user pastes. No login, no saved data.
