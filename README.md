@@ -79,6 +79,49 @@ briefin, ClientBrief AI and scope-creep guides)
 24. Export — Markdown download, shareable brief file (.json) with
     paste-to-load, and a print-clean layout for a clean PDF via the browser.
 
+## Advanced features, round 2 (added 5 Dec 2026 — second research round:
+proposal/SOW templates, GoodFirms 2026 India rates, WhatsApp chat parsing,
+timeline builders)
+
+25. Full client-ready Proposal / Scope of Work generator — executive
+    summary (goal in the client's words + outcome + headline timeline/price),
+    Scope of Work (In Scope / Out of Scope), deliverables table with
+    formats, timeline & milestones with dates, Investment with THREE-TIER
+    pricing (Basic = must-haves only, Standard = must-haves + nice-to-haves,
+    Premium = + extras), payment schedule (50% deposit / 25% midpoint / 25%
+    on delivery), terms (revision rounds, IP transfers on final payment,
+    proposal valid 30 days), next steps & acceptance line. Copy and Markdown
+    download.
+26. Indian market rate bands in the estimate — user picks a band (default
+    Mid): Freelancer Junior ₹300–₹700/hr, Mid ₹700–₹1,500/hr, Senior
+    ₹1,500–₹3,000/hr; plus project-type reference prices (basic 5–10 page
+    site ₹10,000–₹30,000; landing page ₹15,000–₹50,000; e-commerce
+    ₹1.2–₹5 lakh). Source shown in the UI: "GoodFirms 2026 survey,
+    Apr–May 2026". Every price labelled a market-range estimate, never a
+    quote.
+27. WhatsApp chat import — paste a WhatsApp chat export (_chat.txt format
+    "DD/MM/YY, HH:MM - Sender: message") and BriefReady parses it: strips
+    timestamps and senders, groups the client's messages, skips
+    "<Media omitted>" lines, and analyses the combined client text. Honest
+    limit shown: voice messages cannot be read from an export.
+28. Visual timeline (Gantt-lite) — from the Kickstart plan and a start date
+    the user sets: phases as bars on a shared time axis, milestone diamonds
+    (design sign-off, staging ready, launch), owner per row (Freelancer /
+    Client / Both), "Needed from client" rows with due dates before the work
+    that depends on them, and a "what could move the dates" list (late
+    content, slow feedback, third-party).
+29. Multi-brief dashboard — save many briefs in the browser (localStorage),
+    list them with readiness score, status and date, open or delete any of
+    them, search by text.
+30. Client view — a clean read-only view of the brief (goal, scope,
+    timeline, price range, questions) with the analysis internals hidden,
+    for showing the client.
+31. Red-flag fixes — every risk flag now carries a suggested fix ("how to
+    fix it") with a ready question to ask the client.
+32. Budget vs estimate comparison — when a budget is detected in the text,
+    BriefReady compares it with the estimate range and states plainly
+    whether it is under, within or over the estimate.
+
 ## Technology / implementation details
 
 - Single self-contained `index.html` — vanilla HTML, CSS and JavaScript.
@@ -107,23 +150,27 @@ briefin, ClientBrief AI and scope-creep guides)
    detection.
 4. **Copy modes added:** WhatsApp and email formats for the brief and
    questions (the plan only listed plain copy).
-5. **Advanced features added in Round 2** (items 13–24 above) after research
-   on real brief tools (ReqBrief, Magnetic briefin, ClientBrief AI) and
-   scope-creep guides — including the three improvements the R1 plan had
-   reserved for Round 3 (domain presets, client-reply re-import, Hinglish
-   input), which are already built and working.
+5. **Advanced features added in Round 2** (items 13–32 above) in two research
+   rounds — first on real brief tools (ReqBrief, Magnetic briefin,
+   ClientBrief AI) and scope-creep guides, then on proposal/SOW templates,
+   GoodFirms 2026 India rates, WhatsApp chat parsing and timeline builders.
+   This includes the three improvements the R1 plan had reserved for Round 3
+   (domain presets, client-reply re-import, Hinglish input), which are
+   already built and working, plus the Indian rate bands and multi-brief
+   dashboard that the R1 plan had also listed for Round 3.
 
 ## Three major improvements planned for Round 3
 
 1. **Guided client interview** — a shareable link the client opens without
    any login, answering one question at a time (goal, audience, budget,
    deadline); answers flow back into the same brief and raise its score.
-2. **Cost estimation with Indian market rates** — effort hours mapped to
-   realistic freelance rate bands in ₹, with GST and revision-round costs
-   shown separately, so the estimate reads as a real quote draft.
-3. **Multi-brief dashboard** — save, compare and search many briefs in one
-   place, with a scope-change log per brief (every addition after sign-off
-   recorded with its date and impact).
+2. **Proposal acceptance flow** — the client approves the proposal from the
+   shared client view; the acceptance is timestamped, the brief status flips
+   to Approved, and every change after sign-off is recorded in a change log.
+3. **Auto domain + industry detection** — the engine detects the project
+   type and the client's industry from the request text and auto-selects the
+   matching domain preset and rate band, with the detection shown plainly
+   and overridable by the user.
 
 ## Verification (5 Dec 2026)
 
@@ -138,6 +185,16 @@ briefin, ClientBrief AI and scope-creep guides)
   Nice-to-have, "no online payment" exclusion, reply import becoming
   Confirmed, change checker flagging Live chat as a new addition and Blog as
   in-scope).
+- Second upgrade verified 5 Dec in the live render: proposal/SOW with
+  executive summary, dated milestones with owners, three tiers and 50/25/25
+  payment; Senior rate band updating the estimate to ₹30,000–₹1,05,000 with
+  the GoodFirms 2026 source shown; WhatsApp export parsed with a sender
+  picker ("Sharma Bakery, 3 messages") and a voice-note warning; Gantt-lite
+  timeline with phase bars, milestone diamonds, owners and "what could move
+  these dates"; dashboard entry saved ("Website — bakery · Readiness 53% ·
+  Draft"); clean client view; risk flags with fixes; a ₹20,000 budget
+  compared against a ₹22,400–₹84,000 estimate ("UNDER the estimate"). Zero
+  console errors; no overflow at 1440px desktop or 390px mobile.
 - Live GitHub Pages link verified after deploy (see repo).
 - Honest limits: mandi-style live data is not involved; this tool analyses
   text the user pastes. No login, no saved data.
