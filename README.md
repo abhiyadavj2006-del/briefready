@@ -2049,6 +2049,20 @@ business registration India, insurance, networking, client feedback)
     including checks that the collapsible hub, the search filter and
     the analyser-first layout exist.
 
+27. **Compact front page (v25, 5 Dec 2026 evening — no new numbered
+    tools; still 192 tools, now 25 build rounds).** The user asked for a
+    shorter front page, divided group-wise like his early version, so
+    whatever is needed is easy to find without so much scrolling: the
+    first screen is tighter (smaller headline, shorter lede, smaller
+    paste box, tighter spacing around samples and Analyse/demo buttons);
+    a sticky group-navigation bar sits right under the analyser with
+    one-tap jump links to Readiness, Brief, Checklist and Questions plus
+    all six tool groups — jumping to a group opens it automatically;
+    ALL hub groups now start collapsed (including the first); tool cards
+    are denser. Nothing removed — all 192 tools, the analyser, hub
+    search, demo, results order, Limitations note and footer work as
+    before.
+
 ## Advanced features, round 22 (added 5 Dec 2026 — twenty-second
 research round: rate increases, onboarding email sequences, portfolio
 SEO, LinkedIn profile optimization, work-life balance, income tax
@@ -2409,6 +2423,37 @@ What the merge takes from it, keeping all 192 v23 tools working:
   the analyser-first layout) all updated for the final round.
 - **Nothing removed:** every tool still renders and works as before.
 
+## Compact front page (v25 — added 5 Dec 2026 evening; no new numbered
+tools, still 192 tools, 25 build rounds)
+
+User instruction: make the front page shorter, divided group-wise like
+his early version, so whatever is needed is easy to find without so much
+scrolling.
+
+- **Tighter first screen.** Smaller headline (max 38→32px), shorter
+  lede, smaller paste box (min-height 132→92px), tighter spacing around
+  samples and Analyse/demo buttons, wrap padding 20→14px top, card
+  padding 18→16px.
+- **Sticky group navigation.** A `.group-nav` bar sits directly under
+  the input card and stays visible while scrolling, with 10 jump links:
+  Readiness, Brief, Checklist, Questions, and all six tool groups
+  (Pricing & Money; Clients & Communication; Proposals & Contracts;
+  Marketing & Growth; Systems & Planning; India-specific). Hub groups
+  get `id="hub-<key>"`, result sections get `sec-readiness`,
+  `sec-brief`, `sec-checklist`, `sec-questions`; `scroll-margin-top:
+  64px` keeps the sticky bar from covering the target. Clicking a group
+  link expands that collapsed group before the jump; if Analyse has not
+  run yet, a toast says so.
+- **All groups collapsed by default** (including the first); tool cards
+  denser (12px padding, 8px gaps), so the hub takes little space until
+  a group is opened.
+- **Counts updated:** "25 build rounds" in lede, what's-new, demo
+  script, submission summary and the readiness checklist (which gained
+  a live check for the sticky group navigation — nav exists with ≥10
+  links). Still "192 tools".
+- **Nothing removed:** all 192 tools, the analyser, hub search, demo,
+  results order, Limitations note and footer work as before.
+
 ## Three major improvements planned for Round 3
 
 1. **Installable offline app (PWA)** — BriefReady installs on the phone and
@@ -2438,8 +2483,39 @@ What the merge takes from it, keeping all 192 v23 tools working:
   bodies keep cards in the DOM (hidden attribute only), and print CSS
   forces hub bodies visible. grep confirms the demo button + wiring,
   "24 build rounds" in hub intro/summary, v1–v24 checklist text, and the
-  required footer lines. **Live audit (screenshots/checks at desktop and
-  390px) is the remaining confirmation — to be added here after deploy.**
+  required footer lines. **Live audit (5 Dec 2026 ~20:40 IST, Playwright
+  against the live URL — curl fetched the live HTML, HTTP 200, 1,041,356
+  bytes, md5 identical to the export; page makes no fetch/XHR, so origin
+  does not affect behaviour): 54/55 recorded checks PASS (Script A v24
+  features 34/35, Script B regressions 12/12, Script C heading order +
+  mobile 8/8). The one Script A failure was a probe artifact (looked for
+  "Confirmed" among h2 only; it is an h3 — corrected probe passes:
+  readiness 1 < confirmed 3 < draft 13 < checklist 16 < questions 30).
+  Demo 76% (6/0/3); bakery 50% (3/2/4) with verbatim quote chips;
+  keyword builder builds real phrases; retainer ₹17,300 with the rounding
+  line; rate ₹1,300; 44ADA ₹0 / ₹2,08,000; NPS 30; value calculator
+  ₹5,400 / floor ₹3,750 / ROI 5.7×; checklist 12/12 ticked; hub groups
+  collapse/expand live, search "GST" → 19 tools match; desktop 1280 and
+  390px scrollWidth = innerWidth, zero page errors (Google Fonts failure
+  is sandbox-environmental). One real minor defect: India-specific group
+  showed 19 tools, not 20 — the "Money tracker" card was classified under
+  Pricing & Money (title regex had no "tax"). Fixed with one line
+  (`if(/money tracker/.test(t))return"india";` as the first check in
+  hubCategoryFor, regex untouched so no other card moves) — builder
+  re-verified in jsdom: Money 14, Clients 39, Proposals 16, Marketing 27,
+  Systems 25, India 20, total 141 cards. Fix deployed to Pages 5 Dec
+  ~20:43 IST (commit 5f70e7a, 1 addition, Pages deployment #12 active);
+  **post-fix live count re-check (5 Dec ~20:46 IST): FIX CONFIRMED LIVE —
+  live file HTTP 200, 1,041,399 bytes, md5 identical to the export, fix
+  line present exactly once; hub groups exactly Money 14, Clients 39,
+  Proposals 16, Marketing 27, Systems 25, India 20, total 141 cards;
+  Money tracker appears exactly once, inside India-specific; demo 76%
+  (6/0/3); checklist 12/12; desktop 1280 and 390px scrollWidth =
+  innerWidth, zero page errors (only Google Fonts, environmental).**
+  Evidence: /tmp/brverify/v24a3.js,
+  v24b.js, v24c.js, v24diag.js, v24diag2.js, v24a/b/c-results.json,
+  live-v24.html, screenshots v24-top-desktop.png, v24-desktop-final.png,
+  v24-390-top.png, v24-390-final.png, v24-retainer-17300.png.**
 
 - Local verification of the built product: console check clean (zero
   errors, no failed requests, no 360px overflow); 17/17 interaction
