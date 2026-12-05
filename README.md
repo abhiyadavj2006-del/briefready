@@ -122,6 +122,49 @@ timeline builders)
     BriefReady compares it with the estimate range and states plainly
     whether it is under, within or over the estimate.
 
+## Advanced features, round 3 (added 5 Dec 2026 — third research round:
+guided interviews, e-signature routines for Indian freelancers, Web Speech
+API, keyword-matrix detection)
+
+33. Guided client interview — one question at a time with a progress bar
+    (Typeform-style): goal, audience, main action a visitor should take,
+    must-have features, budget, deadline, approver, references/examples.
+    Each question offers options with a recommended one first, plus "type
+    your own" and "to discuss" (never guess). Answers assemble into the
+    brief text and run through Analyse; contradictions and tight
+    budget/deadline combos are surfaced at the end.
+34. Proposal acceptance flow — from the Client view, the client can accept
+    the proposal with a typed name and date; the acceptance record (name,
+    date, brief version, document fingerprint) is stored with the brief and
+    the status flips Draft → Sent → Approved. Any change after approval is
+    logged in a scope-change log with date and impact. Honest label in the
+    UI: this is a simple in-browser acceptance record, not a legally
+    qualified e-signature.
+35. Auto domain + industry detection — a keyword matrix over the request
+    text classifies the project type (website, e-commerce, mobile app,
+    logo/brand, content, dashboard) and the industry (food/bakery,
+    education, health, retail, services and more) with a confidence score
+    and the evidence words shown; it auto-selects the matching domain
+    preset and rate band; the user can override; when ambiguous it shows
+    the top 2 and asks the user to pick.
+36. Voice input — a mic button on the request box using the Web Speech API
+    (hi-IN Hindi and en-IN English toggle, continuous listening, live
+    interim results); spoken words append to the request text. Honest note
+    shown when the browser does not support it (Firefox): voice input needs
+    Chrome or Edge and mic permission.
+37. Scope-change log — every addition or change after a brief is marked
+    Approved is recorded (date, what changed, impact on hours/price) and
+    shown on the brief and in the dashboard.
+38. More real samples — three extra sample briefs: an e-commerce store with
+    online payment, a food-delivery mobile app, and a logo/brand design —
+    so the demo covers more than websites.
+39. Read-aloud for the brief — a speaker button that reads the draft brief
+    aloud in Hindi (speechSynthesis, hi-IN), so the freelancer can check
+    the brief by ear.
+40. Client-reply quick actions — from the client-reply import, one-tap
+    "Accept all answers" and per-answer accept buttons that move answers
+    into Confirmed and re-score the brief.
+
 ## Technology / implementation details
 
 - Single self-contained `index.html` — vanilla HTML, CSS and JavaScript.
@@ -158,19 +201,24 @@ timeline builders)
    (domain presets, client-reply re-import, Hinglish input), which are
    already built and working, plus the Indian rate bands and multi-brief
    dashboard that the R1 plan had also listed for Round 3.
+6. **Third advanced round (items 33–40)** after research on guided client
+   interviews, e-signature routines for Indian freelancers, the Web Speech
+   API and keyword-matrix detection — this builds the guided client
+   interview, the proposal acceptance flow and auto domain + industry
+   detection into Round 2 itself, since Round 3 is only reachable by
+   winning Round 2.
 
 ## Three major improvements planned for Round 3
 
-1. **Guided client interview** — a shareable link the client opens without
-   any login, answering one question at a time (goal, audience, budget,
-   deadline); answers flow back into the same brief and raise its score.
-2. **Proposal acceptance flow** — the client approves the proposal from the
-   shared client view; the acceptance is timestamped, the brief status flips
-   to Approved, and every change after sign-off is recorded in a change log.
-3. **Auto domain + industry detection** — the engine detects the project
-   type and the client's industry from the request text and auto-selects the
-   matching domain preset and rate band, with the detection shown plainly
-   and overridable by the user.
+1. **Installable offline app (PWA)** — BriefReady installs on the phone and
+   works fully offline, with all briefs saved on the device, so a freelancer
+   can build a brief on the go without internet.
+2. **Invoice + payment tracking** — from an accepted proposal, generate a
+   GST-ready invoice (milestone-wise 50/25/25, UPI details) and track which
+   payments are received and which are pending, with reminders.
+3. **Hindi-first interface** — a complete Hindi UI toggle for clients who
+   prefer Hindi, so the whole brief, proposal and questions read in Hindi,
+   not just the input.
 
 ## Verification (5 Dec 2026)
 
@@ -195,6 +243,18 @@ timeline builders)
   Draft"); clean client view; risk flags with fixes; a ₹20,000 budget
   compared against a ₹22,400–₹84,000 estimate ("UNDER the estimate"). Zero
   console errors; no overflow at 1440px desktop or 390px mobile.
+- Third upgrade verified 5 Dec in the live render: guided interview ran
+  all 9 questions (progress bar, Recommended first, type-your-own and
+  to-discuss both exercised; answers assembled and analysed); proposal
+  accepted in Client view (name Priya Sharma, date 2026-12-05, fingerprint
+  #e428624f, status "Approved by client"); auto-detection e-commerce 80%
+  Retail & shopping with evidence words, food-delivery Mobile app 64%,
+  logo 75% Design preset; three new samples analysed (e-commerce 76%,
+  food-delivery 71%, logo 70%); scope-change log recorded a post-approval
+  addition (Live chat, +3–6 h, ₹4,500–₹18,000); client-reply accepts
+  re-scored the logo brief 70% → 85%. Zero console errors; clean at 1440px
+  and 390px. One fix: the dashboard scope-change summary now renders on
+  page load from the persisted log.
 - Live GitHub Pages link verified after deploy (see repo).
 - Honest limits: mandi-style live data is not involved; this tool analyses
   text the user pastes. No login, no saved data.

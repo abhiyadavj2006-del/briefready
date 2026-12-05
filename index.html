@@ -34,6 +34,8 @@ label.field-label{display:block;font-weight:600;font-size:14px;margin-bottom:8px
 .tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}@media(max-width:760px){.tiers{grid-template-columns:1fr}}.tier{border:1px solid var(--line);border-radius:10px;padding:12px 14px}.tier .price{font-family:Spectral,serif;font-size:21px;font-weight:700;margin:4px 0}
 .budget-box{border-radius:8px;padding:10px 12px;font-size:14px;margin-top:12px}.budget-box.ok{background:var(--ok-soft);border:1px solid var(--ok)}.budget-box.bad{background:var(--bad-soft);border:1px solid var(--bad)}
 .dash-item{display:flex;justify-content:space-between;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;flex-wrap:wrap}
+.prog{height:8px;border-radius:999px;background:var(--surface-2);overflow:hidden}.prog-fill{height:100%;background:var(--brand)}
+.opt-btn{display:block;width:100%;text-align:left;font:inherit;cursor:pointer;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;color:var(--ink)}.opt-btn.sel{border-color:var(--brand);box-shadow:0 0 0 2px var(--brand-soft)}
 @media print{body{background:#fff}.input-card,header .privacy,#placeholder,.no-print{display:none!important}.results-grid{grid-template-columns:1fr}.original-panel{display:none}.card{box-shadow:none;break-inside:avoid}}
 </style>
 </head>
@@ -41,7 +43,7 @@ label.field-label{display:block;font-weight:600;font-size:14px;margin-bottom:8px
 <div class="wrap">
 <header>
 <h1>Paste a client request. Get an honest, advanced brief.</h1>
-<p class="lede">BriefReady separates <strong>confirmed</strong>, <strong>unclear</strong> and <strong>missing</strong> — every confirmed point carries its exact quote. Now with domain presets, scope guard, priority split, effort estimates, task plan, risk flags and change-request checker. <strong>Demo mode / rule-based — no AI, no guessing.</strong></p>
+<p class="lede">BriefReady separates <strong>confirmed</strong>, <strong>unclear</strong> and <strong>missing</strong> — every confirmed point carries its exact quote. Now with a guided client interview, voice input, auto project-type &amp; industry detection, domain presets, scope guard, proposal acceptance, effort estimates, risk flags and a scope-change log. <strong>Demo mode / rule-based — no AI, no guessing.</strong></p>
 <p class="privacy"><span><strong>Private:</strong> analysis runs in your browser. Versions are saved only in this browser (localStorage). Nothing is sent to a server.</span></p>
 <div id="sharedBanner" hidden style="margin-top:12px;background:var(--warn-soft);border:1px solid var(--warn);padding:10px 12px;border-radius:8px;font-size:14px">Shared brief opened from a link — review it below. No login needed.</div>
 </header>
@@ -51,6 +53,7 @@ label.field-label{display:block;font-weight:600;font-size:14px;margin-bottom:8px
 <p class="group-sub" style="margin-top:6px">Save many briefs in this browser (localStorage), then reopen any of them. Each shows its readiness score, status and date.</p>
 <input type="text" id="dashSearch" placeholder="Search saved briefs…">
 <div id="dashList" style="margin-top:12px"></div>
+<div id="dashScope" style="margin-top:16px"></div>
 </section>
 
 <section class="card input-card">
@@ -65,17 +68,23 @@ label.field-label{display:block;font-weight:600;font-size:14px;margin-bottom:8px
 <label class="field-label" for="requestInput">2 · The client’s message, exactly as received (English or Hinglish)</label>
 <textarea id="requestInput" placeholder="Paste WhatsApp / email here… e.g. Website chahiye, jaldi se, accha design, 5 pages, budget 20000"></textarea>
 <p class="hint">Hinglish words like <em>chahiye, jaldi, accha, sasta, badhiya</em> are detected too.</p>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center"><button type="button" class="btn btn-small" id="voiceBtn">🎤 Voice input</button><span class="seg" role="group" aria-label="Voice language"><button type="button" data-vlang="hi-IN" aria-pressed="true">हिंदी Hindi</button><button type="button" data-vlang="en-IN" aria-pressed="false">English</button></span><span class="hint" id="voiceStatus"></span></div>
+<p class="hint" id="voiceInterim" style="font-style:italic;margin-top:6px"></p>
+<p class="hint" id="voiceNote" hidden style="margin-top:6px">Voice input is not supported in this browser — it needs Chrome or Edge and microphone permission. Firefox does not support the Web Speech API, so please type the request there.</p>
 <div class="samples"><p style="font-size:13px;font-weight:600;color:var(--muted)">Or try a sample:</p><div class="sample-list">
 <button type="button" class="sample-btn" data-sample="0">“Build a modern website quickly.”</button>
 <button type="button" class="sample-btn" data-sample="1">“I need a modern website for my bakery, 5 pages, ready ASAP. I have a logo.”</button>
 <button type="button" class="sample-btn" data-sample="2">“Need a website for my bakery. Modern look, online orders, ready soon. Budget is flexible.”</button>
 <button type="button" class="sample-btn" data-sample="3">“Website chahiye jaldi se, accha design hona chahiye, online orders must hai, blog nice to have hai, no online payment, sirf 2 revisions, mera manager approve karega”</button>
+<button type="button" class="sample-btn" data-sample="4">E-commerce: “Online store for my clothing shop — pay online with UPI &amp; cards, budget ₹80,000, 6 weeks.”</button>
+<button type="button" class="sample-btn" data-sample="5">Food-delivery app: “Mobile app for my restaurant — order from menu, pay online, push notifications.”</button>
+<button type="button" class="sample-btn" data-sample="6">Logo / brand: “Logo and brand design for my new cafe — brand colours, menu card, 3 revisions.”</button>
 </div></div>
 <div class="actions"><button type="button" class="btn btn-primary" id="analyseBtn">Analyse the request</button><button type="button" class="btn" id="clearBtn">Clear</button><span class="hint">Ctrl + Enter also runs it.</span></div>
 
 <details style="margin-top:16px"><summary style="font-weight:600;cursor:pointer">Advanced tools — client reply &amp; change request</summary>
 <div style="margin-top:12px" class="grid2">
-<div><label class="field-label">Client-reply re-import</label><textarea id="replyInput" rows="4" placeholder="Paste client's answers to your questions, one per line…"></textarea><button type="button" class="btn btn-small" id="importReplyBtn" style="margin-top:8px">Import answers → Confirmed</button><p class="hint">Each answered line becomes a Confirmed item and raises readiness.</p></div>
+<div><label class="field-label">Client-reply re-import</label><textarea id="replyInput" rows="4" placeholder="Paste client's answers to your questions, one per line…"></textarea><button type="button" class="btn btn-small" id="importReplyBtn" style="margin-top:8px">Import answers</button><p class="hint">Imported answers wait below — accept each one (or all at once) to move it into Confirmed and re-score the brief.</p><div id="replyPending" style="margin-top:10px"></div></div>
 <div><label class="field-label">Change-request checker (scope-creep guard)</label><textarea id="changeInput" rows="4" placeholder="Paste a follow-up message: 'Also add live chat and a blog please'"></textarea><button type="button" class="btn btn-small" id="checkChangeBtn" style="margin-top:8px">Check against brief</button><div id="changeResults" style="margin-top:10px"></div></div>
 </div></details>
 
@@ -87,13 +96,19 @@ label.field-label{display:block;font-weight:600;font-size:14px;margin-bottom:8px
 <p class="hint" style="margin-top:8px">In WhatsApp: open the chat → ⋮ menu → More → Export chat → Without media, then paste the file contents here. Timestamps and sender names are stripped; only the client’s own words are analysed. <strong>Voice notes cannot be read from a text export</strong> — they show up only as “&lt;Media omitted&gt;”, so if the client sent key details by voice note, ask them to type those points.</p></div></details>
 </section>
 
+<section class="card" id="interviewCard" style="margin-top:20px">
+<div class="panel-head"><h2 style="font-size:18px">Guided client interview</h2><span class="meta-chip">One question at a time</span></div>
+<p class="group-sub" style="margin-top:6px">For clients who can’t write a clear brief — walk through it with them (or on a call). The recommended option comes first; “Type your own” and “To discuss” are always there, and “To discuss” is never guessed. Answers assemble into the request text and run through the same honest analysis.</p>
+<div id="interviewBody" style="margin-top:10px"></div>
+</section>
+
 <div id="results" hidden><div id="clientView" hidden></div><div class="results-grid">
 <aside class="card original-panel"><div class="panel-head"><h2 style="font-size:18px">Original request</h2><span class="meta-chip" id="origMeta"></span></div><div class="original-text" id="originalText"></div><p class="hint" style="margin-top:8px">Tap a Confirmed / Unclear item to highlight its exact words.</p>
 <div class="no-print" style="margin-top:16px;border-top:1px solid var(--line);padding-top:14px"><h3 style="font-size:15px">Versions &amp; approval</h3>
 <label class="field-label" style="margin-top:10px">Status</label><select id="verStatus"><option>Draft</option><option>Sent to client</option><option>Approved by client</option></select>
 <label class="field-label" style="margin-top:10px">What changed?</label><input type="text" id="verNote" placeholder="e.g. Added online ordering">
 <button type="button" class="btn btn-small" id="saveVerBtn" style="margin-top:10px">Save version</button>
-<div id="verList" style="margin-top:12px"></div></div>
+<div id="verList" style="margin-top:12px"></div><div id="acceptBox" style="margin-top:12px"></div></div>
 <div class="no-print" style="margin-top:14px;border-top:1px solid var(--line);padding-top:14px"><h3 style="font-size:15px">Export</h3><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px"><button type="button" class="btn btn-small" id="mdBtn">Download .md</button><button type="button" class="btn btn-small" id="shareDataBtn">Download share file (.json)</button></div><p class="hint" style="margin-top:6px">Layout is print-clean — use your browser's Print to save a PDF. Share file contains the brief data the client can re-import.</p><div style="margin-top:10px"><label class="field-label">Load a shared brief file / link data</label><textarea id="importDataInput" rows="3" placeholder="Paste shared brief data (from a link fragment after #b= or a .json file content)…"></textarea><button type="button" class="btn btn-small" id="loadSharedBtn" style="margin-top:8px">Load shared brief</button></div></div>
 </aside>
 <div class="stack" id="analysisStack"></div>
@@ -151,7 +166,7 @@ var NUMWORDS={a:1,an:1,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,n
 function numVal(w){if(/^\d+$/.test(w))return parseInt(w,10);return NUMWORDS[String(w).toLowerCase()]||null}
 function findAll(re,text){var o=[],m;re.lastIndex=0;while((m=re.exec(text))!==null){o.push(m);if(m.index===re.lastIndex)re.lastIndex++}return o}
 
-var state={text:"",analysedText:null,data:null,brief:null,checklist:[],questions:[],mode:"whatsapp",activeItem:null,guardrail:false,domain:"web",outOfScope:[],replyItems:[],rate:0,rateBand:"mid",startDate:""};
+var state={text:"",analysedText:null,data:null,brief:null,checklist:[],questions:[],mode:"whatsapp",activeItem:null,guardrail:false,domain:"web",outOfScope:[],replyItems:[],pendingReplies:[],rate:0,rateBand:"mid",startDate:"",detection:null,acceptance:null,scopeLog:[],interview:null,voiceLang:"hi-IN",voiceOn:false};
 
 var RATE_BANDS={junior:{label:"Junior",lo:300,hi:700},mid:{label:"Mid",lo:700,hi:1500},senior:{label:"Senior",lo:1500,hi:3000}};
 var REF_PRICES=[{label:"Basic 5–10 page website",range:"₹10,000 – ₹30,000"},{label:"Landing page",range:"₹15,000 – ₹50,000"},{label:"E-commerce website",range:"₹1.2 – ₹5 lakh"}];
@@ -277,6 +292,7 @@ function renderResults(){
   var est=estimate(data),rk=risks(data),phases=tasks(data);
   var must=data.featureDetails.filter(function(f){return f.priority!=="Nice-to-have"}),nice=data.featureDetails.filter(function(f){return f.priority==="Nice-to-have"});
   var h="";
+  h+=detectionHTML();
   h+='<section class="card"><div class="readiness"><div><div class="score-num">'+r.pct+'<small style="font-size:24px;color:var(--muted)">%</small></div></div><div style="flex:1;min-width:200px"><h2 style="font-size:18px">Brief Readiness</h2><div class="score-bar"><div class="score-fill" style="width:'+r.pct+'%"></div></div><p class="hint">'+r.counts.confirmed+" confirmed · "+r.counts.unclear+" unclear · "+r.counts.missing+' missing essentials</p></div></div><div class="copybar" style="margin-top:14px"><span class="hint">Type: <strong>'+esc(data.deliverableLabel||"Not stated")+'</strong> · Domain: <strong>'+DOMAIN_LABEL[state.domain]+'</strong></span><span style="display:inline-flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn btn-small" id="clientViewBtn">Client view</button><span class="seg"><button type="button" data-mode="whatsapp" aria-pressed="'+(state.mode==="whatsapp")+'">WhatsApp</button><button type="button" data-mode="email" aria-pressed="'+(state.mode==="email")+'">Email</button></span></span></div></section>';
   if(rk.length)h+='<section class="card"><h2 style="font-size:18px">⚠ Risk flags ('+rk.length+')</h2><div style="margin-top:10px">'+rk.map(function(x){return '<div class="risk"><strong>'+esc(x.flag)+'</strong><div style="margin-top:4px"><b>How to fix it:</b> '+esc(x.fix)+'</div><div style="margin-top:2px"><b>Ask the client:</b> “'+esc(x.ask)+'”</div></div>'}).join("")+"</div></section>";
   h+='<section class="card">'+groupHTML("conflict",by("conflict"),all)+groupHTML("confirmed",by("confirmed"),all)+groupHTML("unclear",by("unclear"),all)+groupHTML("missing",by("missing"),all)+groupHTML("suggested",by("suggested"),all)+"</section>";
@@ -286,7 +302,7 @@ function renderResults(){
   h+='<div style="margin-top:14px"><h3 style="font-size:15px">Governance</h3><p class="item-detail">Approver: <strong>'+esc(data.approver||"⚠ Missing — flag this first")+'</strong><br>Success measure: <strong>'+esc(data.success||"⚠ Missing")+'</strong><br>Revision rounds: <strong>'+esc(data.revisions||"⚠ Missing — propose 2")+"</strong></p></div></section>";
   // Brief
   var b=state.brief; function field(id,label,val){return '<div class="brief-field"><label for="'+id+'">'+label+'</label><textarea id="'+id+'" rows="'+Math.max(1,String(val).split("\n").length)+'" class="'+(val===TBC?"tbc":"")+'">'+esc(val)+"</textarea></div>"}
-  h+='<section class="card"><div class="panel-head"><h2 style="font-size:18px">Draft brief — editable</h2><button type="button" class="btn btn-small" data-copy="brief">Copy brief</button></div><p class="group-sub" style="margin-top:8px">Confirmed only. Unresolved stays “To be confirmed”.</p>'+field("f-goal","Goal",b.goal)+field("f-deliverables","Deliverables",b.deliverables)+field("f-features","Features",b.features)+field("f-inScope","In Scope",b.inScope)+field("f-outScope","Out of Scope",b.outScope)+field("f-constraints","Constraints",b.constraints)+field("f-responsibilities","Responsibilities",b.responsibilities)+field("f-deadline","Deadline",b.deadline)+field("f-approver","Approver",b.approver)+field("f-success","Success measure",b.success)+field("f-done","Definition of done",b.done)+"</section>";
+  h+='<section class="card"><div class="panel-head"><h2 style="font-size:18px">Draft brief — editable</h2><span style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn btn-small" id="readBriefBtn">🔊 Listen in Hindi</button><button type="button" class="btn btn-small" data-copy="brief">Copy brief</button></span></div><p class="group-sub" style="margin-top:8px">Confirmed only. Unresolved stays “To be confirmed”.</p>'+field("f-goal","Goal",b.goal)+field("f-deliverables","Deliverables",b.deliverables)+field("f-features","Features",b.features)+field("f-inScope","In Scope",b.inScope)+field("f-outScope","Out of Scope",b.outScope)+field("f-constraints","Constraints",b.constraints)+field("f-responsibilities","Responsibilities",b.responsibilities)+field("f-deadline","Deadline",b.deadline)+field("f-approver","Approver",b.approver)+field("f-success","Success measure",b.success)+field("f-done","Definition of done",b.done)+"</section>";
   // Estimate
   var refMatchIdx=0; if(data.features.indexOf("E-commerce / online store")!==-1)refMatchIdx=2; else if((data.deliverableLabel||"").toLowerCase()==="landing page")refMatchIdx=1;
   var bandBtn=function(k){var b=RATE_BANDS[k]; return '<button type="button" data-band="'+k+'" aria-pressed="'+(state.rateBand===k)+'">'+b.label+" · ₹"+b.lo.toLocaleString("en-IN")+"–"+b.hi.toLocaleString("en-IN")+"/hr</button>"};
@@ -303,6 +319,8 @@ function renderResults(){
   h+='<section class="card"><div class="panel-head"><h2 style="font-size:18px">Visual timeline</h2><span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><label class="field-label" style="margin:0" for="startDateInput">Start date</label><input type="date" id="startDateInput" style="width:auto" value="'+state.startDate+'"></span></div><div id="timelineBody" style="margin-top:12px">'+timelineHTML()+'</div></section>';
   // Proposal / SOW
   h+='<section class="card"><div class="panel-head"><h2 style="font-size:18px">Proposal / Scope of Work — client-ready</h2><span style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn btn-small" data-copy="proposal">Copy proposal</button><button type="button" class="btn btn-small" id="proposalMdBtn">Download .md</button></span></div><p class="group-sub" style="margin-top:8px">Built only from what is confirmed above. Prices stay labelled as market-range estimates, never a quote.</p><div id="proposalBody" style="margin-top:10px">'+proposalHTML()+'</div></section>';
+  // Scope-change log
+  h+=scopeLogCardHTML();
   // Questions
   h+='<section class="card"><div class="panel-head"><h2 style="font-size:18px">Questions for the client</h2><button type="button" class="btn btn-small" data-copy="questions">Copy questions</button></div><div style="margin-top:10px">'+questionsHTML(state.questions)+"</div></section>";
   stack.innerHTML=h;
@@ -314,8 +332,9 @@ function renderResults(){
   stack.querySelectorAll("[data-band]").forEach(function(btn){btn.addEventListener("click",function(){state.rateBand=btn.getAttribute("data-band"); stack.querySelectorAll("[data-band]").forEach(function(x){x.setAttribute("aria-pressed",x.getAttribute("data-band")===state.rateBand?"true":"false")}); refreshPricing()})});
   var sdIn=$("startDateInput"); if(sdIn)sdIn.addEventListener("change",function(){state.startDate=sdIn.value||todayISO(); var tb=$("timelineBody"); if(tb)tb.innerHTML=timelineHTML(); refreshPricing()});
   var cvb=$("clientViewBtn"); if(cvb)cvb.addEventListener("click",showClientView);
+  var rb=$("readBriefBtn"); if(rb)rb.addEventListener("click",readBriefAloud);
   wireProposal();
-  wireCopy(stack); renderVersions(); refreshPricing();
+  wireCopy(stack); renderVersions(); refreshPricing(); wireDetection(stack); wireScopeLog(); renderAcceptance();
 }
 function wireCopy(root){root.querySelectorAll("[data-copy]").forEach(function(btn){btn.addEventListener("click",function(){copySection(btn.getAttribute("data-copy"))})})}
 /* Budget vs estimate */
@@ -402,15 +421,17 @@ function showClientView(){var cv=$("clientView"); if(!cv||!state.data)return; va
  h+='<h3 style="margin-top:16px">Timeline</h3><table style="margin-top:6px"><tr><th>Phase</th><th>Dates</th></tr>'+p.rows.map(function(r){return "<tr><td>"+r.name+"</td><td>"+fmtDate(r.start)+" – "+fmtDate(r.end)+"</td></tr>"}).join("")+'</table><p class="hint" style="margin-top:6px">◆ '+p.milestones.map(function(m){return m.name+" — "+fmtDate(m.date)}).join(" · ◆ ")+"</p>";
  h+='<h3 style="margin-top:16px">Investment</h3><p style="margin-top:4px">Estimated range: <strong>'+inr(std.lo)+" – "+inr(std.hi)+'</strong> <span class="hint">(market-range estimate — the final quote is confirmed in writing before work starts)</span></p>';
  h+='<h3 style="margin-top:16px">A few questions for you</h3><ol style="margin:4px 0 0;padding-left:18px">'+state.questions.map(function(q){return "<li>"+esc(q.text)+"</li>"}).join("")+"</ol>";
+ h+=acceptancePanelHTML();
  h+='<p class="hint" style="margin-top:16px">Prepared with BriefReady.</p></section>';
  cv.innerHTML=h; cv.hidden=false; var rg=document.querySelector(".results-grid"); if(rg)rg.style.display="none";
- var back=$("backToAnalysisBtn"); if(back)back.addEventListener("click",hideClientView); cv.scrollIntoView({behavior:"smooth",block:"start"})}
+ var back=$("backToAnalysisBtn"); if(back)back.addEventListener("click",hideClientView); wireAcceptance(); cv.scrollIntoView({behavior:"smooth",block:"start"})}
 function hideClientView(){var cv=$("clientView"); if(cv)cv.hidden=true; var rg=document.querySelector(".results-grid"); if(rg)rg.style.display=""}
 /* Multi-brief dashboard */
 function loadBriefs(){try{return JSON.parse(localStorage.getItem("briefready_briefs")||"[]")}catch(e){return[]}}
 function saveBriefs(l){try{localStorage.setItem("briefready_briefs",JSON.stringify(l))}catch(e){}}
 function renderDashboard(){var el=$("dashList"); if(!el)return; var q=($("dashSearch").value||"").toLowerCase(); var list=loadBriefs().filter(function(b){return !q||(b.name+" "+b.text).toLowerCase().indexOf(q)!==-1});
- el.innerHTML=list.length?list.slice().reverse().map(function(b){return '<div class="dash-item"><div><strong>'+esc(b.name)+'</strong><br><span class="hint">Readiness '+b.pct+'% · '+esc(b.status)+' · '+esc(b.date)+'</span></div><div style="display:flex;gap:8px"><button type="button" class="btn btn-small" data-open-brief="'+b.id+'">Open</button><button type="button" class="btn btn-small" data-del-brief="'+b.id+'">Delete</button></div></div>'}).join(""):'<p class="hint">No saved briefs yet. Analyse a request below, then use “Save current brief”.</p>';
+ el.innerHTML=list.length?list.slice().reverse().map(function(b){return '<div class="dash-item"><div><strong>'+esc(b.name)+'</strong><br><span class="hint">Readiness '+b.pct+'% · '+esc(b.status)+' · '+esc(b.date)+'</span>'+(b.acceptance?'<br><span class="hint">✓ Accepted by '+esc(b.acceptance.name)+' · '+esc(b.acceptance.date)+' ('+esc(b.acceptance.version)+')</span>':"")+'</div><div style="display:flex;gap:8px"><button type="button" class="btn btn-small" data-open-brief="'+b.id+'">Open</button><button type="button" class="btn btn-small" data-del-brief="'+b.id+'">Delete</button></div></div>'}).join(""):'<p class="hint">No saved briefs yet. Analyse a request below, then use “Save current brief”.</p>';
+ renderDashScope();
  el.querySelectorAll("[data-open-brief]").forEach(function(btn){btn.addEventListener("click",function(){var id=parseInt(btn.getAttribute("data-open-brief"),10); var b=loadBriefs().filter(function(x){return x.id===id})[0]; if(!b)return; $("requestInput").value=b.text; if(b.domain&&DOMAIN_LABEL.hasOwnProperty(b.domain)){state.domain=b.domain; document.querySelectorAll("#domainSeg [data-domain]").forEach(function(x){x.setAttribute("aria-pressed",x.getAttribute("data-domain")===state.domain?"true":"false")})} analyse(); toast("Brief opened")})});
  el.querySelectorAll("[data-del-brief]").forEach(function(btn){btn.addEventListener("click",function(){var id=parseInt(btn.getAttribute("data-del-brief"),10); saveBriefs(loadBriefs().filter(function(x){return x.id!==id})); renderDashboard(); toast("Saved brief deleted")})})}
 /* WhatsApp chat export parsing */
@@ -429,26 +450,192 @@ function copySection(kind){copyText(kind==="brief"?briefText():kind==="checklist
 /* Versions */
 function loadVersions(){try{return JSON.parse(localStorage.getItem("briefready_versions")||"[]")}catch(e){return[]}}
 function renderVersions(){var list=loadVersions(),el=$("verList"); if(!el)return; el.innerHTML=list.length?list.slice().reverse().map(function(v,i){return '<div class="ver"><strong>'+esc(v.status)+'</strong> · '+esc(v.date)+'<br><span class="hint">'+esc(v.note||"—")+' · Readiness '+v.pct+'%</span></div>'}).join(""):'<p class="hint">No saved versions yet.</p>'}
+/* Auto project-type + industry detection (keyword matrix) */
+var TYPE_MATRIX=[
+{key:"ecommerce",label:"E-commerce store",domain:"web",band:"senior",kw:[["online store",3],["e-commerce",3],["ecommerce",3],["sell online",3],["shopping cart",3],["add to cart",2],["payment gateway",2],["pay online",2],["checkout",2],["products",1],["orders",1]]},
+{key:"app",label:"Mobile app",domain:"app",band:"senior",kw:[["mobile app",3],["android app",3],["ios app",3],["food delivery app",3],["play store",2],["app store",2],["push notification",2],["notification",1],["app",1]]},
+{key:"dashboard",label:"Dashboard / web app",domain:"web",band:"senior",kw:[["dashboard",3],["admin panel",3],["crm",3],["portal",2],["analytics",2],["reports",1],["login",1]]},
+{key:"logo",label:"Logo / brand design",domain:"design",band:"mid",kw:[["logo design",3],["new logo",3],["brand identity",3],["brand design",2],["branding",2],["brand colours",2],["brand colors",2],["business card",2],["packaging",2],["logo",2]]},
+{key:"content",label:"Content writing",domain:"content",band:"junior",kw:[["content writing",3],["copywriting",3],["articles",2],["blog posts",2],["seo content",2],["captions",1],["product descriptions",2]]},
+{key:"website",label:"Website",domain:"web",band:"mid",kw:[["website",3],["web site",3],["landing page",3],["portfolio site",2],["web page",2],["webpage",2],["pages",1]]}
+];
+var INDUSTRY_MATRIX=[
+{label:"Food & bakery",kw:["bakery","restaurant","cafe","food","sweet shop","catering","menu","dhaba","kitchen","tiffin"," mithai"]},
+{label:"Education",kw:["school","tuition","coaching","course","students","classes","academy","institute","college"]},
+{label:"Health & fitness",kw:["clinic","doctor","hospital","pharmacy","gym","yoga","dental","physio","health"]},
+{label:"Retail & shopping",kw:["shop","store","boutique","clothing","garments","jewellery","electronics","fashion"]},
+{label:"Professional services",kw:["law firm","chartered accountant","consultancy","agency","real estate","salon","repair","travel agency"]}
+];
+function kwHit(text,k){return new RegExp("\\b"+escRe(k.trim())+"\\b","i").test(text)}
+function detectProject(text){
+ var scored=TYPE_MATRIX.map(function(t){var ev=[],s=0; t.kw.forEach(function(k){if(kwHit(text,k[0])){s+=k[1]; ev.push(k[0])}}); return{key:t.key,label:t.label,domain:t.domain,band:t.band,score:s,evidence:ev}});
+ scored.sort(function(a,b){return b.score-a.score});
+ var top=scored[0],second=scored[1];
+ var ind=null,indEv=[]; INDUSTRY_MATRIX.forEach(function(g){var ev=g.kw.filter(function(k){return kwHit(text,k)}); if(ev.length>indEv.length){ind=g.label; indEv=ev}});
+ var conf=0; if(top&&top.score>0)conf=Math.round(top.score/(top.score+(second?second.score:0)+2)*100);
+ var ambiguous=!!(top&&second&&second.score>0&&second.score>=top.score*0.6);
+ return{top:top,second:second,confidence:conf,ambiguous:ambiguous,industry:ind,industryEvidence:indEv,applied:null};
+}
+function applyDetectedType(t,how){state.domain=t.domain; state.rateBand=t.band; document.querySelectorAll("#domainSeg [data-domain]").forEach(function(x){x.setAttribute("aria-pressed",x.getAttribute("data-domain")===t.domain?"true":"false")}); if(state.detection)state.detection.applied={label:t.label,how:how,domain:t.domain,band:t.band}}
+function runDetection(text){if(text.trim().length<20){state.detection=null; return} var d=detectProject(text); state.detection=d; if(d.top&&d.top.score>0&&!d.ambiguous&&d.confidence>=45)applyDetectedType(d.top,"auto")}
+function detectionHTML(){var d=state.detection; if(!d||!d.top||d.top.score===0)return"";
+ var h='<section class="card"><h2 style="font-size:18px">Auto-detection — project type &amp; industry</h2>';
+ if(d.ambiguous&&!d.applied){h+='<p style="margin-top:8px;font-size:14.5px">Two close matches — nothing was auto-applied. Pick the right one:</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button type="button" class="btn btn-small" data-detect-pick="0">'+esc(d.top.label)+' ('+d.confidence+'% confidence)</button><button type="button" class="btn btn-small" data-detect-pick="1">'+esc(d.second.label)+'</button></div>'}
+ else{var shown=d.applied?d.applied.label:d.top.label; h+='<p style="margin-top:8px;font-size:14.5px">Type: <strong>'+esc(shown)+'</strong> · Confidence: <strong>'+d.confidence+'%</strong>'+(d.industry?' · Industry: <strong>'+esc(d.industry)+'</strong>':"")+'</p>'}
+ h+='<p class="hint" style="margin-top:6px">Evidence words in the request: '+d.top.evidence.map(function(e){return "“"+esc(e)+"”"}).join(", ")+(d.industryEvidence&&d.industryEvidence.length?("<br>Industry evidence: "+d.industryEvidence.map(function(e){return "“"+esc(e.trim())+"”"}).join(", ")):"")+'</p>';
+ if(d.applied){var overridden=d.applied.domain!==state.domain; h+='<p class="hint">'+(overridden?("You overrode the auto-detected preset — now using “"+DOMAIN_LABEL[state.domain]+"”."):("Domain preset “"+DOMAIN_LABEL[state.domain]+"” and the "+RATE_BANDS[state.rateBand].label+" rate band were "+(d.applied.how==="auto"?"auto-selected from these words":"set by your pick")+" — override anytime with the project-type buttons above or the rate band in the estimate."))+"</p>"}
+ return h+"</section>"}
+function wireDetection(root){root.querySelectorAll("[data-detect-pick]").forEach(function(btn){btn.addEventListener("click",function(){var d=state.detection; if(!d)return; var t=btn.getAttribute("data-detect-pick")==="1"?d.second:d.top; applyDetectedType(t,"pick"); analyse(true); toast("Using project type: "+t.label)})})}
+/* Guided client interview */
+var INTERVIEW=[
+{key:"deliverable",q:"What do you need built?",options:[
+ {label:"A website",rec:true,text:"I need a website for my business."},
+ {label:"An online store (sell products)",text:"I need an online store to sell products."},
+ {label:"A mobile app",text:"I need a mobile app."},
+ {label:"Logo / brand design",text:"I need a logo and brand design."},
+ {label:"Content writing",text:"I need content writing."}]},
+{key:"goal",q:"What is the main goal of this project?",options:[
+ {label:"Get more orders / enquiries online",rec:true,text:"I want more orders and enquiries online."},
+ {label:"Sell products online",text:"I want to sell products online through an online store."},
+ {label:"Show my work and build trust",text:"I want to show my work and look professional."},
+ {label:"Take bookings / appointments",text:"Customers should book appointments online."}]},
+{key:"audience",q:"Who is it mainly for?",options:[
+ {label:"Local customers near my shop",rec:true,text:"It is for local customers near my shop."},
+ {label:"Customers across India",text:"It is for customers across India."},
+ {label:"Other businesses (B2B)",text:"It is for other businesses."},
+ {label:"Students / young people",text:"It is for students and young people."}]},
+{key:"action",q:"What is the ONE main thing a visitor should do?",options:[
+ {label:"Place an order",rec:true,text:"Visitors should place online orders."},
+ {label:"Send an enquiry",text:"Visitors should send an enquiry through a contact form."},
+ {label:"Book an appointment",text:"Visitors should book appointments."},
+ {label:"Call / WhatsApp us",text:"Visitors should reach us on WhatsApp chat."}]},
+{key:"features",q:"Which must-have features do you need? (tap all that apply, then Next)",multi:true,options:[
+ {label:"Online payment (UPI / cards)",text:"online payment"},
+ {label:"Photo gallery",text:"photo gallery"},
+ {label:"Blog",text:"blog"},
+ {label:"Live chat",text:"live chat"},
+ {label:"Booking system",text:"online booking"}]},
+{key:"budget",q:"What budget have you kept aside?",options:[
+ {label:"Under ₹10,000",text:"Budget is 10000 rupees."},
+ {label:"₹10,000 – ₹25,000",rec:true,text:"Budget is 25000 rupees."},
+ {label:"₹25,000 – ₹50,000",text:"Budget is 50000 rupees."},
+ {label:"Above ₹50,000",text:"Budget is 75000 rupees."}]},
+{key:"deadline",q:"By when do you need it ready?",options:[
+ {label:"Within 2 weeks",text:"Need it within 2 weeks."},
+ {label:"Within 4 weeks",rec:true,text:"Need it within 4 weeks."},
+ {label:"Within 2 months",text:"Need it within 2 months."},
+ {label:"No fixed date yet",text:"No fixed date yet."}]},
+{key:"approver",q:"Who will approve the final work?",options:[
+ {label:"I will approve it myself",rec:true,text:"I will approve the final work."},
+ {label:"My manager",text:"My manager will approve the final work."},
+ {label:"The owner",text:"Owner will approve the final work."}]},
+{key:"refs",q:"Any examples whose look you like?",options:[
+ {label:"Clean look in my logo colours",rec:true,text:"Design should use my logo colours."},
+ {label:"I have a link — I’ll type it",own:true,text:""},
+ {label:"No example yet",text:""}]}
+];
+function ivRecommended(q,o,iv){if(o.rec)return true; if(q.key==="features"){var a=iv.answers.action||""; if(/online orders/.test(a)&&/Online payment/.test(o.label))return true; if(/book appointments/.test(a)&&/Booking/.test(o.label))return true} return false}
+function renderInterview(){var el=$("interviewBody"); if(!el)return; var iv=state.interview;
+ if(!iv){el.innerHTML='<button type="button" class="btn btn-primary" id="ivStart">Start the interview</button>'; $("ivStart").addEventListener("click",function(){state.interview={step:0,answers:{},discuss:[],multi:[],done:false}; renderInterview()}); return}
+ if(iv.done){renderInterviewDone(el); return}
+ var q=INTERVIEW[iv.step]; var pct=Math.round(iv.step/INTERVIEW.length*100);
+ var h='<div class="prog"><div class="prog-fill" style="width:'+pct+'%"></div></div><p class="hint" style="margin:6px 0 10px">Question '+(iv.step+1)+' of '+INTERVIEW.length+'</p><h3 style="font-size:16px">'+esc(q.q)+'</h3><div style="margin-top:10px;display:flex;flex-direction:column;gap:8px">';
+ q.options.forEach(function(o,i){var sel=q.multi&&iv.multi.indexOf(i)!==-1; h+='<button type="button" class="opt-btn'+(sel?" sel":"")+'" data-iv-opt="'+i+'">'+esc(o.label)+(ivRecommended(q,o,iv)?' <span class="pill">Recommended</span>':"")+(sel?' <span class="pill">Selected</span>':"")+'</button>'});
+ h+='</div>';
+ if(q.multi)h+='<button type="button" class="btn btn-primary btn-small" id="ivNext" style="margin-top:10px">Next question →</button>';
+ h+='<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button type="button" class="btn btn-small" id="ivOwn">Type your own answer</button><button type="button" class="btn btn-small" id="ivDiscuss">To discuss — don’t guess</button>'+(iv.step>0?'<button type="button" class="btn btn-small" id="ivBack">← Back</button>':"")+'</div><div id="ivOwnBox" style="margin-top:10px"></div>';
+ el.innerHTML=h;
+ el.querySelectorAll("[data-iv-opt]").forEach(function(btn){btn.addEventListener("click",function(){var i=parseInt(btn.getAttribute("data-iv-opt"),10),o=q.options[i]; if(o.own){showIvOwn(q); return} if(q.multi){var ix=iv.multi.indexOf(i); if(ix===-1)iv.multi.push(i); else iv.multi.splice(ix,1); renderInterview(); return} iv.answers[q.key]=o.text; ivAdvance()})});
+ var nx=$("ivNext"); if(nx)nx.addEventListener("click",function(){iv.answers[q.key]=iv.multi.length?("Must-have features: "+iv.multi.map(function(i){return q.options[i].text}).join(", ")+"."):""; ivAdvance()});
+ $("ivOwn").addEventListener("click",function(){showIvOwn(q)});
+ $("ivDiscuss").addEventListener("click",function(){iv.discuss.push(q.q); iv.answers[q.key]=""; ivAdvance()});
+ var bk=$("ivBack"); if(bk)bk.addEventListener("click",function(){iv.step--; iv.multi=[]; renderInterview()});
+}
+function showIvOwn(q){var box=$("ivOwnBox"); if(!box)return; box.innerHTML='<div style="display:flex;gap:8px;flex-wrap:wrap"><input type="text" id="ivOwnInput" placeholder="Type the answer in your own words…" style="flex:1;min-width:200px"><button type="button" class="btn btn-small" id="ivOwnUse">Use this answer</button></div>'; var inp=$("ivOwnInput"); inp.focus(); $("ivOwnUse").addEventListener("click",function(){var v=inp.value.trim(); if(!v){toast("Type an answer first"); return} state.interview.answers[q.key]=v; ivAdvance()})}
+function ivAdvance(){var iv=state.interview; iv.multi=[]; iv.step++; if(iv.step>=INTERVIEW.length){finishInterview(); return} renderInterview()}
+function finishInterview(){var iv=state.interview; var lines=[]; ["deliverable","goal","audience","action","features","budget","deadline","approver","refs"].forEach(function(k){if(iv.answers[k])lines.push(iv.answers[k])});
+ $("requestInput").value=lines.join(" "); iv.done=true; analyse();
+ var notes=[]; if(state.data&&!state.guardrail)state.data.items.forEach(function(it){if(it.status==="conflict")notes.push("<strong>"+esc(it.title)+":</strong> "+esc(it.detail))});
+ var bAmt=parseMoney(iv.answers.budget||""); if(bAmt&&bAmt<20000&&/online payment/.test(iv.answers.features||""))notes.push("Budget under ₹20,000 with online payment in the must-haves — payment-gateway work usually needs more room. Discuss scope vs budget before quoting.");
+ if(/within 2 weeks/i.test(iv.answers.deadline||"")&&/mobile app|online store/i.test(iv.answers.deliverable||""))notes.push("A 2-week deadline for this project type is tight — discuss a phased launch, must-haves first.");
+ iv.notes=notes; renderInterview();
+ var rb=$("results"); if(rb)rb.scrollIntoView({behavior:"smooth",block:"start"})}
+function renderInterviewDone(el){var iv=state.interview; var r=(state.data&&!state.guardrail)?readiness(state.data):null;
+ var h='<div class="prog"><div class="prog-fill" style="width:100%"></div></div><h3 style="font-size:16px;margin-top:10px">Interview complete — the brief is built below</h3>'+(r?'<p style="margin-top:6px;font-size:14.5px">Readiness: <strong>'+r.pct+'%</strong> from the interview answers.</p>':"");
+ if(iv.notes&&iv.notes.length)h+='<div style="margin-top:10px"><p style="font-weight:600;font-size:14px">⚠ Contradictions &amp; points to check — surfaced, never silently resolved:</p>'+iv.notes.map(function(n){return '<div class="risk">'+n+"</div>"}).join("")+"</div>";
+ if(iv.discuss&&iv.discuss.length)h+='<p class="hint" style="margin-top:8px">Marked “to discuss” (left open, not guessed): '+iv.discuss.map(function(d){return esc(d)}).join(" · ")+"</p>";
+ h+='<button type="button" class="btn btn-small" id="ivRestart" style="margin-top:10px">Start the interview again</button>';
+ el.innerHTML=h; $("ivRestart").addEventListener("click",function(){state.interview={step:0,answers:{},discuss:[],multi:[],done:false}; renderInterview()})}
+/* Voice input (Web Speech API) */
+var recog=null;
+function initVoice(){var btn=$("voiceBtn"); if(!btn)return; var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){var note=$("voiceNote"); if(note)note.hidden=false; btn.disabled=true; btn.style.opacity=".55"; return}
+ document.querySelectorAll("[data-vlang]").forEach(function(b){b.addEventListener("click",function(){state.voiceLang=b.getAttribute("data-vlang"); document.querySelectorAll("[data-vlang]").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")}); if(state.voiceOn)stopVoice()})});
+ btn.addEventListener("click",function(){if(state.voiceOn)stopVoice(); else startVoice()})}
+function startVoice(){var SR=window.SpeechRecognition||window.webkitSpeechRecognition; if(!SR)return; recog=new SR(); recog.lang=state.voiceLang; recog.continuous=true; recog.interimResults=true; state.voiceOn=true; $("voiceBtn").textContent="⏹ Stop voice input"; $("voiceStatus").textContent="Listening… speak now ("+(state.voiceLang==="hi-IN"?"Hindi":"English")+"). Words are added to the box above.";
+ recog.onresult=function(e){var fin="",inter=""; for(var i=e.resultIndex;i<e.results.length;i++){var r=e.results[i]; if(r.isFinal)fin+=r[0].transcript; else inter+=r[0].transcript} if(fin){var ta=$("requestInput"); var cur=ta.value.replace(/\s+$/,""); ta.value=(cur?cur+" ":"")+fin.trim()} var vi=$("voiceInterim"); if(vi)vi.textContent=inter?("… "+inter):""};
+ recog.onerror=function(e){if(e.error==="not-allowed"){$("voiceStatus").textContent="Microphone permission was blocked — allow mic access in the browser, then try again."; state.voiceOn=false; $("voiceBtn").textContent="🎤 Voice input"} else if(e.error!=="aborted"&&e.error!=="no-speech"){$("voiceStatus").textContent="Voice input stopped ("+e.error+")."}};
+ recog.onend=function(){if(state.voiceOn){try{recog.start()}catch(err){}}};
+ try{recog.start()}catch(err){}}
+function stopVoice(){state.voiceOn=false; if(recog){try{recog.stop()}catch(e){}} $("voiceBtn").textContent="🎤 Voice input"; $("voiceStatus").textContent="Voice input stopped — the spoken words are in the box above."; var vi=$("voiceInterim"); if(vi)vi.textContent=""}
+/* Proposal acceptance (in-browser record) */
+function loadPersisted(){try{state.acceptance=JSON.parse(localStorage.getItem("briefready_acceptance")||"null")}catch(e){state.acceptance=null} state.scopeLog=loadScopeLog()}
+function saveAcceptance(){try{localStorage.setItem("briefready_acceptance",JSON.stringify(state.acceptance))}catch(e){}}
+function briefFingerprint(){var s=state.brief?JSON.stringify(state.brief):String(state.text||""); var h=0; for(var i=0;i<s.length;i++){h=((h<<5)-h+s.charCodeAt(i))|0} return ("0000000"+(h>>>0).toString(16)).slice(-8)}
+function acceptancePanelHTML(){var a=state.acceptance;
+ if(a)return '<div class="budget-box ok" style="margin-top:16px"><strong>✓ Proposal accepted</strong><br>Accepted by: <strong>'+esc(a.name)+'</strong> · Date: '+esc(a.date)+'<br><span class="hint">Brief version: '+esc(a.version)+' · Document fingerprint: #'+esc(a.fingerprint)+' (simple checksum of the brief text).<br>Honest note: this is a simple in-browser acceptance record, not a legally qualified e-signature.</span></div>';
+ return '<div style="margin-top:16px;border-top:1px solid var(--line);padding-top:14px"><h3 style="font-size:15px">Accept this proposal</h3><p class="hint" style="margin-top:4px">Type your name and the date to record your acceptance. Honest note: this is a simple in-browser acceptance record, not a legally qualified e-signature.</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center"><input type="text" id="accName" placeholder="Your full name" style="flex:1;min-width:160px;width:auto"><input type="date" id="accDate" style="width:auto" value="'+todayISO()+'"><button type="button" class="btn btn-primary btn-small" id="accBtn">Accept proposal</button></div></div>'}
+function wireAcceptance(){var b=$("accBtn"); if(!b)return; b.addEventListener("click",function(){var nameEl=$("accName"); var name=nameEl?nameEl.value.trim():""; if(!name){toast("Type your name to accept"); return} var dateEl=$("accDate"); var date=(dateEl&&dateEl.value)||todayISO(); var vers=loadVersions(); state.acceptance={name:name,date:date,version:"v"+(vers.length+1),fingerprint:briefFingerprint()}; saveAcceptance(); var sel=$("verStatus"); if(sel)sel.value="Approved by client"; vers.push({date:new Date().toLocaleString("en-IN"),status:"Approved by client",note:"Accepted by "+name+" on "+date+" (in-browser acceptance record, fingerprint #"+state.acceptance.fingerprint+")",pct:state.data?readiness(state.data).pct:0,brief:briefText()}); try{localStorage.setItem("briefready_versions",JSON.stringify(vers))}catch(e){} renderVersions(); renderAcceptance(); showClientView(); toast("Proposal accepted — status is now Approved by client")})}
+function renderAcceptance(){var el=$("acceptBox"); if(!el)return; var a=state.acceptance;
+ if(a)el.innerHTML='<div class="budget-box ok"><strong>✓ Accepted by '+esc(a.name)+'</strong><br><span class="hint">'+esc(a.date)+' · '+esc(a.version)+' · fingerprint #'+esc(a.fingerprint)+'<br>Simple in-browser acceptance record — not a legally qualified e-signature. Changes after this are tracked in the scope-change log.</span></div>';
+ else el.innerHTML='<p class="hint">No acceptance recorded yet. The client can accept the proposal from the Client view.</p>'}
+/* Scope-change log */
+function loadScopeLog(){try{return JSON.parse(localStorage.getItem("briefready_scopelog")||"[]")}catch(e){return[]}}
+function saveScopeLog(){try{localStorage.setItem("briefready_scopelog",JSON.stringify(state.scopeLog))}catch(e){}}
+function logScopeChange(what,hrsLo,hrsHi){var entry={date:new Date().toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"}),change:what,hrs:(hrsLo!=null?hrsLo+"–"+hrsHi+" h":null),price:null,brief:state.data?((state.data.deliverableLabel||"Project")+(state.data.business?" — "+state.data.business:"")):"Project"}; if(hrsLo!=null){var c=bandCost(hrsLo,hrsHi); entry.price=inr(c.lo)+" – "+inr(c.hi)} state.scopeLog.push(entry); saveScopeLog(); renderDashScope()}
+function scopeEntriesHTML(){if(!state.scopeLog.length)return '<p class="hint">No scope changes logged yet. Once a brief is Approved, additions and changes get recorded here with date and impact — the change-request checker above logs new additions automatically.</p>';
+ return state.scopeLog.slice().reverse().map(function(e){return '<div class="ver"><strong>'+esc(e.date)+'</strong> · '+esc(e.change)+'<br><span class="hint">'+(e.hrs?("Impact: +"+esc(e.hrs)+" · est. "+esc(e.price||"")+" at the current rate band (estimate, not a quote)"):"Impact: not estimated")+' · Brief: '+esc(e.brief)+'</span></div>'}).join("")}
+function scopeLogCardHTML(){return '<section class="card"><h2 style="font-size:18px">Scope-change log</h2><p class="group-sub">Every addition or change after a brief is marked Approved is recorded with its date and impact on hours and price — so scope creep is visible, priced, and never silent.</p><div id="scopeLogList">'+scopeEntriesHTML()+'</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center"><input type="text" id="scopeWhat" placeholder="What changed? e.g. Added live chat" style="flex:1;min-width:180px;width:auto"><input type="number" id="scopeHrs" placeholder="Extra hours" min="0" style="width:130px"><button type="button" class="btn btn-small" id="scopeAddBtn">Log change</button></div></section>'}
+function wireScopeLog(){var b=$("scopeAddBtn"); if(!b)return; b.addEventListener("click",function(){var w=$("scopeWhat").value.trim(); if(!w){toast("Describe the change first"); return} var hrs=parseFloat($("scopeHrs").value); if(isNaN(hrs)||hrs<=0)logScopeChange(w,null,null); else logScopeChange(w,hrs,Math.ceil(hrs*1.5)); toast("Scope change logged"); analyse(true)})}
+function renderDashScope(){var el=$("dashScope"); if(!el)return; if(!state.scopeLog.length){el.innerHTML=""; return}
+ el.innerHTML='<h3 style="font-size:15px">Scope changes after approval</h3><div style="margin-top:8px">'+state.scopeLog.slice(-4).reverse().map(function(e){return '<div class="ver"><strong>'+esc(e.date)+'</strong> · '+esc(e.change)+'<br><span class="hint">'+(e.hrs?("+"+esc(e.hrs)+" · "+esc(e.price||"")+" (estimate)"):"Impact not estimated")+' · '+esc(e.brief)+'</span></div>'}).join("")+"</div>"}
+/* Read-aloud (Hindi voice) */
+var briefSpeaking=false;
+function readBriefAloud(){if(!("speechSynthesis" in window)){toast("Read-aloud is not supported in this browser"); return}
+ if(briefSpeaking){window.speechSynthesis.cancel(); briefSpeaking=false; var b0=$("readBriefBtn"); if(b0)b0.textContent="🔊 Listen in Hindi"; return}
+ var g=function(id){var e=$(id); return e?e.value.trim():""}; var parts=[]; [["Goal","f-goal"],["Deliverables","f-deliverables"],["Features","f-features"],["In scope","f-inScope"],["Out of scope","f-outScope"],["Deadline","f-deadline"],["Approver","f-approver"],["Definition of done","f-done"]].forEach(function(f){var v=g(f[1]); if(v&&v!==TBC)parts.push(f[0]+": "+v.replace(/\n/g,", "))});
+ if(!parts.length){toast("Nothing confirmed to read yet"); return}
+ var u=new SpeechSynthesisUtterance("Project brief. "+parts.join(". ")); u.lang="hi-IN"; u.rate=0.98; briefSpeaking=true; var btn=$("readBriefBtn"); if(btn)btn.textContent="⏹ Stop reading";
+ u.onend=function(){briefSpeaking=false; var b=$("readBriefBtn"); if(b)b.textContent="🔊 Listen in Hindi"}; u.onerror=u.onend;
+ window.speechSynthesis.cancel(); window.speechSynthesis.speak(u); toast("Reading the brief aloud — Hindi voice (hi-IN)")}
+/* Client-reply quick actions */
+function guessReplyCat(line){var cat="features"; if(/date|day|week|month|tak|deadline/i.test(line))cat="deadline"; else if(/₹|rs|budget|rupees/i.test(line))cat="budget"; else if(/page|screen/i.test(line))cat="pages"; else if(/photo|content|text|logo/i.test(line))cat="content"; else if(/approve|manager|boss/i.test(line))cat="done"; return cat}
+function renderPendingReplies(){var box=$("replyPending"); if(!box)return;
+ if(!state.pendingReplies.length){box.innerHTML=""; return}
+ var h='<p style="font-weight:600;font-size:13.5px">Imported answers — not confirmed yet</p>'; state.pendingReplies.forEach(function(r,i){h+='<div class="dash-item"><div style="font-size:14px">'+esc(r.title)+'<br><span class="hint">Accepting confirms: '+esc(r.cat)+'</span></div><button type="button" class="btn btn-small" data-accept-reply="'+i+'">Accept → Confirmed</button></div>'});
+ h+='<button type="button" class="btn btn-small" id="acceptAllReplies">Accept all answers</button>'; box.innerHTML=h;
+ box.querySelectorAll("[data-accept-reply]").forEach(function(btn){btn.addEventListener("click",function(){var i=parseInt(btn.getAttribute("data-accept-reply"),10); var r=state.pendingReplies[i]; if(!r)return; state.pendingReplies.splice(i,1); state.replyItems.push(r); renderPendingReplies(); toast("Answer accepted — now Confirmed"); if(state.text)analyse(true)})});
+ var all=$("acceptAllReplies"); if(all)all.addEventListener("click",function(){var n=state.pendingReplies.length; state.replyItems=state.replyItems.concat(state.pendingReplies); state.pendingReplies=[]; renderPendingReplies(); toast(n+" answers accepted — all Confirmed now"); if(state.text)analyse(true)})}
 /* Main */
-var SAMPLES=["Build a modern website quickly.","I need a modern website for my bakery, 5 pages, ready ASAP. I have a logo.","Need a website for my bakery. Modern look, online orders, ready soon. Budget is flexible.","Website chahiye jaldi se, accha design hona chahiye, online orders must hai, blog nice to have hai, no online payment, sirf 2 revisions, mera manager approve karega"];
-function analyse(keepScope){var text=$("requestInput").value; state.text=text; state.activeItem=null; hideClientView(); if(text!==state.analysedText){state.outOfScope=[]; state.replyItems=[]} state.analysedText=text; $("placeholder").hidden=true; $("results").hidden=false; var tr=text.trim(); if(tr.length<20||!looksLikeRequest(tr)){state.guardrail=true; state.questions=STARTER.slice(); renderOriginal(); renderResults(); return} state.guardrail=false; var data=verify(text,extract(text)); data.suggestedItems=suggestions(data); state.data=data; state.brief=buildBrief(data); state.checklist=buildChecklist(data); state.questions=buildQuestions(data); renderOriginal(); renderResults()}
+var SAMPLES=["Build a modern website quickly.","I need a modern website for my bakery, 5 pages, ready ASAP. I have a logo.","Need a website for my bakery. Modern look, online orders, ready soon. Budget is flexible.","Website chahiye jaldi se, accha design hona chahiye, online orders must hai, blog nice to have hai, no online payment, sirf 2 revisions, mera manager approve karega","I need an online store for my clothing shop. Customers can browse products, add to cart and pay online with UPI and cards. Budget is 80000 rupees, need it within 6 weeks. I will provide product photos and price list.","Need a food delivery mobile app for my restaurant. Customers order from the menu, pay online, and get a push notification for order updates. Ready in 2 months, budget is 150000 rupees. My manager will approve.","I need a logo and brand design for my new cafe. Logo, brand colours and a menu card design chahiye. 3 revisions included, budget 15000 rupees, ready within 3 weeks."];
+function analyse(keepScope){var text=$("requestInput").value; state.text=text; state.activeItem=null; hideClientView(); if(text!==state.analysedText){state.outOfScope=[]; state.replyItems=[]; state.pendingReplies=[]; runDetection(text); renderPendingReplies()} state.analysedText=text; $("placeholder").hidden=true; $("results").hidden=false; var tr=text.trim(); if(tr.length<20||!looksLikeRequest(tr)){state.guardrail=true; state.questions=STARTER.slice(); renderOriginal(); renderResults(); return} state.guardrail=false; var data=verify(text,extract(text)); data.suggestedItems=suggestions(data); state.data=data; state.brief=buildBrief(data); state.checklist=buildChecklist(data); state.questions=buildQuestions(data); renderOriginal(); renderResults()}
 document.querySelectorAll("#domainSeg [data-domain]").forEach(function(b){b.addEventListener("click",function(){state.domain=b.getAttribute("data-domain"); document.querySelectorAll("#domainSeg [data-domain]").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")}); if(state.text)analyse(true)})});
 $("analyseBtn").addEventListener("click",function(){analyse()});
 $("requestInput").addEventListener("keydown",function(e){if((e.ctrlKey||e.metaKey)&&e.key==="Enter")analyse()});
-$("clearBtn").addEventListener("click",function(){$("requestInput").value=""; $("results").hidden=true; $("placeholder").hidden=false; state.replyItems=[]; state.outOfScope=[]; state.analysedText=null; state.data=null; state.brief=null; state.guardrail=false});
+$("clearBtn").addEventListener("click",function(){$("requestInput").value=""; $("results").hidden=true; $("placeholder").hidden=false; state.replyItems=[]; state.pendingReplies=[]; renderPendingReplies(); state.outOfScope=[]; state.analysedText=null; state.data=null; state.brief=null; state.guardrail=false});
 document.querySelectorAll(".sample-btn").forEach(function(btn){btn.addEventListener("click",function(){$("requestInput").value=SAMPLES[parseInt(btn.getAttribute("data-sample"),10)]; analyse()})});
-$("importReplyBtn").addEventListener("click",function(){var txt=$("replyInput").value.trim(); if(!txt){toast("Paste client answers first");return} var lines=txt.split(/\n+/).filter(function(l){return l.trim().length>2}); var cats=["deadline","budget","pages","content","design","done","responsibilities","features"]; var added=0; lines.forEach(function(line,i){var title=line.trim().slice(0,80); if(state.replyItems.some(function(r){return r.title===title}))return; var cat=cats[i%cats.length]; if(/date|day|week|month|tak|deadline/i.test(line))cat="deadline"; if(/₹|rs|budget|rupees/i.test(line))cat="budget"; if(/page|screen/i.test(line))cat="pages"; if(/photo|content|text|logo/i.test(line))cat="content"; if(/approve|manager|boss/i.test(line))cat="done"; state.replyItems.push({cat:cat,title:title,detail:"Answer imported from client reply: “"+line.trim().slice(0,120)+"”"}); added++}); toast(added?added+" answers imported as Confirmed":"Those answers are already imported"); if(added&&state.text)analyse(true)});
-$("checkChangeBtn").addEventListener("click",function(){var txt=$("changeInput").value.trim(); var box=$("changeResults"); if(!txt){box.innerHTML='<p class="hint">Paste a follow-up message first.</p>';return} if(!state.data||state.guardrail){box.innerHTML='<p class="hint">Analyse a request first, then check changes against it.</p>';return} var known=(state.data.features.join(" ").toLowerCase()+" "+state.checklist.join(" ").toLowerCase()); var found=[]; allFeatures().concat(BASE_FEATURES).forEach(function(f){if(f.re.test(txt)&&found.indexOf(f.label)===-1)found.push(f.label)}); var html=""; if(!found.length)html='<div class="item static"><div class="item-title">Unclear</div><div class="item-detail">No known feature named — ask the client to specify what exactly is being added.</div></div>'; found.forEach(function(label){var inScope=known.indexOf(label.toLowerCase())!==-1; var f=allFeatures().filter(function(x){return x.label===label})[0]||{hrs:[4,8]}; html+='<div class="item static"><div class="item-title">'+esc(label)+' — '+(inScope?"In scope":"New addition")+'</div><div class="item-detail">'+(inScope?"Already in the current brief — no extra work.":"Impact: +"+f.hrs[0]+"–"+f.hrs[1]+" hours, may extend timeline. Confirm price & date before accepting.")+"</div></div>"}); box.innerHTML=html});
+$("importReplyBtn").addEventListener("click",function(){var txt=$("replyInput").value.trim(); if(!txt){toast("Paste client answers first");return} var lines=txt.split(/\n+/).filter(function(l){return l.trim().length>2}); var added=0; lines.forEach(function(line){var title=line.trim().slice(0,80); if(state.replyItems.some(function(r){return r.title===title})||state.pendingReplies.some(function(r){return r.title===title}))return; state.pendingReplies.push({cat:guessReplyCat(line),title:title,detail:"Answer imported from client reply: “"+line.trim().slice(0,120)+"”"}); added++}); renderPendingReplies(); toast(added?added+" answers imported — accept them below to confirm":"Those answers are already imported")});
+$("checkChangeBtn").addEventListener("click",function(){var txt=$("changeInput").value.trim(); var box=$("changeResults"); if(!txt){box.innerHTML='<p class="hint">Paste a follow-up message first.</p>';return} if(!state.data||state.guardrail){box.innerHTML='<p class="hint">Analyse a request first, then check changes against it.</p>';return} var known=(state.data.features.join(" ").toLowerCase()+" "+state.checklist.join(" ").toLowerCase()); var found=[]; allFeatures().concat(BASE_FEATURES).forEach(function(f){if(f.re.test(txt)&&found.indexOf(f.label)===-1)found.push(f.label)}); var html=""; if(!found.length)html='<div class="item static"><div class="item-title">Unclear</div><div class="item-detail">No known feature named — ask the client to specify what exactly is being added.</div></div>'; var approvedNow=$("verStatus")&&$("verStatus").value==="Approved by client"; var loggedChange=false; found.forEach(function(label){var inScope=known.indexOf(label.toLowerCase())!==-1; var f=allFeatures().filter(function(x){return x.label===label})[0]||{hrs:[4,8]}; if(!inScope&&approvedNow){logScopeChange(label+" added after approval (found by the change-request checker)",f.hrs[0],f.hrs[1]); loggedChange=true} html+='<div class="item static"><div class="item-title">'+esc(label)+' — '+(inScope?"In scope":"New addition")+'</div><div class="item-detail">'+(inScope?"Already in the current brief — no extra work.":"Impact: +"+f.hrs[0]+"–"+f.hrs[1]+" hours, may extend timeline. Confirm price & date before accepting."+(approvedNow?" Recorded in the scope-change log (brief is Approved).":""))+"</div></div>"}); box.innerHTML=html; if(loggedChange){toast("New addition logged in the scope-change log"); analyse(true)}});
 $("saveVerBtn").addEventListener("click",function(){if(!state.data||state.guardrail){toast("Analyse first");return} var vers=loadVersions(); var r=readiness(state.data); vers.push({date:new Date().toLocaleString("en-IN"),status:$("verStatus").value,note:$("verNote").value,pct:r.pct,brief:briefText()}); try{localStorage.setItem("briefready_versions",JSON.stringify(vers))}catch(e){} renderVersions(); toast("Version saved — "+$("verStatus").value)});
 $("mdBtn").addEventListener("click",function(){if(!state.brief){toast("Analyse a request first");return} var md="# Project Brief — Draft\n\n"+briefText()+"\n\n## Checklist\n"+checklistText()+"\n\n## Questions\n"+questionsText(); var blob=new Blob([md],{type:"text/markdown"}); var a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="briefready-brief.md"; a.click(); setTimeout(function(){URL.revokeObjectURL(a.href)},2000); toast("Markdown downloaded")});
 $("shareDataBtn").addEventListener("click",function(){if(!state.brief){toast("Analyse a request first");return} var payload={brief:state.brief,text:state.text,domain:state.domain}; var blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}); var a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="briefready-share.json"; a.click(); setTimeout(function(){URL.revokeObjectURL(a.href)},2000); toast("Share file downloaded")});
 $("loadSharedBtn").addEventListener("click",function(){var raw=$("importDataInput").value.trim(); if(!raw){toast("Paste shared data first");return} try{var p; if(raw.indexOf("{")===0)p=JSON.parse(raw); else p=JSON.parse(decodeURIComponent(escape(atob(raw)))); if(p.text){$("requestInput").value=p.text; if(p.domain&&DOMAIN_LABEL.hasOwnProperty(p.domain)){state.domain=p.domain; document.querySelectorAll("#domainSeg [data-domain]").forEach(function(x){x.setAttribute("aria-pressed",x.getAttribute("data-domain")===state.domain?"true":"false")})} $("sharedBanner").hidden=false; analyse(); toast("Shared brief loaded")}}catch(e){toast("Could not read that shared data")}});
-$("saveBriefBtn").addEventListener("click",function(){if(!state.data||state.guardrail){toast("Analyse a request first, then save it");return} var list=loadBriefs(); var r=readiness(state.data); list.push({id:Date.now(),name:(state.data.deliverableLabel||"Project brief")+(state.data.business?" — "+state.data.business:""),text:state.text,domain:state.domain,pct:r.pct,status:$("verStatus").value,date:new Date().toLocaleString("en-IN")}); saveBriefs(list); renderDashboard(); toast("Brief saved to dashboard")});
+$("saveBriefBtn").addEventListener("click",function(){if(!state.data||state.guardrail){toast("Analyse a request first, then save it");return} var list=loadBriefs(); var r=readiness(state.data); list.push({id:Date.now(),name:(state.data.deliverableLabel||"Project brief")+(state.data.business?" — "+state.data.business:""),text:state.text,domain:state.domain,pct:r.pct,status:$("verStatus").value,date:new Date().toLocaleString("en-IN"),acceptance:state.acceptance}); saveBriefs(list); renderDashboard(); toast("Brief saved to dashboard")});
 $("dashSearch").addEventListener("input",renderDashboard);
 $("waParseBtn").addEventListener("click",function(){var txt=$("waInput").value,box=$("waResult"); if(!txt.trim()){box.innerHTML='<p class="hint">Paste a chat export first.</p>';return} var res=parseWhatsApp(txt); var names=Object.keys(res.senders); if(!res.msgs.length||!names.length){box.innerHTML='<p class="hint">No chat lines recognised. Use WhatsApp’s Export chat (Without media) and paste the whole .txt contents here.</p>';return} names.sort(function(a,b){return res.senders[b]-res.senders[a]}); var def=names.filter(function(n){return n.toLowerCase()!=="you"})[0]||names[0];
  box.innerHTML='<label class="field-label">Who is the client in this chat?</label><select id="waSender">'+names.map(function(n){return '<option value="'+escAttr(n)+'"'+(n===def?" selected":"")+">"+esc(n)+" ("+res.senders[n]+" messages)</option>"}).join("")+'</select><button type="button" class="btn btn-small" id="waUseBtn" style="margin-top:8px">Use this sender’s messages</button>'+(res.media?'<p class="hint" style="margin-top:8px">⚠ '+res.media+' media item(s) appear in this export (“&lt;Media omitted&gt;”). Voice messages cannot be read from a text export — their words never reach the analysis, so ask the client to type anything important from them.</p>':"");
  $("waUseBtn").addEventListener("click",function(){var sender=$("waSender").value,parts=[]; res.msgs.forEach(function(m){if(m.sender!==sender)return; var t=m.text.split("\n").filter(function(l){return !/<Media omitted>/i.test(l)}).join("\n").trim(); if(t)parts.push(t)}); if(!parts.length){toast("No readable messages from that sender");return} $("requestInput").value=parts.join("\n"); toast("Client messages loaded — analysing"); analyse()})});
-(function(){renderVersions(); renderDashboard()})();
+(function(){loadPersisted(); renderVersions(); renderDashboard(); renderDashScope(); renderAcceptance(); renderInterview(); initVoice()})();
 </script>
 </body>
 </html>
