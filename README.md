@@ -215,6 +215,54 @@ Indian SMB clients)
     me? anything unclear?) with the brief's details filled in, ready to
     send halfway through.
 
+## Advanced features, round 5 (added 5 Dec 2026 — fifth research round:
+estimate accuracy, Indian freelance contracts, mobile-first India,
+client onboarding)
+
+49. Estimate accuracy tracker — per brief, record estimated vs actual hours
+    when the project finishes; compute the user's personal correction factor
+    (actual ÷ estimate, per project type and per client); show it on new
+    estimates ("your past 5 website projects took 1.2× the estimate —
+    adjusted range shown"). PERT three-point estimate per phase (optimistic
+    / most likely / pessimistic → expected + spread). Honest: the factor
+    comes only from the user's own logged jobs; with no history, no factor
+    is shown.
+50. Simple Indian contract generator — from the accepted proposal, generate
+    a plain-language freelance agreement draft: parties, countable scope +
+    exclusions, milestones with amounts/dates, late-payment interest,
+    revision limit, IP transfers on full payment (Copyright Act 1957),
+    confidentiality, termination + kill fee, governing law + named city,
+    TDS (194J/194C) + GST note. Copy + Markdown download. Honest label in
+    the UI: a draft template, not legal advice; get a lawyer to review for
+    big projects; e-signature valid under IT Act 2000.
+51. Onboarding pack generator — the 5 ready emails (kickoff welcome, what
+    happens next, information request, first check-in 3–7 days,
+    quiet-client nudge) + the onboarding checklist (paperwork → deposit →
+    assets → working rules → kickoff), all filled with the brief's real
+    dates, names and deliverables; copyable in WhatsApp and email formats.
+52. India-ready website checklist — for web projects, a checklist the
+    freelancer can add to the brief: mobile-first (test on 3-year-old
+    Android, 2 GB RAM), LCP < 2.5s, WhatsApp + tap-to-call buttons, UPI
+    checkout, Hindi/regional pages, OTP autofill, trust signals (phone,
+    address, reviews), light pages for slow data. Each item tickable, with
+    the "why" in one line.
+53. Quiet-client nudge + follow-up reminders — from the dashboard, a brief
+    with unanswered questions shows a "nudge" button that drafts the
+    follow-up message (with the unanswered questions listed + easy reply
+    options); also a "decision date" field per brief with a plain reminder
+    line.
+54. Time log per brief — a simple start/stop timer + manual hour entries per
+    phase (Discovery/Design/Build/Review/Launch), split billable vs
+    non-billable (briefing, revisions, admin, chasing payment); actual
+    hourly rate shown (fee ÷ all hours); feeds the accuracy tracker.
+55. Reference-job comparison — when estimating, show the 3 most similar past
+    briefs (same project type) with their estimated vs actual hours, so the
+    new estimate is anchored on real history ("like the bakery site:
+    estimated 20h, took 24h").
+56. Kickoff call agenda — a 45-minute agenda built from the brief (goals,
+    roles, dates, content plan, feedback rules, decision-maker), with the
+    exact first questions; copyable.
+
 ## Technology / implementation details
 
 - Single self-contained `index.html` — vanilla HTML, CSS and JavaScript.
@@ -263,6 +311,12 @@ Indian SMB clients)
    scope → timeline → investment price order, ready scope-creep replies,
    WhatsApp-first sharing, UPI payment terms, the revision-round tracker
    and the mid-project check-in, all built into Round 2.
+8. **Fifth advanced round (items 49–56)** after research on estimate
+   accuracy, Indian freelance contracts, mobile-first India and client
+   onboarding — the estimate accuracy tracker with PERT, the Indian
+   contract draft, the onboarding pack, the India-ready website checklist,
+   quiet-client nudges, the time log, reference-job comparison and the
+   kickoff agenda, all built into Round 2.
 
 ## Three major improvements planned for Round 3
 
@@ -324,6 +378,20 @@ Indian SMB clients)
   revision tracker 0 → 2 of 2 rounds with the priced extra-round message
   at the limit; mid-project check-in generated. Zero console errors; clean
   at desktop and phone width. No defect found, no source change needed.
+- Fifth upgrade verified 5 Dec in the live render: PERT table with correct
+  math (Pages ×5: O 20h, M 27.5h, P 35h, Expected 27.5h, spread 2.5h) and
+  the explicit "no correction factor" state with no history; contract draft
+  with all 9 elements under a "Draft template — not legal advice" label,
+  Copy + Markdown download; onboarding pack with all 5 emails + 5-stage
+  checklist, each with email and WhatsApp copy buttons; India-ready
+  checklist with all 8 tickable items + one-line reasons; dashboard "Nudge
+  client" button + decision-date field (nudge expands with its own copy
+  button); time log timer start/stop, a manual 2h non-billable entry
+  splitting totals correctly, fee ₹10,000 → actual rate ₹5,000/hr; 45-min
+  kickoff agenda generated with Copy button. Saved brief, time-log entry
+  and fee persisted across reloads. Zero console errors; clean at 1440px
+  and 390px, PERT table fits without sideways scrolling. No defect found,
+  no source change needed.
 - Live GitHub Pages link verified after deploy (see repo).
 - Honest limits: mandi-style live data is not involved; this tool analyses
   text the user pastes. No login, no saved data.
