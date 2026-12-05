@@ -2018,6 +2018,36 @@ business registration India, insurance, networking, client feedback)
     profile optimizer, the work-life balance system, income tax India,
     the client communication templates and annual planning, all built
     into Round 2.
+26. **Final merge round (v24 FINAL, 5 Dec 2026 evening — no new numbered
+    tools; still 192 tools, now 24 build rounds).** The user asked to take
+    the best of BOTH BriefReady builds and make one final for submission,
+    and to keep it easy to use. The second build is the early Round 2
+    Next.js + TypeScript app (repo briefready-we-code-coders, package
+    0.1.0, 38 files, deployed to Vercel at
+    briefready-we-code-coders.vercel.app) — a single-tool analyser, 21
+    rounds behind v23, but with a cleaner first screen and honest
+    engineering: 71 tests (33 engine + 9 demo + 22 page + 7 smoke),
+    evaluation 18/18 pass, quote validity 100% (107/107), Confirmed
+    recall 99.6%, Missing coverage 100%, engine median 0.48 ms, plus
+    DEMO.md, SUBMISSION.md and an MIT license. The merge keeps every
+    one of the 192 v23 tools working and takes from the second build:
+    (a) the analyser-first first screen — paste box, Analyse, samples
+    and the 3-minute demo button at the top, like the single-tool
+    version; (b) the 192 tools reorganised into six collapsible themed
+    groups (Pricing & Money; Clients & Communication; Proposals &
+    Contracts; Marketing & Growth; Systems & Planning; India-specific)
+    with a per-group count and a hub search box that filters tools by
+    keyword, so the page stays easy to use instead of overwhelming;
+    (c) an honest Limitations note by the footer (websites-first
+    checklists; basic contradiction detection; no automatic client-reply
+    sync yet; figures are researched estimates with sources; not
+    legal/financial/tax advice); (d) the footer lines "Nothing is
+    uploaded — everything runs in your browser" and "BriefReady —
+    Round 2 · We Code Coders · Solo entry — Abhi Yadav"; (e) the
+    DEMO.md script, the filled SUBMISSION.md and the MIT LICENSE as
+    submission documents. The readiness checklist grew to 12 items,
+    including checks that the collapsible hub, the search filter and
+    the analyser-first layout exist.
 
 ## Advanced features, round 22 (added 5 Dec 2026 — twenty-second
 research round: rate increases, onboarding email sequences, portfolio
@@ -2337,6 +2367,48 @@ India, client communication templates, annual planning)
     the client communication templates and annual planning, all built
     into Round 2.
 
+## Final merge round (v24 FINAL — added 5 Dec 2026 evening; no new
+numbered tools, still 192 tools, 24 build rounds)
+
+User instruction: take the best of both BriefReady builds, make one final
+for submission, keep it easy to use. The second build is the early Round 2
+Next.js + TypeScript app (repo `briefready-we-code-coders`, package 0.1.0,
+38 files, Vercel https://briefready-we-code-coders.vercel.app) — a
+single-tool analyser, 21 rounds behind v23, but with a cleaner first
+screen and honest engineering (71 tests, evaluation 18/18 pass, quote
+validity 100% (107/107), Confirmed recall 99.6%, Missing coverage 100%,
+engine median 0.48 ms; DEMO.md, SUBMISSION.md, MIT license).
+
+What the merge takes from it, keeping all 192 v23 tools working:
+
+- **Analyser-first first screen.** Paste box, Analyse, bakery and
+  e-commerce samples, voice input and the 3-minute demo button at the top
+  of the page, like the single-tool version. Saved-briefs dashboard and
+  the Round 2 hub moved below the results.
+- **Organised tool hub.** The 192 tools sit in six collapsible themed
+  groups — Pricing & Money (15 tools), Clients & Communication (39),
+  Proposals & Contracts (16), Marketing & Growth (27), Systems &
+  Planning (25), India-specific (20) — each with a per-group count,
+  collapsed by default except the first, plus a keyword search box that
+  filters tools as you type. Core sections (readiness, Confirmed/Unclear/
+  Missing, scope, brief, estimate, checklist, tasks, timeline, proposal,
+  questions) are identified separately and ordered ahead of the hub.
+- **Honest Limitations note** by the footer: websites-first checklists;
+  basic contradiction detection; no automatic client-reply sync yet;
+  figures are researched estimates with sources; not legal/financial/tax
+  advice.
+- **Footer lines:** "Nothing is uploaded — everything runs in your
+  browser" and "BriefReady — Round 2 · We Code Coders · Solo entry —
+  Abhi Yadav".
+- **Submission documents:** DEMO.md (3-minute demo script), SUBMISSION.md
+  (filled: team abhiyadavj2006, solo, Abhi Yadav; links; changes vs plan;
+  R3 improvements; demo video to record) and the MIT LICENSE.
+- **Counts updated:** hub "192 tools" / "24 build rounds"; lede, demo
+  script, submission summary, what's-new and the readiness checklist
+  (now 12 items, including the collapsible hub, the search filter and
+  the analyser-first layout) all updated for the final round.
+- **Nothing removed:** every tool still renders and works as before.
+
 ## Three major improvements planned for Round 3
 
 1. **Installable offline app (PWA)** — BriefReady installs on the phone and
@@ -2350,6 +2422,24 @@ India, client communication templates, annual planning)
    not just the input.
 
 ## Verification (5 Dec 2026)
+
+- **v24 FINAL build verification (source-level, 5 Dec 2026 ~20:26 IST,
+  builder's own checks — live checks follow after deploy):** JS passes
+  `node --check` after the edits. The reorder was done with an
+  assertion-checked script (unique markers; segment order verified by
+  byte offsets: input card < interview < results < dashboard < r2 hub <
+  limitations). `hubCategoryFor` unit-tested in node against all 157 real
+  card titles extracted from the file: all 142 tool cards categorize into
+  the six groups (Money 15, Clients 39, Proposals 16, Marketing 27,
+  Systems 25, India 20), no group empty; core sections identified
+  separately and reordered ahead of the hub. `organizeToolHub` is called
+  in `renderResults` immediately after innerHTML is set and before all
+  existing wire* calls, so every tool's listeners still attach; group
+  bodies keep cards in the DOM (hidden attribute only), and print CSS
+  forces hub bodies visible. grep confirms the demo button + wiring,
+  "24 build rounds" in hub intro/summary, v1–v24 checklist text, and the
+  required footer lines. **Live audit (screenshots/checks at desktop and
+  390px) is the remaining confirmation — to be added here after deploy.**
 
 - Local verification of the built product: console check clean (zero
   errors, no failed requests, no 360px overflow); 17/17 interaction
