@@ -312,6 +312,53 @@ referral systems)
     planned? anything I can help with?) with a simple "last contacted" date
     per client.
 
+## Advanced features, round 7 (added 5 Dec 2026 — seventh research round:
+GST/TDS/invoicing for Indian freelancers, time management, difficult
+clients and boundaries, raising rates)
+
+65. GST-ready invoice generator — from an accepted proposal or milestone,
+    generate a tax invoice: sequential invoice number (FY series), date,
+    your name/address/PAN, client name/address/GSTIN, SAC code 998314 for
+    IT/software, line items, taxable value, 18% GST split CGST 9% + SGST 9%
+    (same state) or IGST 18% (different state), total, UPI ID + bank
+    account + IFSC, due date and late-fee policy; the worked example
+    (₹60,000 + ₹10,800 GST = ₹70,800, TDS ₹6,000 → ₹64,800 received) shown
+    as a sample; honest labels — "not tax advice, verify with a CA", GST
+    threshold ₹20 lakh (₹10 lakh special states), exports zero-rated under
+    LUT.
+66. TDS explainer — a plain card that explains why the payment is smaller
+    than the invoice: 10% professional / 2% technical, starts after
+    ₹50,000/year from one payer, calculated on the amount before GST,
+    credited to your PAN (Form 26AS), counts against the tax you owe; the
+    invoice shows gross, the payment shows net.
+67. Weekly time plan — a time-blocking template built from the brief's
+    phases: deep work first 2 hours, communication blocks 2–3 times a day,
+    admin on Friday, marketing 3–5h/week; the 1-3-5 daily rule (1 big, 3
+    medium, 5 small tasks); Pomodoro 25/5 timer note; Eisenhower matrix
+    applied to the kickstart tasks; the healthy split (60–70% billable)
+    shown against the brief's own logged hours.
+68. Boundary scripts — the 5 answers to any extra ask (absorb / price it /
+    swap it / defer it / decline it) as ready messages filled with the
+    brief's real scope and numbers, plus scripts for after-hours messages,
+    urgent/same-day demands, late payment, rude messages and skipping
+    steps; the escalation ladder (reminder → warning → pause → exit); a
+    boundary log (date, request, boundary touched, reply, outcome).
+69. Rate-rise planner — the math from the brief's own rate and client list:
+    a +15–25% raise, the break-even client loss, the expected outcome (~70%
+    accept, ~15% lock old rate once, ~10% negotiate, ~5% walk); the 4 signs
+    checklist (booked 6+ weeks out, no pushback, skills advanced, costs
+    up); a ready 3-sentence rate-rise email with a grandfather date and an
+    out.
+70. Client health score — per client in the dashboard: payment speed,
+    response speed, revision count, scope-change count → a simple score with
+    a "keep / watch / let go" flag.
+71. Proposal win-rate tracker — proposals sent vs accepted, by project type
+    and by client; shows the close rate with the honest note (target 50–70%
+    of qualified leads; a 100% close rate usually means underpriced).
+72. Expense + income tracker — a simple monthly log (income per client,
+    expenses — tools, hosting, internet — and a GST/TDS set-aside) with a
+    plain "this month" summary and a tax-set-aside reminder.
+
 ## Technology / implementation details
 
 - Single self-contained `index.html` — vanilla HTML, CSS and JavaScript.
@@ -372,6 +419,12 @@ referral systems)
    care-plan retainer, the referral ask, the handover pack, the rate card,
    the win/loss note and the quarterly client check-in, all built into
    Round 2.
+10. **Seventh advanced round (items 65–72)** after research on GST/TDS/
+    invoicing for Indian freelancers, time management, difficult clients
+    and boundaries, and raising rates — the GST-ready invoice generator,
+    the TDS explainer, the weekly time plan, the boundary scripts, the
+    rate-rise planner, the client health score, the proposal win-rate
+    tracker and the expense + income tracker, all built into Round 2.
 
 ## Three major improvements planned for Round 3
 
@@ -465,6 +518,25 @@ referral systems)
   testimonial draft, referral blurb and referral scripts now refresh live
   as the result or your name is typed (they previously kept the "add the
   measured result" placeholder).
+- Seventh upgrade verified 5 Dec in the live render: GST invoice with Rule
+  46 fields, SAC 998314, due date (+14 days), UPI/bank/IFSC printing on
+  the invoice, CGST ₹2,997 + SGST ₹2,997 when supplier and client states
+  match (IGST 18% otherwise), worked example ₹60,000 + ₹10,800 = ₹70,800,
+  TDS ₹6,000 → ₹64,800, "not tax advice" label; TDS explainer with 10%/2%,
+  ₹50,000 threshold and a live gross-vs-net table (₹33,300 fee → ₹35,964
+  net); weekly time plan with deep-work-first template, 11 am/4 pm comms
+  blocks, Friday invoicing + admin, 1-3-5 day from the brief's tasks,
+  Eisenhower matrix, Pomodoro timer counting 25:00 → 24:53 with working
+  stop; boundary scripts with all 5 answers filled with the brief's scope,
+  prices and launch date, 6 situation scripts, 4-step escalation ladder;
+  rate-rise planner switching live (+20% ₹1,100 → ₹1,320, break-even 16.7%;
+  +25% ₹1,375, break-even 20%) with the 4-signs checklist and email;
+  client health scored live 100/100 "Keep" and 2/100 "Let go"; win-rate
+  tracker with an Accepted + a Declined proposal → 50% close rate with
+  by-type table; money tracker with ₹10,000 income updating the this-month
+  summary and the ₹1,800 tax set-aside reminder. Zero console errors; clean
+  at desktop and 390px, 0px mobile overflow. No defect found, no source
+  change needed.
 - Live GitHub Pages link verified after deploy (see repo).
 - Honest limits: mandi-style live data is not involved; this tool analyses
   text the user pastes. No login, no saved data.
