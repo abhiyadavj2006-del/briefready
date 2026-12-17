@@ -269,14 +269,27 @@ function negationAt(text,idx,len){
 function matchAll(re,text){var g=new RegExp(re.source,re.flags.indexOf("g")>=0?re.flags:re.flags+"g");return findAll(g,text)}
 function extract(text){
   var items=[]; function add(s,cat,title,detail,quote,quote2){items.push({status:s,cat:cat,title:title,detail:detail||"",quote:quote||null,quote2:quote2||null})}
-  var delivMatch=text.match(/\b(landing page|e-?commerce website|online store|web app|mobile app|website|web site|portfolio site|blog|app|logo|branding|content writing)\b/i)||text.match(/(वेबसाइट|मोबाइल ऐप|ऐप|लोगो|ब्लॉग)/);
+  var negated=[]; // client explicitly said NO to these — never confirmed, never in scope/checklist
+  var delivAll=matchAll(/\b(landing page|e-?commerce website|online store|web app|mobile app|website|web site|portfolio site|blog|app|logo|branding|content writing)\b/i,text).concat(matchAll(/(वेबसाइट|मोबाइल ऐप|ऐप|लोगो|ब्लॉग)/,text)).sort(function(a,b){return a.index-b.index});
+  var DEVDELIV={"वेबसाइट":"Website","मोबाइल ऐप":"Mobile App","ऐप":"App","लोगो":"Logo","ब्लॉग":"Blog"};
+  function delivLabel(m){var raw=m[0].toLowerCase();return DEVDELIV[raw]||(raw==="web site"?"Website":raw.charAt(0).toUpperCase()+raw.slice(1))}
+  var delivPos=delivAll.filter(function(m){return !negationAt(text,m.index,m[0].length)}),delivNeg=delivAll.filter(function(m){return negationAt(text,m.index,m[0].length)});
   var deliverableLabel=null;
-  if(delivMatch){var raw=delivMatch[0].toLowerCase();var DEVDELIV={"वेबसाइट":"Website","मोबाइल ऐप":"Mobile App","ऐप":"App","लोगो":"Logo","ब्लॉग":"Blog"};deliverableLabel=DEVDELIV[raw]||(raw==="web site"?"Website":raw.charAt(0).toUpperCase()+raw.slice(1));add("confirmed","deliverable","Deliverable: "+deliverableLabel,"Explicitly asked for.",delivMatch[0])}
-  else if(state.domain==="app"){var am=text.match(/\bapp\b/i); if(am){deliverableLabel="Mobile App";add("confirmed","deliverable","Deliverable: Mobile App","",am[0])}}
+  if(delivPos.length){var dLab=delivLabel(delivPos[0]),dNegSame=delivNeg.filter(function(m){return delivLabel(m)===dLab});
+    if(dNegSame.length){add("conflict","deliverable","Conflicting: "+dLab,"Named both as wanted and not wanted — ask the client which is right; kept out of scope and the checklist until resolved.",delivPos[0][0],text.slice(Math.max(0,dNegSame[0].index-14),dNegSame[0].index+dNegSame[0][0].length+16).trim())}
+    else{deliverableLabel=dLab;add("confirmed","deliverable","Deliverable: "+deliverableLabel,"Explicitly asked for.",delivPos[0][0])}}
+  else if(!delivAll.length&&state.domain==="app"){var am=text.match(/\bapp\b/i); if(am&&!negationAt(text,am.index,am[0].length)){deliverableLabel="Mobile App";add("confirmed","deliverable","Deliverable: Mobile App","",am[0])}}
+  // Negated deliverables that page/feature logic will not already report
+  // (blog/gallery etc. get their own Not-wanted item below — no duplicates).
+  var seenNegDeliv={}; delivNeg.forEach(function(m){var lab=delivLabel(m); if(seenNegDeliv[lab])return; seenNegDeliv[lab]=1;
+    if(deliverableLabel===lab)return; if(delivPos.some(function(m){return delivLabel(m)===lab}))return; // wanted+refused = Conflicting above, not also excluded
+    if(m[0].toLowerCase()===lab.toLowerCase()&&PAGE_NAMES.indexOf(lab.toLowerCase())!==-1&&(state.domain==="web"||state.domain==="app"))return;
+    if(allFeatures().some(function(f){return f.label===lab&&f.re.test(m[0])}))return;
+    negated.push({label:"Not wanted: "+lab,quote:m[0]});add("excluded","deliverable","Not wanted: "+lab,"Client explicitly said no — kept out of scope and out of the checklist.",m[0])});
   var business=null; for(var bi=0;bi<BUSINESS.length;bi++){var bm=text.match(new RegExp("\\b"+escRe(BUSINESS[bi])+"\\b","i")); if(bm){business=bm[0].toLowerCase();break}}
   var pcMatch=text.match(/\b(\d+|one|two|three|four|five|six|seven|eight|nine|ten|ek|do|teen|chaar|paanch|dus)\s*[- ]?\s*(pages?|screens?|articles?|posts?|pieces?|designs?|logos?)\b/i); var pageCount=null;
   if(pcMatch){pageCount=numVal(pcMatch[1]);add("confirmed","pages",DOMAIN_UNIT[state.domain]+": "+pcMatch[0].trim(),"Stated outright.",pcMatch[0])}
-  var namedPages=[],negated=[]; // client explicitly said NO to these — never confirmed, never in checklist
+  var namedPages=[];
   if(state.domain==="web"||state.domain==="app")PAGE_NAMES.forEach(function(p){var ms=matchAll(new RegExp("\\b"+p+"\\b","i"),text); if(!ms.length)return; var pos=ms.filter(function(m){return !negationAt(text,m.index,m[0].length)}),neg=ms.filter(function(m){return negationAt(text,m.index,m[0].length)}); var cap=p.charAt(0).toUpperCase()+p.slice(1);
     if(pos.length&&neg.length){add("conflict","pages","Conflicting: "+cap,"Named both as wanted and not wanted — ask the client which is right; kept out of the checklist until resolved.",pos[0][0],text.slice(Math.max(0,neg[0].index-14),neg[0].index+neg[0][0].length+16).trim())}
     else if(pos.length){if(namedPages.indexOf(cap)===-1){namedPages.push(cap);add("confirmed","pages","Named: "+cap,"Named in request.",pos[0][0])}}
